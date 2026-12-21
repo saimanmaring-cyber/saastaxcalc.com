@@ -1,15 +1,15 @@
 import type DodoPayments from "dodopayments";
 import { NextResponse } from "next/server";
-import { logBillingSafe } from "@/lib/safeLog";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { getSupabaseServiceConfig, invalidateOrgContextByOrgId, resolveMemberOrgContext } from "@/lib/ecmServerOrg";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { resolveDodoProductId, resolvePlanFromDodoProductId } from "@/lib/ecmDodoPlans";
-import { extractDodoError, getDodoClient } from "@/lib/dodoClient";
-import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecmBillingState";
+import { logBillingSafe } from "@/lib/shared/safeLog";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { getSupabaseServiceConfig, invalidateOrgContextByOrgId, resolveMemberOrgContext } from "@/lib/ecm/ecmServerOrg";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { resolveDodoProductId, resolvePlanFromDodoProductId } from "@/lib/ecm/ecmDodoPlans";
+import { extractDodoError, getDodoClient } from "@/lib/billing/dodoClient";
+import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecm/ecmBillingState";
 
 export const runtime = "nodejs";
 

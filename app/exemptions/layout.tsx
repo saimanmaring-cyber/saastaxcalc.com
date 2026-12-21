@@ -4,11 +4,11 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Building2, LogOut, Settings } from "lucide-react";
-import SiteShell from "@/components/SiteShell";
-import { clearWorkspaceCacheOnLogout, getActiveOrg, listEntitiesForUser, setActiveOrg } from "@/lib/ecmSession";
-import { broadcastLogoutSignal, getLoginRedirectUrl, startSessionLivenessGuard } from "@/lib/ecmSessionGuard";
-import { EcmTeamMember, EcmUserAccount, ECM_ROLE_META } from "@/lib/ecmTypes";
-import { getActiveTeamMember, loadOrInitWorkspace } from "@/lib/ecmWorkflow";
+import SiteShell from "@/components/layout/SiteShell";
+import { clearWorkspaceCacheOnLogout, getActiveOrg, listEntitiesForUser, setActiveOrg } from "@/lib/ecm/ecmSession";
+import { broadcastLogoutSignal, getLoginRedirectUrl, startSessionLivenessGuard } from "@/lib/ecm/ecmSessionGuard";
+import { EcmTeamMember, EcmUserAccount, ECM_ROLE_META } from "@/lib/ecm/ecmTypes";
+import { getActiveTeamMember, loadOrInitWorkspace } from "@/lib/ecm/ecmWorkflow";
 
 export default function ExemptionsLayout({
   children,

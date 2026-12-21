@@ -1,5 +1,5 @@
-import { describeNewPasswordProblem } from "@/lib/ecmPasswordPolicy";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
+import { describeNewPasswordProblem } from "@/lib/ecm/ecmPasswordPolicy";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
 import { NextResponse } from "next/server";
 import {
   buildAdminCookieHeader,
@@ -8,9 +8,9 @@ import {
   getAdminSessionFromRequest,
   isLocalAdminRequest,
   revokeAdminSessionFromRequest,
-} from "@/lib/founderLocalGuard";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
-import { getSupabaseServiceConfig } from "@/lib/ecmServerOrg";
+} from "@/lib/admin/founderLocalGuard";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
+import { getSupabaseServiceConfig } from "@/lib/ecm/ecmServerOrg";
 
 export const dynamic = "force-dynamic";
 

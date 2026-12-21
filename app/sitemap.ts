@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CA_RATES, CO_RATES, slugifyCity } from "@/lib/taxData";
+import { CA_RATES, CO_RATES, slugifyCity } from "@/lib/tax/taxData";
 import { getPublishedBlogPosts } from "@/content/blogPosts";
 import { LEARNING_GUIDES } from "@/content/learningCenter";
 

@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
-import { addAudienceContact, findDeadlineAudienceId, getAudienceContactState } from "@/lib/resendAudience";
-import { resolveFrom } from "@/lib/resendFrom";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
+import { addAudienceContact, findDeadlineAudienceId, getAudienceContactState } from "@/lib/shared/resendAudience";
+import { resolveFrom } from "@/lib/shared/resendFrom";
 import {
   buildOneClickUnsubscribeUrl,
   buildUnsubscribePageUrl,
   normalizeSubscriberEmail,
   subscriberRateKey,
-} from "@/lib/subscribeTokens";
+} from "@/lib/shared/subscribeTokens";
 
 export const dynamic = "force-dynamic";
 

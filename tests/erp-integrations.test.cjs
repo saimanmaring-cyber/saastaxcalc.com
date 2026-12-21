@@ -36,7 +36,7 @@ function loadTsModule(relPath) {
 }
 
 function run() {
-  const ruleset = loadTsModule("lib/taxRuleset.ts");
+  const ruleset = loadTsModule("lib/tax/taxRuleset.ts");
   assert.equal(ruleset.TAX_RULESET_VERSION, "2027.1");
   const ca = ruleset.getStateTaxCitation("CA");
   assert.match(ca.statute, /SB 122/);
@@ -45,12 +45,12 @@ function run() {
   const fallback = ruleset.getStateTaxCitation("ZZ");
   assert.equal(fallback.stateCode, "ZZ");
 
-  const qbo = loadTsModule("lib/ecmQbo.ts");
+  const qbo = loadTsModule("lib/ecm/ecmQbo.ts");
   const key = qbo.generateOrgApiKey();
   assert.ok(key.rawKey.startsWith("stc_live_"));
   assert.equal(qbo.hashApiKey(key.rawKey), key.keyHash);
 
-  const erpStore = loadTsModule("lib/ecmErpStore.ts");
+  const erpStore = loadTsModule("lib/ecm/ecmErpStore.ts");
   const mapped = erpStore.mapDbRowToEcmCustomer({
     id: "11111111-1111-1111-1111-111111111111",
     company_name: "Acme SaaS LLC",

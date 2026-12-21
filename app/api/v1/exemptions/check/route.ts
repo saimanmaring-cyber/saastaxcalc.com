@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
-import { findErpConnectionByApiKeyHash, mapDbRowToEcmCustomer } from "@/lib/ecmErpStore";
-import { hashApiKey } from "@/lib/ecmQbo";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
-import { getSupabaseServiceConfig } from "@/lib/ecmServerOrg";
-import { EcmCustomer } from "@/lib/ecmTypes";
-import { computeCustomerStatusForState, computeLiveCustomerStatus } from "@/lib/ecmValidator";
+import { findErpConnectionByApiKeyHash, mapDbRowToEcmCustomer } from "@/lib/ecm/ecmErpStore";
+import { hashApiKey } from "@/lib/ecm/ecmQbo";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
+import { getSupabaseServiceConfig } from "@/lib/ecm/ecmServerOrg";
+import { EcmCustomer } from "@/lib/ecm/ecmTypes";
+import { computeCustomerStatusForState, computeLiveCustomerStatus } from "@/lib/ecm/ecmValidator";
 import {
   getStateTaxCitation,
   TAX_RULESET_EFFECTIVE_DATE,
   TAX_RULESET_VERSION,
-} from "@/lib/taxRuleset";
+} from "@/lib/tax/taxRuleset";
 
 export const dynamic = "force-dynamic";
 

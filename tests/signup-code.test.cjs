@@ -7,13 +7,13 @@ const Module = require('node:module');
 const ts = require('typescript');
 
 // Load the actual TypeScript helper with a deterministic signing key, without a live database.
-const source = fs.readFileSync('lib/ecmSignupCode.ts', 'utf8');
+const source = fs.readFileSync('lib/ecm/ecmSignupCode.ts', 'utf8');
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
 const mod = new Module(`${process.cwd()}/lib/ecmSignupCode.test.cjs`, module);
 mod.filename = `${process.cwd()}/lib/ecmSignupCode.test.cjs`;
 mod.paths = module.paths;
 const normalRequire = mod.require.bind(mod);
-mod.require = (name) => name === './ecmServerAuth' ? {
+mod.require = (name) => (name === './ecmServerAuth' || name === '@/lib/ecm/ecmServerAuth') ? {
   hashSignupCode: (email, code) => crypto.createHmac('sha256', 'test-secret').update(`signup_otp:${email.trim().toLowerCase()}:${code.trim()}`).digest('hex'),
 } : normalRequire(name);
 mod._compile(compiled, mod.filename);

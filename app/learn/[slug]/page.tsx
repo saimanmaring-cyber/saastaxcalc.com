@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, PlayCircle } from "lucide-react";
-import BrandPageShell from "@/components/BrandPageShell";
-import EmailCapture from "@/components/EmailCapture";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import EmailCapture from "@/components/marketing/EmailCapture";
 import {
   getLearningGuideBySlug,
   LEARNING_GUIDES,
   OPERATIONAL_FAQS,
 } from "@/content/learningCenter";
-import "@/components/LearnCenterStyles.css";
+import "@/components/marketing/LearnCenterStyles.css";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

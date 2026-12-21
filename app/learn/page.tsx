@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import SiteShell from "@/components/SiteShell";
-import { LearnHubClient } from "@/components/LearnHubClient";
-import "@/components/LearnCenterStyles.css";
+import SiteShell from "@/components/layout/SiteShell";
+import { LearnHubClient } from "@/components/marketing/LearnHubClient";
+import "@/components/marketing/LearnCenterStyles.css";
 
 export const metadata: Metadata = {
   title: "Learning Center — Guides, Billing Help, FAQs & Tax Glossary",

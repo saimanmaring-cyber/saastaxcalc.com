@@ -2,18 +2,18 @@ import {
   SUPPORT_ATTACHMENT_MAX_BYTES,
   SUPPORT_ATTACHMENTS_MAX_COUNT,
   SUPPORT_ATTACHMENTS_TOTAL_MAX_BYTES,
-} from "@/lib/ecmUploadLimits";
+} from "@/lib/ecm/ecmUploadLimits";
 import crypto from "crypto";
 import { after, NextResponse } from "next/server";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { checkRateLimitDistributed, getSessionFromRequest } from "@/lib/ecmServerAuth";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { checkRateLimitDistributed, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
 import {
   getSupabaseServiceConfig,
   invalidateOrgContextByOrgId,
   resolveMemberOrgContext,
-} from "@/lib/ecmServerOrg";
+} from "@/lib/ecm/ecmServerOrg";
 import {
   normalizeSupportKind,
   normalizeSupportPriority,
@@ -24,21 +24,21 @@ import {
   SupportPriority,
   SupportThreadState,
   upsertSupportThread,
-} from "@/lib/ecmSupportTypes";
+} from "@/lib/ecm/ecmSupportTypes";
 import {
   hydrateSupportThreadsAttachments,
   uploadSupportAttachmentToStorage,
-} from "@/lib/ecmSupportStorage";
-import { notifySupportInboxByEmail } from "@/lib/ecmSupportEmail";
+} from "@/lib/ecm/ecmSupportStorage";
+import { notifySupportInboxByEmail } from "@/lib/ecm/ecmSupportEmail";
 import {
   listOrgSupportThreadsFromTable,
   upsertSupportThreadToTable,
-} from "@/lib/ecmSupportStore";
+} from "@/lib/ecm/ecmSupportStore";
 import {
   buildCustomerSupportStatus,
   getSupportDeskSettings,
-} from "@/lib/ecmSupportSettings";
-import { azureChatReply } from "@/lib/ecmAzureChat";
+} from "@/lib/ecm/ecmSupportSettings";
+import { azureChatReply } from "@/lib/ecm/ecmAzureChat";
 
 function cleanEnv(val?: string | null): string {
   return (val || "").replace(/^["']|["']$/g, "").trim();

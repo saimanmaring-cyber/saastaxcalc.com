@@ -3,12 +3,12 @@ import {
   checkRateLimitDistributed,
   getClientIp,
   verifyPassword,
-} from "@/lib/ecmServerAuth";
-import { getServerOrgTrialSummary, getSupabaseServiceConfig, invalidateOrgContextByOrgId, ServerOrgRow } from "@/lib/ecmServerOrg";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { daysUntilDate } from "@/lib/ecmValidator";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
+} from "@/lib/ecm/ecmServerAuth";
+import { getServerOrgTrialSummary, getSupabaseServiceConfig, invalidateOrgContextByOrgId, ServerOrgRow } from "@/lib/ecm/ecmServerOrg";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { daysUntilDate } from "@/lib/ecm/ecmValidator";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
 import type { StoredAuditorShareLink } from "../route";
 
 const TOKEN_RE = /^[a-f0-9]{64}$/;

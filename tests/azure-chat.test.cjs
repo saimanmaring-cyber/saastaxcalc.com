@@ -63,7 +63,7 @@ function withEnv(overrides, fn) {
 }
 
 test('Azure OpenAI config resolution requires endpoint, key, and deployment', () => {
-  const azure = loadTsModule('lib/ecmAzureChat.ts');
+  const azure = loadTsModule('lib/ecm/ecmAzureChat.ts');
 
   withEnv({}, () => {
     assert.equal(azure.resolveAzureOpenAiConfig(), null);
@@ -106,7 +106,7 @@ test('Azure OpenAI config resolution requires endpoint, key, and deployment', ()
 });
 
 test('azureChatReply returns null without config and posts to the deployment URL with config', async () => {
-  const azure = loadTsModule('lib/ecmAzureChat.ts');
+  const azure = loadTsModule('lib/ecm/ecmAzureChat.ts');
 
   await withEnv({}, async () => {
     const originalFetch = globalThis.fetch;

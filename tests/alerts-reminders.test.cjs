@@ -56,14 +56,14 @@ function testSendEmailRoutePersistsLogsAndUpdatesLastReminded() {
   assert.match(routeSrc, /delivery_status:\s*"failed"/);
 
   const serverOrgSrc = fs.readFileSync(
-    path.join(process.cwd(), "lib/ecmServerOrg.ts"),
+    path.join(process.cwd(), "lib/ecm/ecmServerOrg.ts"),
     "utf8"
   );
   assert.match(serverOrgSrc, /customerId:\s*saved\.id/);
 }
 
 function testWorkflowLogIdPropagationAndApplyResult() {
-  const workflow = loadTsModule("lib/ecmWorkflow.ts", {
+  const workflow = loadTsModule("lib/ecm/ecmWorkflow.ts", {
     "./ecmSession": {
       loadOrInitWorkspace: () => ({}),
       writeOrgWorkspace: () => {},
@@ -115,7 +115,7 @@ function testWorkflowLogIdPropagationAndApplyResult() {
   assert.equal(updated.emailLogs[0].deliveryStatus, "scheduled");
 
   const workflowSrc = fs.readFileSync(
-    path.join(process.cwd(), "lib/ecmWorkflow.ts"),
+    path.join(process.cwd(), "lib/ecm/ecmWorkflow.ts"),
     "utf8"
   );
   assert.match(workflowSrc, /logId:\s*typeof data\?\.log_id === "string" \? data\.log_id : undefined/);
@@ -281,13 +281,13 @@ async function testServerRemindersCancelAndReschedule() {
 
   let invalidatedOrg = null;
   try {
-    const reminders = loadTsModule("lib/ecmServerReminders.ts", {
-      "@/lib/ecmRedisCache": {
+    const reminders = loadTsModule("lib/ecm/ecmServerReminders.ts", {
+      "@/lib/ecm/ecmRedisCache": {
         invalidateWorkspaceLoadCacheNow: async (orgId) => {
           invalidatedOrg = orgId;
         },
       },
-      "@/lib/ecmAuditLog": {
+      "@/lib/ecm/ecmAuditLog": {
         writeAuditEvent: async () => {},
       },
     });
@@ -351,7 +351,7 @@ function testTask2GuardsAndUiContracts() {
   assert.match(portalSrc, /cancelScheduledRemindersForCustomer/);
 
   const modalsSrc = fs.readFileSync(
-    path.join(process.cwd(), "components/EcmModals.tsx"),
+    path.join(process.cwd(), "components/ecm/EcmModals.tsx"),
     "utf8"
   );
   assert.match(modalsSrc, /Cancel Scheduled Email/);
@@ -359,7 +359,7 @@ function testTask2GuardsAndUiContracts() {
   assert.match(modalsSrc, /Reschedule Batch/);
 
   const viewSrc = fs.readFileSync(
-    path.join(process.cwd(), "components/EcmAlertsRemindersView.tsx"),
+    path.join(process.cwd(), "components/ecm/EcmAlertsRemindersView.tsx"),
     "utf8"
   );
   assert.match(viewSrc, /log\.deliveryStatus === "failed" \|\| log\.deliveryStatus === "canceled"/);
@@ -521,20 +521,20 @@ async function testTask3CronRenewalsAndFollowUpRules() {
           json: (payload, init) => ({ status: init?.status || 200, body: payload }),
         },
       },
-      "@/lib/ecmBrandingPatch": {
+      "@/lib/ecm/ecmBrandingPatch": {
         atomicPatchOrgBranding: async ({ mutate }) => {
           const next = mutate(orgRow.branding);
           savedFollowUpRules = next?.followUpRules || [];
           return { ok: true, branding: next };
         },
       },
-      "@/lib/ecmAuditLog": { writeAuditEvent: async () => {} },
-      "@/lib/ecmRedisCache": { invalidateWorkspaceLoadCacheNow: async () => {} },
-      "@/lib/ecmServerAuth": {
+      "@/lib/ecm/ecmAuditLog": { writeAuditEvent: async () => {} },
+      "@/lib/ecm/ecmRedisCache": { invalidateWorkspaceLoadCacheNow: async () => {} },
+      "@/lib/ecm/ecmServerAuth": {
         getSessionFromRequest: () => null,
         isValidCronRequest: () => true,
       },
-      "@/lib/ecmServerOrg": {
+      "@/lib/ecm/ecmServerOrg": {
         getOrgComplianceReplyTo: () => "tax@crontest.com",
         getServerOrgTrialSummary: () => ({ isLocked: false }),
         resolveMemberOrgContext: async () => null,
@@ -579,7 +579,7 @@ async function testTask3CronRenewalsAndFollowUpRules() {
 
 function testTask4ModalFallbackAndUserSyncRace() {
   const scheduleModalSrc = fs.readFileSync(
-    path.join(process.cwd(), "components/EcmRemindersScheduleModal.tsx"),
+    path.join(process.cwd(), "components/ecm/EcmRemindersScheduleModal.tsx"),
     "utf8"
   );
   assert.match(scheduleModalSrc, /All customers are up to date/);
@@ -595,7 +595,7 @@ function testTask4ModalFallbackAndUserSyncRace() {
   assert.match(dashboardSrc, /handleUpdateAssociatedUsers/);
 
   const viewSrc = fs.readFileSync(
-    path.join(process.cwd(), "components/EcmAlertsRemindersView.tsx"),
+    path.join(process.cwd(), "components/ecm/EcmAlertsRemindersView.tsx"),
     "utf8"
   );
   assert.match(viewSrc, /syncingUserCustomerId/);
@@ -603,7 +603,7 @@ function testTask4ModalFallbackAndUserSyncRace() {
 
 function testTask5PaginationAndUsersSorting() {
   const viewSrc = fs.readFileSync(
-    path.join(process.cwd(), "components/EcmAlertsRemindersView.tsx"),
+    path.join(process.cwd(), "components/ecm/EcmAlertsRemindersView.tsx"),
     "utf8"
   );
   assert.match(viewSrc, /showAllCampaigns/);

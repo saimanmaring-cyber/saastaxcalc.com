@@ -20,7 +20,7 @@ function loadTs(file) {
 
 // `@/` path aliases are not resolvable outside Next, so map them onto the real project
 // files, and teach Node to require plain `.ts` modules (transpiled on the fly) so the
-// tested module's own imports — e.g. `@/lib/ecmValidator` — load the real code.
+// tested module's own imports — e.g. `@/lib/ecm/ecmValidator` — load the real code.
 const originalResolve = Module._resolveFilename;
 Module._resolveFilename = function (request, ...rest) {
   if (request.startsWith("@/")) {
@@ -36,7 +36,7 @@ require.extensions[".ts"] = function (mod, filename) {
   mod._compile(compiled, filename);
 };
 
-const insights = loadTs("lib/ecmDashboardInsights.ts");
+const insights = loadTs("lib/ecm/ecmDashboardInsights.ts");
 
 function cert(over = {}) {
   return {

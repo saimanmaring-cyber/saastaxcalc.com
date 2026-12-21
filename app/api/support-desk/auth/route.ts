@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
-import { FOUNDER_ADMIN_EMAIL } from "@/lib/founderLocalGuard";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
+import { FOUNDER_ADMIN_EMAIL } from "@/lib/admin/founderLocalGuard";
 import {
   buildClearSupportDeskCookieHeader,
   buildSupportDeskCookieHeader,
   getSupportDeskSessionFromRequest,
   revokeSupportDeskSessionFromRequest,
-} from "@/lib/supportDeskAuth";
-import { isValidSupportDeskGate } from "@/lib/supportDeskGate";
+} from "@/lib/admin/supportDeskAuth";
+import { isValidSupportDeskGate } from "@/lib/admin/supportDeskGate";
 import {
   consumeMagicLinkToken,
   consumeWebAuthnChallenge,
@@ -22,7 +22,7 @@ import {
   validateNewPasskeySpki,
   verifyClientDataJson,
   verifyPasskeyAssertion,
-} from "@/lib/supportDeskPasskey";
+} from "@/lib/admin/supportDeskPasskey";
 
 export const dynamic = "force-dynamic";
 

@@ -1,8 +1,8 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { resolveRequestedOrgContext } from "@/lib/ecmServerOrg";
-import { buildQboAuthorizeUrl, getIntuitConfig } from "@/lib/ecmQbo";
+import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
+import { buildQboAuthorizeUrl, getIntuitConfig } from "@/lib/ecm/ecmQbo";
 
 export const dynamic = "force-dynamic";
 

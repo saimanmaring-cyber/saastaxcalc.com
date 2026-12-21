@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
 import {
   escapeReadinessHtml,
   evaluateReadiness,
@@ -7,20 +7,20 @@ import {
   ReadinessAnswers,
   ReadinessResult,
   syncLeadToResend,
-} from "@/lib/readinessHelper";
+} from "@/lib/tax/readinessHelper";
 import {
   addAudienceContact,
   findDeadlineAudienceId,
   getAudienceContactState,
-} from "@/lib/resendAudience";
-import { resolveFrom } from "@/lib/resendFrom";
+} from "@/lib/shared/resendAudience";
+import { resolveFrom } from "@/lib/shared/resendFrom";
 import {
   buildOneClickUnsubscribeUrl,
   buildUnsubscribePageUrl,
-} from "@/lib/subscribeTokens";
+} from "@/lib/shared/subscribeTokens";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { generateAuditReportPdf } from "@/lib/readinessPdfGenerator";
+import { generateAuditReportPdf } from "@/lib/tax/readinessPdfGenerator";
 
 const VALID_STATES_FOCUS = new Set<ReadinessAnswers["statesFocus"]>(["ca", "co", "both", "unsure"]);
 const VALID_CA_REVENUE = new Set<ReadinessAnswers["caRevenue"]>([

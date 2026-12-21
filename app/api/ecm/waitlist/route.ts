@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { resolveFrom } from "@/lib/resendFrom";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
+import { resolveFrom } from "@/lib/shared/resendFrom";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
 
 interface WaitlistBody {
   email?: string;

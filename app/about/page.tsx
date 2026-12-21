@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import BrandPageShell from "@/components/BrandPageShell";
-import AboutPageClient from "@/components/AboutPageClient";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import AboutPageClient from "@/components/marketing/AboutPageClient";
 
 export const metadata: Metadata = {
   title: "About SaaSTaxCalc | Exemption Certificate Management Software",

@@ -3,7 +3,7 @@ import {
   DEFAULT_SITE_ANNOUNCEMENT,
   DEFAULT_SITE_CONTROLS,
   getSupportDeskSettings,
-} from "@/lib/ecmSupportSettings";
+} from "@/lib/ecm/ecmSupportSettings";
 
 export async function GET() {
   const settings = await getSupportDeskSettings();

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
-import TaxCalculatorWidget from "@/components/TaxCalculatorWidget";
-import MobileCalculatorHero from "@/components/MobileCalculatorHero";
-import "@/components/TaxGuidePages.css";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import TaxCalculatorWidget from "@/components/tax/TaxCalculatorWidget";
+import MobileCalculatorHero from "@/components/tax/MobileCalculatorHero";
+import "@/components/marketing/TaxGuidePages.css";
 import {
   CO_RATES,
   FLAGSHIP_CO_CITIES,
@@ -11,7 +11,7 @@ import {
   formatCurrency,
   formatPct,
   slugifyCity,
-} from "@/lib/taxData";
+} from "@/lib/tax/taxData";
 import {
   breadcrumbNode,
   faqNode,
@@ -21,7 +21,7 @@ import {
   softwareAppNode,
   webPageNode,
   webSiteNode,
-} from "@/lib/seo";
+} from "@/lib/shared/seo";
 
 const PAGE_PATH = "/colorado-saas-sales-tax-calculator/";
 const PAGE_TITLE = "2027 Colorado SaaS Sales Tax Calculator (HB 26-1223 Rates)";

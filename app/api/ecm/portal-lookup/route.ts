@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
-import { getOrgComplianceReplyTo, getServerOrgTrialSummary, ServerOrgRow } from "@/lib/ecmServerOrg";
-import { isPortalTokenExpired } from "@/lib/ecmUploadLimits";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
+import { getOrgComplianceReplyTo, getServerOrgTrialSummary, ServerOrgRow } from "@/lib/ecm/ecmServerOrg";
+import { isPortalTokenExpired } from "@/lib/ecm/ecmUploadLimits";
 
 // Optional short-lived warm-instance cache (Supabase Postgres is always primary source of truth)
 export const tokenMemoryCache = new Map<

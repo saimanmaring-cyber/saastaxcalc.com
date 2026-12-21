@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PricingPageClient } from "@/components/PricingPageClient";
-import BrandPageShell from "@/components/BrandPageShell";
-import "@/components/TaxGuidePages.css";
-import { PRICING_FAQS } from "@/lib/ecmPricingFaqs";
+import { PricingPageClient } from "@/components/marketing/PricingPageClient";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import "@/components/marketing/TaxGuidePages.css";
+import { PRICING_FAQS } from "@/lib/ecm/ecmPricingFaqs";
 import {
   SITE_REVISED,
   breadcrumbNode,
@@ -12,7 +12,7 @@ import {
   organizationNode,
   webPageNode,
   webSiteNode,
-} from "@/lib/seo";
+} from "@/lib/shared/seo";
 
 const PAGE_PATH = "/pricing/";
 

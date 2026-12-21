@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import React from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { ECM_SESSION_COOKIE, verifySessionToken } from "@/lib/ecmServerAuth";
-import { resolveMemberOrgContext } from "@/lib/ecmServerOrg";
-import { buildLoginNextParam, ECM_RETURN_PATH_HEADER } from "@/lib/safeRedirect";
+import { ECM_SESSION_COOKIE, verifySessionToken } from "@/lib/ecm/ecmServerAuth";
+import { resolveMemberOrgContext } from "@/lib/ecm/ecmServerOrg";
+import { buildLoginNextParam, ECM_RETURN_PATH_HEADER } from "@/lib/shared/safeRedirect";
 
 export const metadata: Metadata = {
   title: "Dashboard — Exemption Certificate Manager",

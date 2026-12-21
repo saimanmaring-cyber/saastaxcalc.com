@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { EcmTryDashboardClient } from "@/components/EcmTryDashboardClient";
-import { TRY_FAQS } from "@/components/TrySsrOverview";
+import { EcmTryDashboardClient } from "@/components/ecm/EcmTryDashboardClient";
+import { TRY_FAQS } from "@/components/ecm/TrySsrOverview";
 
 const PAGE_TITLE = "Try SaaSTaxCalc ECM Live — Interactive Sandbox (No Login)";
 const PAGE_DESC =

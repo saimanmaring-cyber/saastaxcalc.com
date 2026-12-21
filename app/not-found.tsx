@@ -1,5 +1,5 @@
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
+import BrandPageShell from "@/components/layout/BrandPageShell";
 
 export default function NotFound() {
   return (

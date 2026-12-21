@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { upsertErpConnection } from "@/lib/ecmErpStore";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { getSupabaseServiceConfig, resolveRequestedOrgContext } from "@/lib/ecmServerOrg";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { upsertErpConnection } from "@/lib/ecm/ecmErpStore";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { getSupabaseServiceConfig, resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 
 export const dynamic = "force-dynamic";
 

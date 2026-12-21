@@ -1,4 +1,4 @@
-import { generatePlaybookPdf } from "@/lib/playbookPdfGenerator";
+import { generatePlaybookPdf } from "@/lib/tax/playbookPdfGenerator";
 
 /**
  * Serves The US Exemption Certificate Playbook at the public URL referenced by

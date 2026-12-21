@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BrandPageShell from "@/components/BrandPageShell";
-import EmailCapture from "@/components/EmailCapture";
-import TaxCalculatorWidget from "@/components/TaxCalculatorWidget";
-import MobileCalculatorHero from "@/components/MobileCalculatorHero";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import EmailCapture from "@/components/marketing/EmailCapture";
+import TaxCalculatorWidget from "@/components/tax/TaxCalculatorWidget";
+import MobileCalculatorHero from "@/components/tax/MobileCalculatorHero";
 import {
   CITY_INSIGHTS,
   CO_RATES,
@@ -14,7 +14,7 @@ import {
   getCityBySlug,
   getFlagshipCities,
   slugifyCity,
-} from "@/lib/taxData";
+} from "@/lib/tax/taxData";
 
 interface PageProps {
   params: Promise<{ city: string }>;

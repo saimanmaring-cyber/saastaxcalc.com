@@ -1,14 +1,14 @@
 import DodoPayments from "dodopayments";
-import { resolveFrom } from "@/lib/resendFrom";
+import { resolveFrom } from "@/lib/shared/resendFrom";
 import { NextResponse } from "next/server";
-import { logBillingSafe } from "@/lib/safeLog";
-import { getSupabaseServiceConfig } from "@/lib/ecmServerOrg";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { resolvePlanFromDodoProductId } from "@/lib/ecmDodoPlans";
-import { getDodoWebhookKey } from "@/lib/dodoClient";
-import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecmBillingState";
+import { logBillingSafe } from "@/lib/shared/safeLog";
+import { getSupabaseServiceConfig } from "@/lib/ecm/ecmServerOrg";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { resolvePlanFromDodoProductId } from "@/lib/ecm/ecmDodoPlans";
+import { getDodoWebhookKey } from "@/lib/billing/dodoClient";
+import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecm/ecmBillingState";
 
 export const runtime = "nodejs";
 
@@ -800,7 +800,7 @@ export async function POST(req: Request) {
         }
       }
 
-      const { invalidateOrgContextByOrgId } = await import("@/lib/ecmServerOrg");
+      const { invalidateOrgContextByOrgId } = await import("@/lib/ecm/ecmServerOrg");
       await Promise.all([
         invalidateOrgContextByOrgId(targetOrgId),
         invalidateWorkspaceLoadCacheNow(targetOrgId),

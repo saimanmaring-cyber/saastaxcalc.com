@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { logBillingSafe } from "@/lib/safeLog";
-import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { getOrgOwnerEmail, getSupabaseServiceConfig, resolveMemberOrgContext, ServerOrgRow } from "@/lib/ecmServerOrg";
-import { extractDodoError, getDodoClient } from "@/lib/dodoClient";
-import { redisGetJson, scheduleRedisSetJson } from "@/lib/ecmRedisCache";
+import { logBillingSafe } from "@/lib/shared/safeLog";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { getOrgOwnerEmail, getSupabaseServiceConfig, resolveMemberOrgContext, ServerOrgRow } from "@/lib/ecm/ecmServerOrg";
+import { extractDodoError, getDodoClient } from "@/lib/billing/dodoClient";
+import { redisGetJson, scheduleRedisSetJson } from "@/lib/ecm/ecmRedisCache";
 
 export const runtime = "nodejs";
 

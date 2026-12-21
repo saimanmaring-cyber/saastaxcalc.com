@@ -1,16 +1,16 @@
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
 import { NextResponse } from "next/server";
 import {
   applyClearSessionCookies,
   buildAuthFlagCookieHeader,
   getSessionFromRequest,
-} from "@/lib/ecmServerAuth";
+} from "@/lib/ecm/ecmServerAuth";
 import {
   getOrgOwnerEmail,
   getSupabaseServiceConfig,
   resolveMemberOrgContext,
-} from "@/lib/ecmServerOrg";
-import { redisGetJson, scheduleRedisSetJson } from "@/lib/ecmRedisCache";
+} from "@/lib/ecm/ecmServerOrg";
+import { redisGetJson, scheduleRedisSetJson } from "@/lib/ecm/ecmRedisCache";
 
 export async function GET(req: Request) {
   const session = getSessionFromRequest(req);

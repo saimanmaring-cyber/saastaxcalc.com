@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
 import {
   applyClearSessionCookies,
   applySessionCookies,
@@ -12,7 +12,7 @@ import {
   hashResetCode,
   verifyPassword,
   verifyResetCode,
-} from "@/lib/ecmServerAuth";
+} from "@/lib/ecm/ecmServerAuth";
 import {
   fetchOrgTeamMembers,
   getOrgOwnerEmail,
@@ -25,20 +25,20 @@ import {
   resolveRequestedOrgContext,
   ServerOrgRow,
   verifyInviteToken,
-} from "@/lib/ecmServerOrg";
-import { atomicPatchOrgBranding, cloneBrandingMap } from "@/lib/ecmBrandingPatch";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { describeNewPasswordProblem } from "@/lib/ecmPasswordPolicy";
+} from "@/lib/ecm/ecmServerOrg";
+import { atomicPatchOrgBranding, cloneBrandingMap } from "@/lib/ecm/ecmBrandingPatch";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { describeNewPasswordProblem } from "@/lib/ecm/ecmPasswordPolicy";
 import {
   ECM_ROLE_META,
   getEffectivePlanLimits,
   readCustomLimitsFromBranding,
-} from "@/lib/ecmTypes";
-import { getDefaultTrialEndIso } from "@/lib/ecmTrial";
-import { buildTeamInviteUrl } from "@/lib/ecmInviteLink";
-import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecmBillingState";
-import { getSupportDeskSettings } from "@/lib/ecmSupportSettings";
+} from "@/lib/ecm/ecmTypes";
+import { getDefaultTrialEndIso } from "@/lib/ecm/ecmTrial";
+import { buildTeamInviteUrl } from "@/lib/ecm/ecmInviteLink";
+import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecm/ecmBillingState";
+import { getSupportDeskSettings } from "@/lib/ecm/ecmSupportSettings";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 

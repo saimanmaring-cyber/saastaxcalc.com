@@ -1,15 +1,15 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
 import {
   notifySupportInboxByEmail,
   sendPublicContactConfirmationEmail,
-} from "@/lib/ecmSupportEmail";
+} from "@/lib/ecm/ecmSupportEmail";
 import {
   PUBLIC_CONTACT_ORG_ID,
   upsertSupportThreadToTable,
-} from "@/lib/ecmSupportStore";
-import type { SupportThreadState } from "@/lib/ecmSupportTypes";
+} from "@/lib/ecm/ecmSupportStore";
+import type { SupportThreadState } from "@/lib/ecm/ecmSupportTypes";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

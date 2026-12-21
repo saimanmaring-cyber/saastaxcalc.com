@@ -20,20 +20,20 @@ import {
   listStoredOrgs,
   saveOrgProfile,
   setActiveOrg,
-} from "@/lib/ecmSession";
-import { EcmUserAccount } from "@/lib/ecmTypes";
+} from "@/lib/ecm/ecmSession";
+import { EcmUserAccount } from "@/lib/ecm/ecmTypes";
 import {
   describeNewPasswordProblem,
   NEW_PASSWORD_MAX_LENGTH,
   NEW_PASSWORD_MIN_LENGTH,
-} from "@/lib/ecmPasswordPolicy";
-import { parseTeamInviteParams, stripInviteTokenFromUrl } from "@/lib/ecmInviteLink";
-import { resolvePostLoginTarget } from "@/lib/safeRedirect";
-import { playBrandReveal } from "@/lib/brandRevealStore";
-import { acceptTeamInviteWithCloud, signInWorkspaceWithCloud } from "@/lib/ecmWorkflow";
-import { LoginMiniUsMapIcon } from "@/components/AuthUsMapIllustration";
-import { AuthTransitionLink, useAuthPageTransition } from "@/components/AuthTransitionLink";
-import "@/components/AuthSoftBrand.css";
+} from "@/lib/ecm/ecmPasswordPolicy";
+import { parseTeamInviteParams, stripInviteTokenFromUrl } from "@/lib/ecm/ecmInviteLink";
+import { resolvePostLoginTarget } from "@/lib/shared/safeRedirect";
+import { playBrandReveal } from "@/lib/shared/brandRevealStore";
+import { acceptTeamInviteWithCloud, signInWorkspaceWithCloud } from "@/lib/ecm/ecmWorkflow";
+import { LoginMiniUsMapIcon } from "@/components/ecm/AuthUsMapIllustration";
+import { AuthTransitionLink, useAuthPageTransition } from "@/components/ecm/AuthTransitionLink";
+import "@/components/ecm/AuthSoftBrand.css";
 
 const subscribeNoop = () => () => {};
 const getHomeHrefClient = () =>

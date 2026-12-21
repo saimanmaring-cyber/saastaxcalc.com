@@ -18,16 +18,16 @@ import {
   EcmCertificate,
   EcmExemptionType,
   EXEMPTION_TYPE_LABELS,
-} from "@/lib/ecmTypes";
+} from "@/lib/ecm/ecmTypes";
 import {
   decodePortalPayload,
   findCustomerByToken,
   submitBuyerUpload,
   submitPortalCertificateToCloud,
-} from "@/lib/ecmWorkflow";
-import { validateCertificateSubmission } from "@/lib/ecmValidator";
-import { generateExemptionCertificatePdf } from "@/lib/ecmPdfGenerator";
-import "@/components/EcmPortalStyles.css";
+} from "@/lib/ecm/ecmWorkflow";
+import { validateCertificateSubmission } from "@/lib/ecm/ecmValidator";
+import { generateExemptionCertificatePdf } from "@/lib/ecm/ecmPdfGenerator";
+import "@/components/ecm/EcmPortalStyles.css";
 
 interface PortalCustomerInfo {
   companyName: string;

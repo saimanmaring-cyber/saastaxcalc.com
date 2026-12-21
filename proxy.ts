@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { ECM_RETURN_PATH_HEADER } from "@/lib/safeRedirect";
+import { ECM_RETURN_PATH_HEADER } from "@/lib/shared/safeRedirect";
 
 /**
  * Forwards the requested dashboard path + query to the server layout as a request header.

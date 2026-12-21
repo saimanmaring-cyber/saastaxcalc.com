@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { reconcileDodoSubscriptions } from "@/lib/dodoReconcile";
-import { atomicPatchOrgBranding, cloneBrandingMap } from "@/lib/ecmBrandingPatch";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecmBillingState";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { getSessionFromRequest, isValidCronRequest } from "@/lib/ecmServerAuth";
-import { getOrgComplianceReplyTo, getOrgOwnerEmail, getServerOrgTrialSummary, invalidateOrgContextByOrgId, resolveMemberOrgContext, resolveRequestedOrgContext, ServerOrgRow } from "@/lib/ecmServerOrg";
+import { reconcileDodoSubscriptions } from "@/lib/billing/dodoReconcile";
+import { atomicPatchOrgBranding, cloneBrandingMap } from "@/lib/ecm/ecmBrandingPatch";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecm/ecmBillingState";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { getSessionFromRequest, isValidCronRequest } from "@/lib/ecm/ecmServerAuth";
+import { getOrgComplianceReplyTo, getOrgOwnerEmail, getServerOrgTrialSummary, invalidateOrgContextByOrgId, resolveMemberOrgContext, resolveRequestedOrgContext, ServerOrgRow } from "@/lib/ecm/ecmServerOrg";
 import {
   evaluateCustomerNexus,
   resolveCustomerReminderRecipients,
@@ -16,12 +16,12 @@ import {
   type EcmEmailType,
   type EcmExemptionType,
   type EcmFollowUpRule,
-} from "@/lib/ecmTypes";
+} from "@/lib/ecm/ecmTypes";
 import {
   computeLiveCustomerStatus,
   daysUntilDate,
   getMostUrgentActiveCertificate,
-} from "@/lib/ecmValidator";
+} from "@/lib/ecm/ecmValidator";
 
 export const dynamic = "force-dynamic";
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EcmDashboardRedesignPreview } from "@/components/EcmDashboardRedesignPreview";
+import { EcmDashboardRedesignPreview } from "@/components/ecm/EcmDashboardRedesignPreview";
 
 export const metadata: Metadata = {
   title: "Dashboard Redesign Preview — SaaSTaxCalc",

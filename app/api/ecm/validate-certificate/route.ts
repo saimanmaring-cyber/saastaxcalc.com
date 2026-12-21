@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
 import {
   invalidateWorkspaceLoadCacheNow,
   redisGetJson,
   scheduleRedisSetJson,
-} from "@/lib/ecmRedisCache";
-import { cancelScheduledRemindersForCustomer } from "@/lib/ecmServerReminders";
-import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { writeAuditEvent, writeAuditEvents, type AuditEventInput } from "@/lib/ecmAuditLog";
+} from "@/lib/ecm/ecmRedisCache";
+import { cancelScheduledRemindersForCustomer } from "@/lib/ecm/ecmServerReminders";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { writeAuditEvent, writeAuditEvents, type AuditEventInput } from "@/lib/ecm/ecmAuditLog";
 import {
   fetchOrgTeamMembers,
   getOrgComplianceReplyTo,
@@ -19,9 +19,9 @@ import {
   requireUnlockedOrg,
   resolveRequestedOrgContext,
   ServerOrgRow,
-} from "@/lib/ecmServerOrg";
-import { readOrgBillingState } from "@/lib/ecmBillingState";
-import { getDefaultTrialEndIso } from "@/lib/ecmTrial";
+} from "@/lib/ecm/ecmServerOrg";
+import { readOrgBillingState } from "@/lib/ecm/ecmBillingState";
+import { getDefaultTrialEndIso } from "@/lib/ecm/ecmTrial";
 import {
   ALL_US_STATES_51,
   deriveReminderCcEmails,
@@ -33,7 +33,7 @@ import {
   getEffectivePlanLimits,
   MAX_ASSOCIATED_USERS_PER_CUSTOMER,
   readCustomLimitsFromBranding,
-} from "@/lib/ecmTypes";
+} from "@/lib/ecm/ecmTypes";
 import {
   ALLOWED_UPLOAD_MIME_TYPES,
   CERTIFICATE_MAX_BYTES,
@@ -41,15 +41,15 @@ import {
   PDF_IMPORT_MAX_BYTES,
   STATE_PROOF_MAX_BYTES,
   sniffUploadMime,
-} from "@/lib/ecmUploadLimits";
+} from "@/lib/ecm/ecmUploadLimits";
 import {
   checkAndConsumeMonthlyAiScan,
   extractTextWithAzureDocumentIntelligence,
   getMonthlyAiScanLimit,
   resolveAiVisionKeys,
   scanCertificateWithAi,
-} from "@/lib/ecmAiScanner";
-import { evaluateCertificateVerification } from "@/lib/ecmCertificateVerification";
+} from "@/lib/ecm/ecmAiScanner";
+import { evaluateCertificateVerification } from "@/lib/ecm/ecmCertificateVerification";
 
 interface ValidateRequest {
   action?:

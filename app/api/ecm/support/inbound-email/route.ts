@@ -1,21 +1,21 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { getSupabaseServiceConfig, invalidateOrgContextByOrgId } from "@/lib/ecmServerOrg";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { getSupabaseServiceConfig, invalidateOrgContextByOrgId } from "@/lib/ecm/ecmServerOrg";
 import {
   findSupportThreadByTicketId,
   PUBLIC_CONTACT_ORG_ID,
   upsertSupportThreadToTable,
-} from "@/lib/ecmSupportStore";
+} from "@/lib/ecm/ecmSupportStore";
 import {
   readSupportThreadsFromBranding,
   SupportChatMessage,
   SupportThreadState,
   upsertSupportThread,
-} from "@/lib/ecmSupportTypes";
-import { sendSupportCustomerReplyEmail } from "@/lib/ecmSupportEmail";
-import { FOUNDER_ADMIN_EMAIL } from "@/lib/founderLocalGuard";
+} from "@/lib/ecm/ecmSupportTypes";
+import { sendSupportCustomerReplyEmail } from "@/lib/ecm/ecmSupportEmail";
+import { FOUNDER_ADMIN_EMAIL } from "@/lib/admin/founderLocalGuard";
 
 function cleanEnv(val?: string | null): string {
   return (val || "").replace(/^["']|["']$/g, "").trim();

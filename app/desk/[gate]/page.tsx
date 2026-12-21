@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { isValidSupportDeskGate } from "@/lib/supportDeskGate";
-import { HiddenSupportDeskClient } from "@/components/HiddenSupportDeskClient";
+import { isValidSupportDeskGate } from "@/lib/admin/supportDeskGate";
+import { HiddenSupportDeskClient } from "@/components/admin/HiddenSupportDeskClient";
 
 export const dynamic = "force-dynamic";
 

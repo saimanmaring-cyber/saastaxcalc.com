@@ -2,8 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BrandPageShell from "@/components/BrandPageShell";
-import BlogEmailCapture from "@/components/BlogEmailCapture";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import BlogEmailCapture from "@/components/marketing/BlogEmailCapture";
 import { getBlogPostBySlug, getPublishedBlogPosts } from "@/content/blogPosts";
 
 // Let a due scheduled post become available without another deployment.

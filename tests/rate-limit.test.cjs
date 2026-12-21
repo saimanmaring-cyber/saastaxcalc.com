@@ -64,7 +64,7 @@ function uniqueKey(prefix) {
 }
 
 test('checkRateLimit allows requests up to the limit and blocks over it', () => {
-  const { checkRateLimit } = loadTsModule('lib/ecmServerAuth.ts');
+  const { checkRateLimit } = loadTsModule('lib/ecm/ecmServerAuth.ts');
   const key = uniqueKey('t1');
   for (let i = 0; i < 5; i += 1) {
     const r = checkRateLimit(key, 5, 60_000);
@@ -77,7 +77,7 @@ test('checkRateLimit allows requests up to the limit and blocks over it', () => 
 });
 
 test('checkRateLimit keeps separate buckets per key', () => {
-  const { checkRateLimit } = loadTsModule('lib/ecmServerAuth.ts');
+  const { checkRateLimit } = loadTsModule('lib/ecm/ecmServerAuth.ts');
   const a = uniqueKey('t2a');
   const b = uniqueKey('t2b');
   assert.equal(checkRateLimit(a, 1, 60_000).allowed, true);
@@ -86,7 +86,7 @@ test('checkRateLimit keeps separate buckets per key', () => {
 });
 
 test('checkRateLimitDistributed falls back to in-memory limiting without Redis', async () => {
-  const auth = loadTsModule('lib/ecmServerAuth.ts');
+  const auth = loadTsModule('lib/ecm/ecmServerAuth.ts');
   const key = uniqueKey('t3');
   for (let i = 0; i < 3; i += 1) {
     const r = await auth.checkRateLimitDistributed(key, 3, 60_000);
@@ -98,7 +98,7 @@ test('checkRateLimitDistributed falls back to in-memory limiting without Redis',
 });
 
 test('redisRateLimit returns null when Upstash is unconfigured (fail-open signal)', async () => {
-  const cache = loadTsModule('lib/ecmRedisCache.ts');
+  const cache = loadTsModule('lib/ecm/ecmRedisCache.ts');
   const result = await cache.redisRateLimit(uniqueKey('t4'), 5, 60_000);
   assert.equal(result, null, 'unconfigured Redis must signal null so callers fall back');
 });

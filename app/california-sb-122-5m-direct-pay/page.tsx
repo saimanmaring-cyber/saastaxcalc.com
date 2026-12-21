@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
-import DirectPayChecker from "@/components/DirectPayChecker";
-import EmailCapture from "@/components/EmailCapture";
-import "@/components/TaxGuidePages.css";
-import { OFFICIAL_SOURCES } from "@/lib/taxData";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import DirectPayChecker from "@/components/tax/DirectPayChecker";
+import EmailCapture from "@/components/marketing/EmailCapture";
+import "@/components/marketing/TaxGuidePages.css";
+import { OFFICIAL_SOURCES } from "@/lib/tax/taxData";
 import {
   breadcrumbNode,
   faqNode,
@@ -14,7 +14,7 @@ import {
   softwareAppNode,
   webPageNode,
   webSiteNode,
-} from "@/lib/seo";
+} from "@/lib/shared/seo";
 
 const PAGE_PATH = "/california-sb-122-5m-direct-pay/";
 const PAGE_TITLE = "California SB 122 $5M Direct-Pay Rule (2027 SaaS Checker)";

@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const ts = require("typescript");
 
 function loadSessionGuard(mockGlobals = {}) {
-  const filePath = path.join(__dirname, "..", "lib", "ecmSessionGuard.ts");
+  const filePath = path.join(__dirname, "..", "lib", "ecm", "ecmSessionGuard.ts");
   const source = fs.readFileSync(filePath, "utf8");
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: {
@@ -19,7 +19,7 @@ function loadSessionGuard(mockGlobals = {}) {
     module: moduleObj,
     exports: moduleObj.exports,
     require: (id) => {
-      if (id === "./ecmSession") {
+      if (id === "./ecmSession" || id === "@/lib/ecm/ecmSession") {
         return {
           clearWorkspaceCacheOnLogout: mockGlobals.clearWorkspaceCacheOnLogout || (() => {}),
           getActiveOrg: mockGlobals.getActiveOrg || (() => ({ id: "org_1", name: "Acme" })),

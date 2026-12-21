@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { checkRateLimitDistributed, getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
-import { requireUnlockedOrg, resolveMemberOrgContext, ServerOrgRow } from "@/lib/ecmServerOrg";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { checkRateLimitDistributed, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
+import { requireUnlockedOrg, resolveMemberOrgContext, ServerOrgRow } from "@/lib/ecm/ecmServerOrg";
 
 export const dynamic = "force-dynamic";
 
@@ -111,8 +111,8 @@ async function patchOrgBranding(orgId: string, branding: Record<string, unknown>
   });
   if (!res.ok) return false;
   const [{ invalidateOrgContextByOrgId }, { invalidateWorkspaceLoadCacheNow }] = await Promise.all([
-    import("@/lib/ecmServerOrg"),
-    import("@/lib/ecmRedisCache"),
+    import("@/lib/ecm/ecmServerOrg"),
+    import("@/lib/ecm/ecmRedisCache"),
   ]);
   await Promise.all([
     invalidateOrgContextByOrgId(orgId),

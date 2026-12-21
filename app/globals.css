@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@import "../components/EcmTryAndShellStyles.css";
-@import "../components/PublicSiteStyles.css";
-@import "../components/EcmSubpagesExtraStyles.css";
+@import "../components/ecm/EcmTryAndShellStyles.css";
+@import "../components/layout/PublicSiteStyles.css";
+@import "../components/ecm/EcmSubpagesExtraStyles.css";
 
 :root {
   --page-bg: #e6ebdf;

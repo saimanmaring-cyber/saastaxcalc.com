@@ -1,4 +1,4 @@
-import { FaqItem } from "@/components/FaqAccordion";
+import { FaqItem } from "@/components/marketing/FaqAccordion";
 
 export type BlogCategory =
   | "State-by-State SaaS Tax"

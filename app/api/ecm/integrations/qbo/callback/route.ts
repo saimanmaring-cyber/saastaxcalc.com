@@ -1,9 +1,9 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { upsertErpConnection } from "@/lib/ecmErpStore";
-import { exchangeQboAuthCode, fetchQboCompanyName, getIntuitConfig } from "@/lib/ecmQbo";
-import { getSupabaseServiceConfig } from "@/lib/ecmServerOrg";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { upsertErpConnection } from "@/lib/ecm/ecmErpStore";
+import { exchangeQboAuthCode, fetchQboCompanyName, getIntuitConfig } from "@/lib/ecm/ecmQbo";
+import { getSupabaseServiceConfig } from "@/lib/ecm/ecmServerOrg";
 
 export const dynamic = "force-dynamic";
 

@@ -59,7 +59,7 @@ const nextServerMock = {
 };
 
 test('isPortalTokenExpired enforces 90-day expiry on open requests only', () => {
-  const { isPortalTokenExpired, PORTAL_TOKEN_MAX_AGE_MS } = loadTsModule('lib/ecmUploadLimits.ts');
+  const { isPortalTokenExpired, PORTAL_TOKEN_MAX_AGE_MS } = loadTsModule('lib/ecm/ecmUploadLimits.ts');
   const now = Date.now();
   const freshIso = new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString();
   const staleIso = new Date(now - PORTAL_TOKEN_MAX_AGE_MS - 60_000).toISOString();
@@ -77,7 +77,7 @@ test('session tokens verify, reject tampering, honor password revocation, and en
   process.env.NODE_ENV = 'production';
   process.env.ECM_SESSION_SECRET = 'test-signing-secret';
   try {
-    const auth = loadTsModule('lib/ecmServerAuth.ts');
+    const auth = loadTsModule('lib/ecm/ecmServerAuth.ts');
     const token = auth.createSessionToken('Alice@Example.com', false);
     const verified = auth.verifySessionToken(token);
     assert.equal(verified?.email, 'alice@example.com');
@@ -122,18 +122,18 @@ test('validate-certificate blocks unauthenticated workspace access, rejects expi
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
 
-  const auth = loadTsModule('lib/ecmServerAuth.ts');
-  const uploadLimits = loadTsModule('lib/ecmUploadLimits.ts');
+  const auth = loadTsModule('lib/ecm/ecmServerAuth.ts');
+  const uploadLimits = loadTsModule('lib/ecm/ecmUploadLimits.ts');
   const route = loadTsModule('app/api/ecm/validate-certificate/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmServerAuth': auth,
-    '@/lib/ecmUploadLimits': uploadLimits,
-    '@/lib/ecmRedisCache': {
+    '@/lib/ecm/ecmServerAuth': auth,
+    '@/lib/ecm/ecmUploadLimits': uploadLimits,
+    '@/lib/ecm/ecmRedisCache': {
       invalidateWorkspaceLoadCacheNow: async () => {},
       redisGetJson: async () => null,
       scheduleRedisSetJson: () => {},
     },
-    '@/lib/ecmServerOrg': {
+    '@/lib/ecm/ecmServerOrg': {
       fetchOrgTeamMembers: async () => [],
       invalidateOrgContextCache: async () => {},
       invalidateOrgContextByOrgId: async () => {},
@@ -141,7 +141,7 @@ test('validate-certificate blocks unauthenticated workspace access, rejects expi
       requireUnlockedOrg: () => null,
       resolveRequestedOrgContext: async () => null,
     },
-    '@/lib/ecmAiScanner': {
+    '@/lib/ecm/ecmAiScanner': {
       checkAndConsumeMonthlyAiScan: async () => ({ allowed: true, used: 0, limit: 100 }),
       extractTextWithAzureDocumentIntelligence: async () => null,
       resolveAiVisionKeys: () => ({}),
@@ -238,20 +238,20 @@ test('sync_workspace_save prevents operators/reviewers from mutating org, brandi
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
 
-  const auth = loadTsModule('lib/ecmServerAuth.ts');
-  const uploadLimits = loadTsModule('lib/ecmUploadLimits.ts');
+  const auth = loadTsModule('lib/ecm/ecmServerAuth.ts');
+  const uploadLimits = loadTsModule('lib/ecm/ecmUploadLimits.ts');
   const token = auth.createSessionToken('operator@example.com', false);
 
   const route = loadTsModule('app/api/ecm/validate-certificate/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmServerAuth': auth,
-    '@/lib/ecmUploadLimits': uploadLimits,
-    '@/lib/ecmRedisCache': {
+    '@/lib/ecm/ecmServerAuth': auth,
+    '@/lib/ecm/ecmUploadLimits': uploadLimits,
+    '@/lib/ecm/ecmRedisCache': {
       invalidateWorkspaceLoadCacheNow: async () => {},
       redisGetJson: async () => null,
       scheduleRedisSetJson: () => {},
     },
-    '@/lib/ecmServerOrg': {
+    '@/lib/ecm/ecmServerOrg': {
       fetchOrgTeamMembers: async () => [],
       getOrgComplianceReplyTo: (org) => org.reply_to_email,
       invalidateOrgContextCache: async () => {},
@@ -279,7 +279,7 @@ test('sync_workspace_save prevents operators/reviewers from mutating org, brandi
         },
       }),
     },
-    '@/lib/ecmAiScanner': {
+    '@/lib/ecm/ecmAiScanner': {
       checkAndConsumeMonthlyAiScan: async () => ({ allowed: true, used: 0, limit: 100 }),
       extractTextWithAzureDocumentIntelligence: async () => null,
       resolveAiVisionKeys: () => ({}),
@@ -372,7 +372,7 @@ test('sync_workspace_save prevents operators/reviewers from mutating org, brandi
 });
 
 test('getOrgComplianceReplyTo uses branding._replyToEmail without mutating owner login email', () => {
-  const { getOrgComplianceReplyTo } = loadTsModule('lib/ecmServerOrg.ts', {
+  const { getOrgComplianceReplyTo } = loadTsModule('lib/ecm/ecmServerOrg.ts', {
     'next/server': nextServerMock,
     './ecmRedisCache': { redisDel: async () => {}, redisGetJson: async () => null, scheduleRedisSetJson: () => {} },
   });
@@ -403,16 +403,16 @@ test('sync_workspace_save stores custom reply-to in branding._replyToEmail and p
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
 
-  const auth = loadTsModule('lib/ecmServerAuth.ts');
-  const uploadLimits = loadTsModule('lib/ecmUploadLimits.ts');
+  const auth = loadTsModule('lib/ecm/ecmServerAuth.ts');
+  const uploadLimits = loadTsModule('lib/ecm/ecmUploadLimits.ts');
   const token = auth.createSessionToken('owner@example.com', false);
 
   let patchBody = null;
   const route = loadTsModule('app/api/ecm/validate-certificate/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmServerAuth': auth,
-    '@/lib/ecmUploadLimits': uploadLimits,
-    '@/lib/ecmBrandingPatch': {
+    '@/lib/ecm/ecmServerAuth': auth,
+    '@/lib/ecm/ecmUploadLimits': uploadLimits,
+    '@/lib/ecm/ecmBrandingPatch': {
       atomicPatchOrgBranding: async ({ mutate, extraColumns }) => {
         const currentBranding = {
           _authHash: 'secret-hash',
@@ -426,12 +426,12 @@ test('sync_workspace_save stores custom reply-to in branding._replyToEmail and p
         return { ok: true };
       },
     },
-    '@/lib/ecmRedisCache': {
+    '@/lib/ecm/ecmRedisCache': {
       invalidateWorkspaceLoadCacheNow: async () => {},
       redisGetJson: async () => null,
       scheduleRedisSetJson: () => {},
     },
-    '@/lib/ecmServerOrg': {
+    '@/lib/ecm/ecmServerOrg': {
       fetchOrgTeamMembers: async () => [],
       getOrgComplianceReplyTo: (o, fb = '') => o?.branding?._replyToEmail || o?.reply_to_email || fb,
       invalidateOrgContextCache: async () => {},
@@ -458,7 +458,7 @@ test('sync_workspace_save stores custom reply-to in branding._replyToEmail and p
         },
       }),
     },
-    '@/lib/ecmAiScanner': {
+    '@/lib/ecm/ecmAiScanner': {
       checkAndConsumeMonthlyAiScan: async () => ({ allowed: true, used: 0, limit: 100 }),
       extractTextWithAzureDocumentIntelligence: async () => null,
       resolveAiVisionKeys: () => ({}),
@@ -532,20 +532,20 @@ test('sync_workspace_save blocks non-reviewers from forging customer valid statu
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
 
-  const auth = loadTsModule('lib/ecmServerAuth.ts');
-  const uploadLimits = loadTsModule('lib/ecmUploadLimits.ts');
+  const auth = loadTsModule('lib/ecm/ecmServerAuth.ts');
+  const uploadLimits = loadTsModule('lib/ecm/ecmUploadLimits.ts');
   const token = auth.createSessionToken('operator@example.com', false);
 
   const route = loadTsModule('app/api/ecm/validate-certificate/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmServerAuth': auth,
-    '@/lib/ecmUploadLimits': uploadLimits,
-    '@/lib/ecmRedisCache': {
+    '@/lib/ecm/ecmServerAuth': auth,
+    '@/lib/ecm/ecmUploadLimits': uploadLimits,
+    '@/lib/ecm/ecmRedisCache': {
       invalidateWorkspaceLoadCacheNow: async () => {},
       redisGetJson: async () => null,
       scheduleRedisSetJson: () => {},
     },
-    '@/lib/ecmServerOrg': {
+    '@/lib/ecm/ecmServerOrg': {
       fetchOrgTeamMembers: async () => [],
       getOrgComplianceReplyTo: (o, fb = '') => o?.branding?._replyToEmail || o?.reply_to_email || fb,
       invalidateOrgContextCache: async () => {},
@@ -572,7 +572,7 @@ test('sync_workspace_save blocks non-reviewers from forging customer valid statu
         },
       }),
     },
-    '@/lib/ecmAiScanner': {
+    '@/lib/ecm/ecmAiScanner': {
       checkAndConsumeMonthlyAiScan: async () => ({ allowed: true, used: 0, limit: 100 }),
       extractTextWithAzureDocumentIntelligence: async () => null,
       resolveAiVisionKeys: () => ({}),
@@ -720,7 +720,7 @@ test('sync_workspace_save blocks non-reviewers from forging customer valid statu
 
 
 test('branding compare-and-swap fails closed when the database rejects its guard', async () => {
-  const { atomicPatchOrgBranding } = loadTsModule('lib/ecmBrandingPatch.ts');
+  const { atomicPatchOrgBranding } = loadTsModule('lib/ecm/ecmBrandingPatch.ts');
   const origFetch = global.fetch;
   let patches = 0;
   try {
@@ -748,8 +748,8 @@ test('billing webhooks retry when their workspace cannot be looked up or matched
   const originalFetch = global.fetch;
   const route = loadTsModule('app/api/ecm/dodo-webhook/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmServerOrg': { getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }) },
-    '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+    '@/lib/ecm/ecmServerOrg': { getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }) },
+    '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
   });
   const makeRequest = () => {
     const body = JSON.stringify({ type: 'subscription.active', data: { subscription_id: 'sub_test' } });
@@ -786,10 +786,10 @@ test('billing force sync verifies the linked subscription before reconciling a p
   let saved = null;
   const route = loadTsModule('app/api/ecm/dodo-checkout/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmServerAuth': { getClientIp: () => 'test', checkRateLimitDistributed: async () => ({ allowed: true }), getSessionFromRequest: () => ({ email: 'owner@example.com', iat: 1 }) },
-    '@/lib/ecmServerOrg': { getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }), resolveMemberOrgContext: async () => ({ org: { id: 'org-1', reply_to_email: 'owner@example.com' }, isOrgOwner: true }), invalidateOrgContextByOrgId: async () => {} },
-    '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
-    '@/lib/ecmBrandingPatch': { atomicPatchOrgBranding: async (args) => { saved = args.extraColumns; return { ok: true }; } },
+    '@/lib/ecm/ecmServerAuth': { getClientIp: () => 'test', checkRateLimitDistributed: async () => ({ allowed: true }), getSessionFromRequest: () => ({ email: 'owner@example.com', iat: 1 }) },
+    '@/lib/ecm/ecmServerOrg': { getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }), resolveMemberOrgContext: async () => ({ org: { id: 'org-1', reply_to_email: 'owner@example.com' }, isOrgOwner: true }), invalidateOrgContextByOrgId: async () => {} },
+    '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+    '@/lib/ecm/ecmBrandingPatch': { atomicPatchOrgBranding: async (args) => { saved = args.extraColumns; return { ok: true }; } },
   });
   const request = () => new Request('https://saastaxcalc.com/api/ecm/dodo-checkout/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'sync', force_refresh: true }) });
   let mode = 'active';
@@ -845,8 +845,8 @@ test('Task 1: legacy Dodo Edge Functions fail closed, webhook hides internal err
   try {
     const webhookRoute = loadTsModule('app/api/ecm/dodo-webhook/route.ts', {
       'next/server': nextServerMock,
-      '@/lib/ecmServerOrg': { getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }) },
-      '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+      '@/lib/ecm/ecmServerOrg': { getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }) },
+      '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {}, redisRateLimit: async () => null },
     });
     const body = JSON.stringify({ type: 'subscription.active', data: { subscription_id: 'sub_leak_check' } });
     const id = 'evt_task1_leak';
@@ -872,14 +872,14 @@ test('Task 1: legacy Dodo Edge Functions fail closed, webhook hides internal err
     let auditLogged = null;
     const adminRoute = loadTsModule('app/api/admin/route.ts', {
       'next/server': nextServerMock,
-      '@/lib/founderLocalGuard': { FOUNDER_ADMIN_EMAIL: 'founder@saastaxcalc.com', requireLocalFounder: () => ({ ok: true, email: 'founder@saastaxcalc.com' }) },
-      '@/lib/ecmServerOrg': {
+      '@/lib/admin/founderLocalGuard': { FOUNDER_ADMIN_EMAIL: 'founder@saastaxcalc.com', isLocalAdminRequest: () => true, getAdminSessionFromRequest: async () => ({ email: 'founder@saastaxcalc.com' }), requireLocalFounder: () => ({ ok: true, email: 'founder@saastaxcalc.com' }) },
+      '@/lib/ecm/ecmServerOrg': {
         getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }),
         invalidateOrgContextByOrgId: async () => {},
         normalizeRole: (r) => r,
       },
-      '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
-      '@/lib/ecmBrandingPatch': {
+      '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {}, redisRateLimit: async () => null },
+      '@/lib/ecm/ecmBrandingPatch': {
         atomicPatchOrgBranding: async ({ mutate }) => {
           mutatedBranding = mutate({
             _onHoldSince: '2026-01-01T00:00:00.000Z',
@@ -892,13 +892,13 @@ test('Task 1: legacy Dodo Edge Functions fail closed, webhook hides internal err
           return { ok: true, branding: mutatedBranding };
         },
       },
-      '@/lib/ecmAuditLog': {
+      '@/lib/ecm/ecmAuditLog': {
         writeAuditEvent: async (_cfg, ev) => { auditLogged = ev; },
       },
-      '@/lib/readinessHelper': { listResendLeads: async () => [] },
-      '@/lib/ecmSupportStorage': { hydrateSupportThreadsAttachments: async (t) => t, uploadSupportAttachmentToStorage: async () => null },
-      '@/lib/ecmSupportEmail': { sendSupportCustomerReplyEmail: async () => ({ ok: true }) },
-      '@/lib/ecmSupportStore': {
+      '@/lib/tax/readinessHelper': { listResendLeads: async () => [] },
+      '@/lib/ecm/ecmSupportStorage': { hydrateSupportThreadsAttachments: async (t) => t, uploadSupportAttachmentToStorage: async () => null },
+      '@/lib/ecm/ecmSupportEmail': { sendSupportCustomerReplyEmail: async () => ({ ok: true }) },
+      '@/lib/ecm/ecmSupportStore': {
         findSupportThreadByTicketId: async () => ({ ok: false }),
         listAllAdminSupportThreadsFromTable: async () => ({ ok: false, threads: [] }),
         PUBLIC_CONTACT_ORG_ID: 'public',
@@ -959,7 +959,7 @@ test('Task 2: single-source-of-truth billing state normalizes status fail-closed
     normalizePlanTier,
     normalizeBillingInterval,
     stripTypedBillingColumns,
-  } = loadTsModule('lib/ecmBillingState.ts');
+  } = loadTsModule('lib/ecm/ecmBillingState.ts');
 
   // 1. Fail-closed status normalization (case-insensitive, US spelling, unknown -> pending_payment)
   assert.equal(normalizeSubscriptionStatus('ACTIVE'), 'active');
@@ -1069,20 +1069,20 @@ test('Task 2: single-source-of-truth billing state normalizes status fail-closed
 
   // 6. Frontend Settings UI reads canonical ws.org.cancelAtPeriodEnd (survives reload)
   const settingsSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'components/EcmUnifiedSettings.tsx'),
+    path.resolve(process.cwd(), 'components/ecm/EcmUnifiedSettings.tsx'),
     'utf8'
   );
   assert.match(settingsSrc, /ws\.org\.cancelAtPeriodEnd/);
 });
 
 test('Task 3: Dodo client fails closed on invalid/mismatched env, product mapping rejects placeholders & duplicates, and 503 hides env var names', async () => {
-  const { getDodoClient, validateDodoEnvironmentConfig } = loadTsModule('lib/dodoClient.ts');
+  const { getDodoClient, validateDodoEnvironmentConfig } = loadTsModule('lib/billing/dodoClient.ts');
   const {
     resolveDodoProductId,
     resolvePlanFromDodoProductId,
     validateDodoBillingConfig,
-  } = loadTsModule('lib/ecmDodoPlans.ts');
-  const { ECM_PLAN_LIMITS, getPlanPriceUsd } = loadTsModule('lib/ecmTypes.ts');
+  } = loadTsModule('lib/ecm/ecmDodoPlans.ts');
+  const { ECM_PLAN_LIMITS, getPlanPriceUsd } = loadTsModule('lib/ecm/ecmTypes.ts');
 
   const envKeys = [
     'DODO_PAYMENTS_API_KEY',
@@ -1174,12 +1174,12 @@ test('Task 3: Dodo client fails closed on invalid/mismatched env, product mappin
     try {
       const checkoutRoute = loadTsModule('app/api/ecm/dodo-checkout/route.ts', {
         'next/server': nextServerMock,
-        '@/lib/ecmServerAuth': {
+        '@/lib/ecm/ecmServerAuth': {
           getClientIp: () => 'test',
           checkRateLimitDistributed: async () => ({ allowed: true }),
           getSessionFromRequest: () => ({ email: 'owner@example.com', iat: 1 }),
         },
-        '@/lib/ecmServerOrg': {
+        '@/lib/ecm/ecmServerOrg': {
           getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }),
           resolveMemberOrgContext: async () => ({
             org: { id: 'org-1', reply_to_email: 'owner@example.com', plan_tier: 'starter' },
@@ -1187,8 +1187,8 @@ test('Task 3: Dodo client fails closed on invalid/mismatched env, product mappin
           }),
           invalidateOrgContextByOrgId: async () => {},
         },
-        '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
-        '@/lib/ecmBrandingPatch': { atomicPatchOrgBranding: async () => ({ ok: true }) },
+        '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {}, redisRateLimit: async () => null },
+        '@/lib/ecm/ecmBrandingPatch': { atomicPatchOrgBranding: async () => ({ ok: true }) },
       });
 
       global.fetch = async (url) => {
@@ -1265,19 +1265,19 @@ test('Task 4: webhook enforces signature/timestamp/size, atomic idempotency clai
 
   const route = loadTsModule('app/api/ecm/dodo-webhook/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmServerOrg': {
+    '@/lib/ecm/ecmServerOrg': {
       getSupabaseServiceConfig: () => ({ supabaseUrl: 'https://example.supabase.co', headers: {}, serviceKey: 'test' }),
       invalidateOrgContextByOrgId: async () => {},
     },
-    '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
-    '@/lib/ecmBrandingPatch': {
+    '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+    '@/lib/ecm/ecmBrandingPatch': {
       atomicPatchOrgBranding: async ({ mutate, extraColumns }) => {
         patchedExtra = extraColumns;
         mutate({});
         return { ok: true };
       },
     },
-    '@/lib/ecmAuditLog': {
+    '@/lib/ecm/ecmAuditLog': {
       writeAuditEvent: async (_db, ev) => {
         auditEvents.push(ev);
       },
@@ -1461,7 +1461,7 @@ test('Task 4: webhook enforces signature/timestamp/size, atomic idempotency clai
 });
 
 test('Task 5: computeTrialStatus enforces exact expiry boundaries and 5-day on_hold grace period', () => {
-  const { computeTrialStatus, TRIAL_DURATION_DAYS, ON_HOLD_GRACE_DAYS } = loadTsModule('lib/ecmTrial.ts');
+  const { computeTrialStatus, TRIAL_DURATION_DAYS, ON_HOLD_GRACE_DAYS } = loadTsModule('lib/ecm/ecmTrial.ts');
   const DAY = 24 * 60 * 60 * 1000;
   const startMs = Date.parse('2026-01-01T00:00:00.000Z');
   const endMs = startMs + TRIAL_DURATION_DAYS * DAY;
@@ -1531,13 +1531,13 @@ test('Task 5: dodo-checkout allows reactivating trialing cancel_at_period_end an
 
   const route = loadTsModule('app/api/ecm/dodo-checkout/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmOrigin': { isTrustedRequestOrigin: () => true },
-    '@/lib/ecmServerAuth': {
+    '@/lib/ecm/ecmOrigin': { isTrustedRequestOrigin: () => true },
+    '@/lib/ecm/ecmServerAuth': {
       getClientIp: () => '127.0.0.1',
       checkRateLimitDistributed: async () => ({ allowed: true }),
       getSessionFromRequest: () => ({ email: 'owner@example.com', iat: 1 }),
     },
-    '@/lib/ecmServerOrg': {
+    '@/lib/ecm/ecmServerOrg': {
       getSupabaseServiceConfig: () => ({
         supabaseUrl: 'http://localhost:54321',
         headers: {},
@@ -1550,8 +1550,8 @@ test('Task 5: dodo-checkout allows reactivating trialing cancel_at_period_end an
       }),
       invalidateOrgContextByOrgId: async () => {},
     },
-    '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
-    '@/lib/ecmBrandingPatch': { atomicPatchOrgBranding: async () => ({ ok: true }) },
+    '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+    '@/lib/ecm/ecmBrandingPatch': { atomicPatchOrgBranding: async () => ({ ok: true }) },
   });
 
   try {
@@ -1676,8 +1676,8 @@ test('Task 5: cron-renewals expires overdue cardless trials and deduplicates bil
 
   const route = loadTsModule('app/api/ecm/cron-renewals/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
-    '@/lib/ecmBrandingPatch': {
+    '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+    '@/lib/ecm/ecmBrandingPatch': {
       atomicPatchOrgBranding: async () => ({ ok: true }),
       cloneBrandingMap: (cur, key) => {
         const raw = cur && typeof cur[key] === 'object' && cur[key] !== null ? cur[key] : {};
@@ -1762,25 +1762,25 @@ test('Task 6: validate-certificate enforces upload tier gates, multi-entity lock
   const makeRoute = () =>
     loadTsModule('app/api/ecm/validate-certificate/route.ts', {
       'next/server': nextServerMock,
-      '@/lib/ecmOrigin': { isTrustedRequestOrigin: () => true },
-      '@/lib/ecmServerAuth': {
+      '@/lib/ecm/ecmOrigin': { isTrustedRequestOrigin: () => true },
+      '@/lib/ecm/ecmServerAuth': {
         getClientIp: () => '127.0.0.1',
         checkRateLimitDistributed: async () => ({ allowed: true }),
         getSessionFromRequest: () => ({ email: 'owner@example.com', iat: 1 }),
       },
-      '@/lib/ecmRedisCache': {
+      '@/lib/ecm/ecmRedisCache': {
         invalidateWorkspaceLoadCacheNow: async () => {},
         redisGetJson: async () => null,
         scheduleRedisSetJson: () => {},
       },
-      '@/lib/ecmBrandingPatch': {
+      '@/lib/ecm/ecmBrandingPatch': {
         atomicPatchOrgBranding: async () => ({ ok: true }),
       },
-      '@/lib/ecmAuditLog': {
+      '@/lib/ecm/ecmAuditLog': {
         writeAuditEvent: async () => true,
         writeAuditEvents: async () => true,
       },
-      '@/lib/ecmServerOrg': {
+      '@/lib/ecm/ecmServerOrg': {
         fetchOrgTeamMembers: async () => [],
         getOrgComplianceReplyTo: (o) => o?.reply_to_email || 'owner@example.com',
         getOrgOwnerEmail: (o) => o?.reply_to_email || 'owner@example.com',
@@ -1818,7 +1818,7 @@ test('Task 6: validate-certificate enforces upload tier gates, multi-entity lock
           },
         }),
       },
-      '@/lib/ecmAiScanner': {
+      '@/lib/ecm/ecmAiScanner': {
         checkAndConsumeMonthlyAiScan: async () => ({ allowed: true, used: 0, limit: 100 }),
         extractTextWithAzureDocumentIntelligence: async () => null,
         getMonthlyAiScanLimit: () => 100,
@@ -1971,8 +1971,8 @@ test('Task 6: accept_invite blocks locked workspaces (402) and post-downgrade se
 
   const authRoute = loadTsModule('app/api/ecm/auth/route.ts', {
     'next/server': nextServerMock,
-    '@/lib/ecmOrigin': { isTrustedRequestOrigin: () => true },
-    '@/lib/ecmServerAuth': {
+    '@/lib/ecm/ecmOrigin': { isTrustedRequestOrigin: () => true },
+    '@/lib/ecm/ecmServerAuth': {
       applyClearSessionCookies: () => {},
       applySessionCookies: () => {},
       checkRateLimitDistributed: async () => ({ allowed: true, retryAfterSec: 0 }),
@@ -1984,7 +1984,7 @@ test('Task 6: accept_invite blocks locked workspaces (402) and post-downgrade se
       verifyPassword: () => false,
       verifyResetCode: () => false,
     },
-    '@/lib/ecmServerOrg': {
+    '@/lib/ecm/ecmServerOrg': {
       fetchOrgTeamMembers: async () => mockTeamMembers,
       getOrgOwnerEmail: (o) => o?.reply_to_email || 'owner@example.com',
       hashInviteToken: () => 'ihash',
@@ -2002,14 +2002,14 @@ test('Task 6: accept_invite blocks locked workspaces (402) and post-downgrade se
       resolveRequestedOrgContext: async () => null,
       verifyInviteToken: (_email, token, hash) => token === 'valid-token' && hash === 'valid-hash',
     },
-    '@/lib/ecmBrandingPatch': {
+    '@/lib/ecm/ecmBrandingPatch': {
       atomicPatchOrgBranding: async () => ({ ok: true }),
       cloneBrandingMap: () => ({}),
     },
-    '@/lib/ecmAuditLog': {
+    '@/lib/ecm/ecmAuditLog': {
       writeAuditEvent: async () => true,
     },
-    '@/lib/ecmRedisCache': {
+    '@/lib/ecm/ecmRedisCache': {
       invalidateWorkspaceLoadCacheNow: async () => {},
     },
   });
@@ -2122,12 +2122,12 @@ test('Task 7: billing-history enforces owner RBAC, merges local ledger statuses,
           },
         },
       },
-      '@/lib/ecmServerAuth': {
+      '@/lib/ecm/ecmServerAuth': {
         getSessionFromRequest: () => ({ userId: 'u-t7', email: 'owner@example.com', iat: Math.floor(Date.now() / 1000) }),
         getClientIp: () => '127.0.0.1',
         checkRateLimitDistributed: async () => ({ allowed: true, retryAfterSec: 0 }),
       },
-      '@/lib/ecmServerOrg': {
+      '@/lib/ecm/ecmServerOrg': {
         getSupabaseServiceConfig: () => ({
           supabaseUrl: 'http://localhost:54321',
           headers: { apikey: 'test-key', Authorization: 'Bearer test-key' },
@@ -2145,14 +2145,14 @@ test('Task 7: billing-history enforces owner RBAC, merges local ledger statuses,
           },
         }),
       },
-      '@/lib/ecmRedisCache': {
+      '@/lib/ecm/ecmRedisCache': {
         redisGetJson: async () => {
           redisGetCalls += 1;
           return redisCachedValue;
         },
         scheduleRedisSetJson: () => {},
       },
-      '@/lib/dodoClient': {
+      '@/lib/billing/dodoClient': {
         extractDodoError: (err) => ({ message: String(err?.message || err || 'Dodo error'), status: 503 }),
         getDodoClient: () => ({
           ok: true,
@@ -2336,7 +2336,7 @@ test('Task 7: billing-history enforces owner RBAC, merges local ledger statuses,
 });
 
 test('Task 8: safeLog redacts secrets and email PII while stripping SDK headers', () => {
-  const safeLog = loadTsModule(path.join(__dirname, '..', 'lib/safeLog.ts'));
+  const safeLog = loadTsModule(path.join(__dirname, '..', 'lib/shared/safeLog.ts'));
 
   const redacted = safeLog.sanitizeLogString(
     'Auth failed for owner@example.com with Bearer secret_abc123 dodo_live_99887766 whsec_mysecret123 re_resendkey99'
@@ -2379,9 +2379,9 @@ test('Task 8: reconcileDodoSubscriptions fixes drifted billing state, skips rece
   const invalidatedIds = [];
 
   const dodoReconcile = loadTsModule(
-    path.join(__dirname, '..', 'lib/dodoReconcile.ts'),
+    path.join(__dirname, '..', 'lib/billing/dodoReconcile.ts'),
     {
-      '@/lib/dodoClient': {
+      '@/lib/billing/dodoClient': {
         getDodoClient: () => ({
           ok: true,
           environment: 'test_mode',
@@ -2409,30 +2409,30 @@ test('Task 8: reconcileDodoSubscriptions fixes drifted billing state, skips rece
           },
         }),
       },
-      '@/lib/ecmDodoPlans': {
+      '@/lib/ecm/ecmDodoPlans': {
         resolvePlanFromDodoProductId: (pid) => {
           if (pid === 'pdt_growth_live_m') return { planTier: 'growth', billingInterval: 'monthly' };
           if (pid === 'pdt_starter_live_m') return { planTier: 'starter', billingInterval: 'monthly' };
           return null;
         },
       },
-      '@/lib/ecmAuditLog': {
+      '@/lib/ecm/ecmAuditLog': {
         writeAuditEvent: async (_cfg, ev) => {
           auditWrites.push(ev);
         },
       },
-      '@/lib/ecmBrandingPatch': {
+      '@/lib/ecm/ecmBrandingPatch': {
         atomicPatchOrgBranding: async ({ mutate }) => {
           mutate({});
           return { ok: true };
         },
       },
-      '@/lib/ecmRedisCache': {
+      '@/lib/ecm/ecmRedisCache': {
         invalidateWorkspaceLoadCacheNow: async (id) => {
           invalidatedIds.push(`ws:${id}`);
         },
       },
-      '@/lib/ecmServerOrg': {
+      '@/lib/ecm/ecmServerOrg': {
         invalidateOrgContextByOrgId: async (id) => {
           invalidatedIds.push(`org:${id}`);
         },
@@ -2532,7 +2532,7 @@ test('Task 8: reconcileDodoSubscriptions fixes drifted billing state, skips rece
             },
           },
         },
-        '@/lib/dodoReconcile': {
+        '@/lib/billing/dodoReconcile': {
           reconcileDodoSubscriptions: async () => ({
             ok: true,
             checked: 3,

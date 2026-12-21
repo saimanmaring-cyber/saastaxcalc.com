@@ -1,6 +1,6 @@
 "use client";
 
-import { computeTrialStatus } from "@/lib/ecmTrial";
+import { computeTrialStatus } from "@/lib/ecm/ecmTrial";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -49,8 +49,8 @@ import {
   Megaphone,
   Plug,
 } from "lucide-react";
-import { playSupportChime } from "@/lib/supportChime";
-import "@/components/EcmDashboardStyles.css";
+import { playSupportChime } from "@/lib/admin/supportChime";
+import "@/components/ecm/EcmDashboardStyles.css";
 import { ECM_PLAN_LIMITS,
   ECM_ROLE_META,
   getEffectivePlanLimits,
@@ -68,7 +68,7 @@ import { ECM_PLAN_LIMITS,
   EcmWorkspaceState,
   evaluateCustomerNexus,
   getCustomerAllStates,
-} from "@/lib/ecmTypes";
+} from "@/lib/ecm/ecmTypes";
 import { saveOrgProfile,
   clearActiveOrg,
   clearWorkspaceCacheOnLogout,
@@ -76,13 +76,13 @@ import { saveOrgProfile,
   listEntitiesForUser,
   setActiveOrg,
   writeOrgWorkspace,
-} from "@/lib/ecmSession";
+} from "@/lib/ecm/ecmSession";
 import {
   broadcastLogoutSignal,
   getLoginRedirectUrl,
   startSessionLivenessGuard,
   verifyServerSessionAlive,
-} from "@/lib/ecmSessionGuard";
+} from "@/lib/ecm/ecmSessionGuard";
 import {
   addExemptCustomer,
   applyEmailDeliveryResult,
@@ -109,8 +109,8 @@ import {
   syncWorkspaceToCloud,
   updateExemptCustomer,
   updateNexusStates,
-} from "@/lib/ecmWorkflow";
-import { computeLiveCustomerStatus, daysUntilDate } from "@/lib/ecmValidator";
+} from "@/lib/ecm/ecmWorkflow";
+import { computeLiveCustomerStatus, daysUntilDate } from "@/lib/ecm/ecmValidator";
 import {
   customerFormNumbers,
   customerMatchesAnyForm,
@@ -118,10 +118,10 @@ import {
   sortCustomers,
   type CustomerSortDir,
   type CustomerSortKey,
-} from "@/lib/ecmDashboardInsights";
+} from "@/lib/ecm/ecmDashboardInsights";
 import { formatCertificateValidity,
-  getStateComplianceRule, getStateVerifyInfo, isSstState } from "@/lib/ecmStateRules";
-import { generateAuditZip } from "@/lib/ecmZip";
+  getStateComplianceRule, getStateVerifyInfo, isSstState } from "@/lib/ecm/ecmStateRules";
+import { generateAuditZip } from "@/lib/ecm/ecmZip";
 import {
   buildAuditExportRows,
   buildCleanCsv,
@@ -129,7 +129,7 @@ import {
   buildCustomerExportRows,
   buildXlsxBlob,
   triggerBrowserDownload,
-} from "@/lib/ecmExport";
+} from "@/lib/ecm/ecmExport";
 import {
   AddCustomerModal,
   BulkEditCustomersModal,
@@ -141,51 +141,51 @@ import {
   ReviewCertificateModal,
   SendEmailModal,
   UnifiedRemindersModal,
-} from "@/components/EcmModals";
-import { EcmBulkOcrModal, BulkOcrCommitItem } from "@/components/EcmBulkOcrModal";
-import { EcmAuditExportModal } from "@/components/EcmAuditExportModal";
-import { EcmExportPopover } from "@/components/EcmExportPopover";
-import { EcmImportPopover } from "@/components/EcmImportPopover";
-import { EcmRemindersScheduleModal } from "@/components/EcmRemindersScheduleModal";
-import { EcmAlertsRemindersView } from "@/components/EcmAlertsRemindersView";
-import { EcmFormsLibraryView } from "@/components/EcmFormsLibraryView";
+} from "@/components/ecm/EcmModals";
+import { EcmBulkOcrModal, BulkOcrCommitItem } from "@/components/ecm/EcmBulkOcrModal";
+import { EcmAuditExportModal } from "@/components/ecm/EcmAuditExportModal";
+import { EcmExportPopover } from "@/components/ecm/EcmExportPopover";
+import { EcmImportPopover } from "@/components/ecm/EcmImportPopover";
+import { EcmRemindersScheduleModal } from "@/components/ecm/EcmRemindersScheduleModal";
+import { EcmAlertsRemindersView } from "@/components/ecm/EcmAlertsRemindersView";
+import { EcmFormsLibraryView } from "@/components/ecm/EcmFormsLibraryView";
 import {
   EcmCertificatesVaultView,
   type DemoCertificateUploadPayload,
-} from "@/components/EcmCertificatesVaultView";
-import { CustomerDrawerTab, EcmCustomerDetailDrawer } from "@/components/EcmCustomerDetailDrawer";
-import { EcmRowActionMenu } from "@/components/EcmRowActionMenu";
-import { EcmComplianceOverviewView } from "@/components/EcmComplianceOverviewView";
+} from "@/components/ecm/EcmCertificatesVaultView";
+import { CustomerDrawerTab, EcmCustomerDetailDrawer } from "@/components/ecm/EcmCustomerDetailDrawer";
+import { EcmRowActionMenu } from "@/components/ecm/EcmRowActionMenu";
+import { EcmComplianceOverviewView } from "@/components/ecm/EcmComplianceOverviewView";
 import {
   EcmStateExposurePanel,
   formatAuditAction,
-} from "@/components/EcmDashboardSubpages";
-import { EcmAuditTrailView } from "@/components/EcmAuditTrailView";
-import { EcmIntegrationsView } from "@/components/EcmIntegrationsView";
-import { downloadCustomerDefensePacket } from "@/lib/ecmDefensePacket";
-import { EcmReportsView } from "@/components/EcmReportsView";
-import { EcmCardTrialGate, EcmUnifiedSettings, SettingsTabKey, type CheckoutStatusNotice } from "@/components/EcmUnifiedSettings";
+} from "@/components/ecm/EcmDashboardSubpages";
+import { EcmAuditTrailView } from "@/components/ecm/EcmAuditTrailView";
+import { EcmIntegrationsView } from "@/components/ecm/EcmIntegrationsView";
+import { downloadCustomerDefensePacket } from "@/lib/ecm/ecmDefensePacket";
+import { EcmReportsView } from "@/components/ecm/EcmReportsView";
+import { EcmCardTrialGate, EcmUnifiedSettings, SettingsTabKey, type CheckoutStatusNotice } from "@/components/ecm/EcmUnifiedSettings";
 import {
   EcmMascotGuide,
   emitMascotEvent,
   type MascotAgentAction,
   type TryModeGuideConfig,
-} from "@/components/EcmMascotGuide";
-import type { MascotWorkspaceSummary } from "@/lib/ecmMascotTypes";
+} from "@/components/ecm/EcmMascotGuide";
+import type { MascotWorkspaceSummary } from "@/lib/ecm/ecmMascotTypes";
 import {
   EcmTryConfettiBurst,
   EcmTryGovFormSignModal,
   EcmTryLiveScanOverlay,
   TRY_HANDWRITTEN_SAMPLE_PDF,
   type TryGovFormResult,
-} from "@/components/EcmTryItOverlay";
-import { EcmTrySignupFunnel } from "@/components/EcmTrySignupFunnel";
-import { EcmTryBirdsEntrance } from "@/components/EcmTryBirdsEntrance";
-import { useTryVoiceover } from "@/lib/useTryVoiceover";
+} from "@/components/ecm/EcmTryItOverlay";
+import { EcmTrySignupFunnel } from "@/components/ecm/EcmTrySignupFunnel";
+import { EcmTryBirdsEntrance } from "@/components/ecm/EcmTryBirdsEntrance";
+import { useTryVoiceover } from "@/lib/shared/useTryVoiceover";
 import {
   TRY_SAMPLE_CUSTOMER,
   buildTrySampleCertificateDataUrl,
-} from "@/lib/ecmTryItData";
+} from "@/lib/ecm/ecmTryItData";
 
 type SidebarView =
   | "dashboard"

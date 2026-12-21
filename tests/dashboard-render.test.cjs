@@ -57,10 +57,10 @@ function loadTsx(file) {
 
 const React = require("react");
 const { renderToString } = require("react-dom/server");
-const { EcmComplianceOverviewView } = loadTsx("components/EcmComplianceOverviewView.tsx");
+const { EcmComplianceOverviewView } = loadTsx("components/ecm/EcmComplianceOverviewView.tsx");
 
 // Build the real 6-customer demo workspace from lib/ecmSamples.ts
-const samplesSrc = fs.readFileSync("lib/ecmSamples.ts", "utf8");
+const samplesSrc = fs.readFileSync("lib/ecm/ecmSamples.ts", "utf8");
 const s = samplesSrc.indexOf("const samples: EcmCustomer[] = [");
 const e = samplesSrc.indexOf("\n  ];", s);
 const body = samplesSrc.slice(s, e + 4).replace("const samples: EcmCustomer[] =", "const samples =");

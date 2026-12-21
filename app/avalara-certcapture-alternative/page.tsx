@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
-import { SavingsCompareWidget } from "@/components/ReadinessCheckClient";
-import { WaitlistTriggerButton } from "@/components/EcmWaitlistModal";
-import EmailCapture from "@/components/EmailCapture";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import { SavingsCompareWidget } from "@/components/marketing/ReadinessCheckClient";
+import { WaitlistTriggerButton } from "@/components/ecm/EcmWaitlistModal";
+import EmailCapture from "@/components/marketing/EmailCapture";
 
 export const metadata: Metadata = {
   title: {

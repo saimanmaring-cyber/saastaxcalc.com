@@ -1,18 +1,18 @@
 import { NextResponse } from "next/server";
-import { azureChatReply, type AzureChatTurn } from "@/lib/ecmAzureChat";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
+import { azureChatReply, type AzureChatTurn } from "@/lib/ecm/ecmAzureChat";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
 import {
   checkRateLimitDistributed,
   getClientIp,
   getSessionFromRequest,
-} from "@/lib/ecmServerAuth";
-import { requireUnlockedOrg, resolveMemberOrgContext } from "@/lib/ecmServerOrg";
-import { ECM_ROLE_META, type EcmRolePermissions, type EcmTeamRole } from "@/lib/ecmTypes";
+} from "@/lib/ecm/ecmServerAuth";
+import { requireUnlockedOrg, resolveMemberOrgContext } from "@/lib/ecm/ecmServerOrg";
+import { ECM_ROLE_META, type EcmRolePermissions, type EcmTeamRole } from "@/lib/ecm/ecmTypes";
 import type {
   MascotAgentAction,
   MascotChatActionChip,
   MascotWorkspaceSummary,
-} from "@/lib/ecmMascotTypes";
+} from "@/lib/ecm/ecmMascotTypes";
 
 const MAX_MESSAGE_LEN = 2000;
 const MAX_HISTORY_TURNS = 8;

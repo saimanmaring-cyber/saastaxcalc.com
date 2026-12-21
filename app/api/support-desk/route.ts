@@ -4,11 +4,11 @@ import {
   SUPPORT_ATTACHMENTS_MAX_COUNT,
   SUPPORT_ATTACHMENTS_TOTAL_MAX_BYTES,
   sniffUploadMime,
-} from "@/lib/ecmUploadLimits";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { getSupabaseServiceConfig, invalidateOrgContextByOrgId } from "@/lib/ecmServerOrg";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
+} from "@/lib/ecm/ecmUploadLimits";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { getSupabaseServiceConfig, invalidateOrgContextByOrgId } from "@/lib/ecm/ecmServerOrg";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
 import {
   AdminSupportThreadItem,
   normalizeSupportPriority,
@@ -18,27 +18,27 @@ import {
   SupportChatMessage,
   SupportThreadState,
   upsertSupportThread,
-} from "@/lib/ecmSupportTypes";
+} from "@/lib/ecm/ecmSupportTypes";
 import {
   hydrateSupportThreadsAttachments,
   uploadSupportAttachmentToStorage,
-} from "@/lib/ecmSupportStorage";
-import { sendSupportCustomerReplyEmail } from "@/lib/ecmSupportEmail";
+} from "@/lib/ecm/ecmSupportStorage";
+import { sendSupportCustomerReplyEmail } from "@/lib/ecm/ecmSupportEmail";
 import {
   findSupportThreadByTicketId,
   listAllAdminSupportThreadsFromTable,
   PUBLIC_CONTACT_ORG_ID,
   upsertSupportThreadToTable,
-} from "@/lib/ecmSupportStore";
+} from "@/lib/ecm/ecmSupportStore";
 import {
   getSupportDeskSettings,
   saveSupportDeskAvailability,
   saveSupportQuickReplies,
   type SupportQuickReply,
-} from "@/lib/ecmSupportSettings";
-import { requireSupportDeskFounder } from "@/lib/supportDeskAuth";
-import { buildBulkPartialWarning, runInControlledBatches } from "@/lib/founderBatch";
-import { enforceFounderWriteRateLimit } from "@/lib/founderRateLimit";
+} from "@/lib/ecm/ecmSupportSettings";
+import { requireSupportDeskFounder } from "@/lib/admin/supportDeskAuth";
+import { buildBulkPartialWarning, runInControlledBatches } from "@/lib/admin/founderBatch";
+import { enforceFounderWriteRateLimit } from "@/lib/admin/founderRateLimit";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

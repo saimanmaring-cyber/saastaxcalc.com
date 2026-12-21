@@ -4,7 +4,7 @@ import {
   NEW_PASSWORD_MAX_LENGTH,
   NEW_PASSWORD_MIN_LENGTH,
   describeNewPasswordProblem,
-} from "@/lib/ecmPasswordPolicy";
+} from "@/lib/ecm/ecmPasswordPolicy";
 import React, { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,8 +22,8 @@ import {
   confirmPasswordReset,
   requestPasswordResetCode,
   signInWorkspaceWithCloud,
-} from "@/lib/ecmWorkflow";
-import "@/components/EcmAuthStyles.css";
+} from "@/lib/ecm/ecmWorkflow";
+import "@/components/ecm/EcmAuthStyles.css";
 
 const subscribeNoop = () => () => {};
 const getIsAppHostClient = () => /^app\.(saastaxcalc\.com|localhost(?::\d+)?)$/i.test(window.location.host);

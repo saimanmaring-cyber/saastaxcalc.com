@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { resolveRequestedOrgContext } from "@/lib/ecmServerOrg";
-import { listErpConnections, listErpSyncLogs } from "@/lib/ecmErpStore";
-import { getIntuitConfig } from "@/lib/ecmQbo";
-import { TAX_RULESET_EFFECTIVE_DATE, TAX_RULESET_VERSION } from "@/lib/taxRuleset";
+import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
+import { listErpConnections, listErpSyncLogs } from "@/lib/ecm/ecmErpStore";
+import { getIntuitConfig } from "@/lib/ecm/ecmQbo";
+import { TAX_RULESET_EFFECTIVE_DATE, TAX_RULESET_VERSION } from "@/lib/tax/taxRuleset";
 
 export const dynamic = "force-dynamic";
 

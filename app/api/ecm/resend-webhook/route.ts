@@ -1,12 +1,12 @@
 import crypto from "crypto";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
 import { NextResponse } from "next/server";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
 import {
   findSupportThreadByTicketId,
   PUBLIC_CONTACT_ORG_ID,
   upsertSupportThreadToTable,
-} from "@/lib/ecmSupportStore";
+} from "@/lib/ecm/ecmSupportStore";
 
 export const dynamic = "force-dynamic";
 

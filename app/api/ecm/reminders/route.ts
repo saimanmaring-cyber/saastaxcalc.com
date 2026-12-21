@@ -1,22 +1,22 @@
 import { NextResponse } from "next/server";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
 import {
   checkRateLimitDistributed,
   getClientIp,
   getSessionFromRequest,
-} from "@/lib/ecmServerAuth";
+} from "@/lib/ecm/ecmServerAuth";
 import {
   getSupabaseServiceConfig,
   requireUnlockedOrg,
   resolveRequestedOrgContext,
-} from "@/lib/ecmServerOrg";
+} from "@/lib/ecm/ecmServerOrg";
 import {
   cancelScheduledCampaign,
   cancelScheduledEmailLog,
   cancelScheduledRemindersForCustomer,
   rescheduleScheduledCampaign,
   rescheduleScheduledEmailLog,
-} from "@/lib/ecmServerReminders";
+} from "@/lib/ecm/ecmServerReminders";
 
 export const dynamic = "force-dynamic";
 

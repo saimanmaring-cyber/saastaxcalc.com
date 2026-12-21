@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { checkRateLimitDistributed, getClientIp } from "@/lib/ecmServerAuth";
-import { findDeadlineAudienceId, unsubscribeAudienceContact } from "@/lib/resendAudience";
-import { normalizeSubscriberEmail, verifyUnsubscribeToken } from "@/lib/subscribeTokens";
+import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
+import { findDeadlineAudienceId, unsubscribeAudienceContact } from "@/lib/shared/resendAudience";
+import { normalizeSubscriberEmail, verifyUnsubscribeToken } from "@/lib/shared/subscribeTokens";
 
 export const dynamic = "force-dynamic";
 

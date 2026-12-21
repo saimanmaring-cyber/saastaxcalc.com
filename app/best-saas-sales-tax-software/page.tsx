@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
-import SoftwareCostChart from "@/components/SoftwareCostChart";
-import EmailCapture from "@/components/EmailCapture";
-import { OFFICIAL_SOURCES } from "@/lib/taxData";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import SoftwareCostChart from "@/components/tax/SoftwareCostChart";
+import EmailCapture from "@/components/marketing/EmailCapture";
+import { OFFICIAL_SOURCES } from "@/lib/tax/taxData";
 import {
   SOFTWARE_TOC_ITEMS,
   PRICING_COMPARISON_ROWS,

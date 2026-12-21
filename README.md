@@ -87,11 +87,21 @@ Apply `supabase/schema.sql` and migrations under `supabase/migrations/` to your 
 │   ├── exemptions/     # ECM dashboard, login, signup, profile, upload portal
 │   ├── audit/[token]/  # Read-only auditor share page
 │   └── api/            # ECM, OCR, reminders, QBO sync, support, verification APIs
-├── components/         # ECM dashboard, vault, bulk OCR, reports, and UI components
+├── components/
+│   ├── admin/          # Admin dashboard and support desk components
+│   ├── ecm/            # ECM dashboard, vault, bulk OCR, reports, and auth UI
+│   ├── layout/         # App shell, navigation, footer, and brand styling
+│   ├── marketing/      # Public pages, guides, blog, and capture components
+│   └── tax/            # Supporting CA/CO calculator and testing widgets
 ├── content/            # Reference guide content
 ├── data/
 │   └── reference/      # 50-state CSV and 2027 CA/CO city rate datasets
-├── lib/                # ECM workflows, validation, auth helpers, audit logs, exports
+├── lib/
+│   ├── admin/          # Founder/admin guards, pagination, and support desk auth
+│   ├── billing/        # Dodo Payments client, overlay, and reconciliation
+│   ├── ecm/            # ECM workflows, OCR, validation, audit logs, and exports
+│   ├── shared/         # Analytics, email helpers, SEO, and shared hooks
+│   └── tax/            # Tax rules, readiness checks, and PDF generators
 ├── public/
 │   ├── forms/          # State and multistate exemption PDF templates
 │   └── images/         # Optimized production web assets (AVIF/WebP/PNG)

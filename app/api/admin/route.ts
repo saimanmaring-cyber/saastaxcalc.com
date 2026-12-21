@@ -3,40 +3,40 @@ import {
   SUPPORT_ATTACHMENTS_MAX_COUNT,
   SUPPORT_ATTACHMENTS_TOTAL_MAX_BYTES,
   sniffUploadMime,
-} from "@/lib/ecmUploadLimits";
-import { describeNewPasswordProblem } from "@/lib/ecmPasswordPolicy";
+} from "@/lib/ecm/ecmUploadLimits";
+import { describeNewPasswordProblem } from "@/lib/ecm/ecmPasswordPolicy";
 import { NextResponse } from "next/server";
-import { FOUNDER_ADMIN_EMAIL, requireLocalFounder } from "@/lib/founderLocalGuard";
+import { FOUNDER_ADMIN_EMAIL, requireLocalFounder } from "@/lib/admin/founderLocalGuard";
 import {
   checkUserOrphanedForDeletion,
   fetchAuthUserById,
   isFounderProtectedEmail,
-} from "@/lib/founderUserGuards";
+} from "@/lib/admin/founderUserGuards";
 import {
   matchesConfirmTarget,
   resolveCustomerConfirmTarget,
   resolveOrgConfirmTarget,
-} from "@/lib/founderConfirmGuard";
-import { sendFounderTriggeredPasswordReset } from "@/lib/ecmPasswordReset";
-import { resolveApprovedCustomerStatus } from "@/lib/ecmCertStatus";
-import { fetchAllSupabaseRows, fetchSupabasePage } from "@/lib/founderPagination";
+} from "@/lib/admin/founderConfirmGuard";
+import { sendFounderTriggeredPasswordReset } from "@/lib/ecm/ecmPasswordReset";
+import { resolveApprovedCustomerStatus } from "@/lib/ecm/ecmCertStatus";
+import { fetchAllSupabaseRows, fetchSupabasePage } from "@/lib/admin/founderPagination";
 import {
   buildBulkPartialWarning,
   combineWarnings,
   fetchWithTimeout,
   isTimeoutError,
   runInControlledBatches,
-} from "@/lib/founderBatch";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { enforceFounderWriteRateLimit } from "@/lib/founderRateLimit";
-import { requireSupportDeskFounder } from "@/lib/supportDeskAuth";
-import { getSupabaseServiceConfig, invalidateOrgContextByOrgId, normalizeRole } from "@/lib/ecmServerOrg";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { ECM_PLAN_LIMITS, getEffectivePlanLimits, getPlanPriceUsd } from "@/lib/ecmTypes";
-import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecmBillingState";
-import { listResendLeads } from "@/lib/readinessHelper";
+} from "@/lib/admin/founderBatch";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { enforceFounderWriteRateLimit } from "@/lib/admin/founderRateLimit";
+import { requireSupportDeskFounder } from "@/lib/admin/supportDeskAuth";
+import { getSupabaseServiceConfig, invalidateOrgContextByOrgId, normalizeRole } from "@/lib/ecm/ecmServerOrg";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { ECM_PLAN_LIMITS, getEffectivePlanLimits, getPlanPriceUsd } from "@/lib/ecm/ecmTypes";
+import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecm/ecmBillingState";
+import { listResendLeads } from "@/lib/tax/readinessHelper";
 import {
   AdminSupportThreadItem,
   normalizeSupportPriority,
@@ -46,22 +46,22 @@ import {
   SupportChatMessage,
   SupportThreadState,
   upsertSupportThread,
-} from "@/lib/ecmSupportTypes";
+} from "@/lib/ecm/ecmSupportTypes";
 import {
   hydrateSupportThreadsAttachments,
   uploadSupportAttachmentToStorage,
-} from "@/lib/ecmSupportStorage";
-import { sendFounderDirectEmail, sendSupportCustomerReplyEmail } from "@/lib/ecmSupportEmail";
+} from "@/lib/ecm/ecmSupportStorage";
+import { sendFounderDirectEmail, sendSupportCustomerReplyEmail } from "@/lib/ecm/ecmSupportEmail";
 import {
   findSupportThreadByTicketId,
   listAllAdminSupportThreadsFromTable,
   PUBLIC_CONTACT_ORG_ID,
   upsertSupportThreadToTable,
-} from "@/lib/ecmSupportStore";
+} from "@/lib/ecm/ecmSupportStore";
 import {
   getSupportDeskSettings,
   saveSiteControlsAndAnnouncement,
-} from "@/lib/ecmSupportSettings";
+} from "@/lib/ecm/ecmSupportSettings";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

@@ -3,15 +3,15 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import SafeAnalyticsFrame from "@/components/SafeAnalyticsFrame";
-import { CA_RATES, CO_RATES, slugifyCity } from "@/lib/taxData";
+import SafeAnalyticsFrame from "@/components/layout/SafeAnalyticsFrame";
+import { CA_RATES, CO_RATES, slugifyCity } from "@/lib/tax/taxData";
 import { BLOG_POSTS } from "@/content/blogPosts";
 import { LEARNING_GUIDES } from "@/content/learningCenter";
 import "./globals.css";
-import "@/components/BrandThemeUnified.css";
-import "@/components/EcmMobileOptimization.css";
-import "@/components/BlogStyles.css";
-import "@/components/ToolsAndCompareStyles.css";
+import "@/components/layout/BrandThemeUnified.css";
+import "@/components/ecm/EcmMobileOptimization.css";
+import "@/components/marketing/BlogStyles.css";
+import "@/components/marketing/ToolsAndCompareStyles.css";
 
 // Self-hosted so the build never depends on fonts.googleapis.com being
 // reachable at build time (see app/fonts/OFL-LICENSE.txt).

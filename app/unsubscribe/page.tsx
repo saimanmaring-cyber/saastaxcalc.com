@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SiteShell from "@/components/SiteShell";
-import UnsubscribeConfirm from "@/components/UnsubscribeConfirm";
-import { normalizeSubscriberEmail, verifyUnsubscribeToken } from "@/lib/subscribeTokens";
+import SiteShell from "@/components/layout/SiteShell";
+import UnsubscribeConfirm from "@/components/marketing/UnsubscribeConfirm";
+import { normalizeSubscriberEmail, verifyUnsubscribeToken } from "@/lib/shared/subscribeTokens";
 
 export const metadata: Metadata = {
   title: "Unsubscribe — SaaSTaxCalc.com",

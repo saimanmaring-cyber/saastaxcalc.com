@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import EcmHomePage from "@/components/EcmHomePage";
+import EcmHomePage from "@/components/ecm/EcmHomePage";
 
 const SITE_BASE = "https://saastaxcalc.com";
 

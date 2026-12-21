@@ -1,20 +1,20 @@
 import { createHash } from "crypto";
 import { NextResponse } from "next/server";
-import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { requireUnlockedOrg, resolveRequestedOrgContext } from "@/lib/ecmServerOrg";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { requireUnlockedOrg, resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 import {
   checkAndConsumeMonthlyAiScan,
   getMonthlyAiScanLimit,
   scanCertificateWithAi,
   type ScannedCertificateFields,
-} from "@/lib/ecmAiScanner";
+} from "@/lib/ecm/ecmAiScanner";
 import {
   evaluateCertificateVerification,
   type CertificateVerificationResult,
   type ExtractedDocumentSnapshot,
-} from "@/lib/ecmCertificateVerification";
-import type { EcmExemptionType } from "@/lib/ecmTypes";
+} from "@/lib/ecm/ecmCertificateVerification";
+import type { EcmExemptionType } from "@/lib/ecm/ecmTypes";
 
 export type OcrExtractedCertificate = ScannedCertificateFields;
 

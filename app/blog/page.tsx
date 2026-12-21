@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
+import BrandPageShell from "@/components/layout/BrandPageShell";
 import { getPublishedBlogPosts } from "@/content/blogPosts";
 
 export const metadata: Metadata = {

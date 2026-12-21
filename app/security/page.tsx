@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PolicyPageLayout, type PolicyNavItem } from "@/components/PolicyPageLayout";
+import { PolicyPageLayout, type PolicyNavItem } from "@/components/layout/PolicyPageLayout";
 
 const PAGE_PATH = "/security/";
 const PAGE_TITLE = "Security & Data Retention — SaaSTaxCalc.com";

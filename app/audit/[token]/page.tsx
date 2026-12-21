@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AuditorShareRoomClient from "@/components/AuditorShareRoomClient";
+import AuditorShareRoomClient from "@/components/ecm/AuditorShareRoomClient";
 
 export const metadata: Metadata = {
   title: "Read-Only Compliance Audit Room — SaaSTaxCalc",

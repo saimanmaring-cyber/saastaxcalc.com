@@ -1,4 +1,4 @@
-import type { FaqItem } from "@/components/FaqAccordion";
+import type { FaqItem } from "@/components/marketing/FaqAccordion";
 
 export const SOFTWARE_TOC_ITEMS = [
   { id: "quick-answer", label: "Quick Answer: Top 2027 Picks" },

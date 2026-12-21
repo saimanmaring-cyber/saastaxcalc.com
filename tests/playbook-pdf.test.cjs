@@ -50,7 +50,7 @@ function loadTsModule(relPath, mocks = {}) {
 }
 
 test('playbook PDF generates a valid PDF document', async () => {
-  const { generatePlaybookPdf } = loadTsModule('lib/playbookPdfGenerator.ts');
+  const { generatePlaybookPdf } = loadTsModule('lib/tax/playbookPdfGenerator.ts');
   const bytes = await generatePlaybookPdf();
   assert.ok(bytes instanceof Uint8Array, 'must return PDF bytes');
   assert.ok(bytes.length > 5000, 'PDF must have real content');
@@ -58,7 +58,7 @@ test('playbook PDF generates a valid PDF document', async () => {
 });
 
 test('playbook PDF is exactly 14 pages (as promised by marketing copy)', async () => {
-  const { generatePlaybookPdf } = loadTsModule('lib/playbookPdfGenerator.ts');
+  const { generatePlaybookPdf } = loadTsModule('lib/tax/playbookPdfGenerator.ts');
   const { PDFDocument } = require('pdf-lib');
   const bytes = await generatePlaybookPdf();
   const doc = await PDFDocument.load(bytes);
@@ -70,7 +70,7 @@ test('playbook PDF is exactly 14 pages (as promised by marketing copy)', async (
 });
 
 test('playbook PDF carries the promised title and subject metadata', async () => {
-  const { generatePlaybookPdf } = loadTsModule('lib/playbookPdfGenerator.ts');
+  const { generatePlaybookPdf } = loadTsModule('lib/tax/playbookPdfGenerator.ts');
   const { PDFDocument } = require('pdf-lib');
   const bytes = await generatePlaybookPdf();
   const doc = await PDFDocument.load(bytes);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import ReadinessCheckClient from "@/components/ReadinessCheckClient";
-import BrandPageShell from "@/components/BrandPageShell";
+import ReadinessCheckClient from "@/components/marketing/ReadinessCheckClient";
+import BrandPageShell from "@/components/layout/BrandPageShell";
 
 const PAGE_TITLE = "Free 50-State Exemption Certificate Audit Readiness Check";
 const PAGE_DESC =

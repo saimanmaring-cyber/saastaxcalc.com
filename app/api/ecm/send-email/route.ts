@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { resolveFrom } from "@/lib/resendFrom";
+import { resolveFrom } from "@/lib/shared/resendFrom";
 const isGenericDisplayName = (s: string) => /^(admin|user|team|support|info|hello|contact)$/i.test(s.trim());
 import { randomInt } from "crypto";
 import { tokenMemoryCache } from "../portal-lookup/route";
@@ -8,11 +8,11 @@ import {
   getClientIp,
   getSessionFromRequest,
   isValidCronRequest,
-} from "@/lib/ecmServerAuth";
-import { isTrustedRequestOrigin } from "@/lib/ecmOrigin";
-import { discardSignupCode, storeSignupCode } from "@/lib/ecmSignupCode";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
+} from "@/lib/ecm/ecmServerAuth";
+import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
+import { discardSignupCode, storeSignupCode } from "@/lib/ecm/ecmSignupCode";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
 import {
   getOrgComplianceReplyTo,
   getSupabaseServiceConfig,
@@ -20,7 +20,7 @@ import {
   requireUnlockedOrg,
   resolveRequestedOrgContext,
   verifySavedCustomerRecipient,
-} from "@/lib/ecmServerOrg";
+} from "@/lib/ecm/ecmServerOrg";
 
 interface SendEmailPayload {
   org_id?: string;

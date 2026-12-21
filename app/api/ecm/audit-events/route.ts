@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { redisGetJson, scheduleRedisSetJson } from "@/lib/ecmRedisCache";
-import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecmServerAuth";
-import { resolveRequestedOrgContext } from "@/lib/ecmServerOrg";
+import { redisGetJson, scheduleRedisSetJson } from "@/lib/ecm/ecmRedisCache";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 
 export const dynamic = "force-dynamic";
 

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
-import PublicContactForm from "@/components/PublicContactForm";
-import "@/components/TaxGuidePages.css";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import PublicContactForm from "@/components/marketing/PublicContactForm";
+import "@/components/marketing/TaxGuidePages.css";
 import {
   breadcrumbNode,
   jsonLdScript,
   organizationNode,
   webPageNode,
   webSiteNode,
-} from "@/lib/seo";
+} from "@/lib/shared/seo";
 
 const PAGE_PATH = "/contact/";
 const PAGE_TITLE = "Contact SaaSTaxCalc.com — Rate Updates & Support";

@@ -1,20 +1,20 @@
-import { describeAuditorPasscodeProblem } from "@/lib/ecmPasswordPolicy";
+import { describeAuditorPasscodeProblem } from "@/lib/ecm/ecmPasswordPolicy";
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import {
   checkRateLimitDistributed,
   getSessionFromRequest,
   hashPassword,
-} from "@/lib/ecmServerAuth";
+} from "@/lib/ecm/ecmServerAuth";
 import {
   getSupabaseServiceConfig,
   invalidateOrgContextByOrgId,
   requireUnlockedOrg,
   resolveRequestedOrgContext,
-} from "@/lib/ecmServerOrg";
-import { writeAuditEvent } from "@/lib/ecmAuditLog";
-import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecmRedisCache";
-import { atomicPatchOrgBranding } from "@/lib/ecmBrandingPatch";
+} from "@/lib/ecm/ecmServerOrg";
+import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
+import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
+import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
 
 export interface StoredAuditorShareLink {
   id: string;

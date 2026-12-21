@@ -12,13 +12,13 @@ import {
   EyeOff,
   ShieldCheck,
 } from "lucide-react";
-import { NEW_PASSWORD_MIN_LENGTH, describeNewPasswordProblem } from "@/lib/ecmPasswordPolicy";
-import { ECM_PLAN_LIMITS } from "@/lib/ecmTypes";
-import { trackAnalyticsEvent } from "@/lib/analytics";
-import { playBrandReveal } from "@/lib/brandRevealStore";
-import { registerWorkspaceWithCloud, sendSignupVerificationOtp } from "@/lib/ecmWorkflow";
-import { AuthTransitionLink, useAuthPageTransition } from "@/components/AuthTransitionLink";
-import "@/components/AuthSoftBrand.css";
+import { NEW_PASSWORD_MIN_LENGTH, describeNewPasswordProblem } from "@/lib/ecm/ecmPasswordPolicy";
+import { ECM_PLAN_LIMITS } from "@/lib/ecm/ecmTypes";
+import { trackAnalyticsEvent } from "@/lib/shared/analytics";
+import { playBrandReveal } from "@/lib/shared/brandRevealStore";
+import { registerWorkspaceWithCloud, sendSignupVerificationOtp } from "@/lib/ecm/ecmWorkflow";
+import { AuthTransitionLink, useAuthPageTransition } from "@/components/ecm/AuthTransitionLink";
+import "@/components/ecm/AuthSoftBrand.css";
 
 const subscribeNoop = () => () => {};
 const getHomeHrefClient = () =>

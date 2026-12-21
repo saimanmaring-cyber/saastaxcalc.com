@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BrandPageShell from "@/components/BrandPageShell";
-import CoExemptionTester from "@/components/CoExemptionTester";
-import EmailCapture from "@/components/EmailCapture";
-import { OFFICIAL_SOURCES } from "@/lib/taxData";
+import BrandPageShell from "@/components/layout/BrandPageShell";
+import CoExemptionTester from "@/components/tax/CoExemptionTester";
+import EmailCapture from "@/components/marketing/EmailCapture";
+import { OFFICIAL_SOURCES } from "@/lib/tax/taxData";
 
 export const metadata: Metadata = {
   title: { absolute: "CO HB 26-1223 Negotiated License Exemption Test (2027)" },

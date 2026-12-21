@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { isLocalAdminHost } from "@/lib/founderLocalGuard";
-import AdminDashboardClient from "@/components/AdminDashboardClient";
+import { isLocalAdminHost } from "@/lib/admin/founderLocalGuard";
+import AdminDashboardClient from "@/components/admin/AdminDashboardClient";
 
 export const dynamic = "force-dynamic";
 
