@@ -53,6 +53,7 @@ seo-research/
 reports/
 docs/
 content/drafts/
+.github/workflows/outreach.yml
 scripts/outreach-*.js
 scripts/send-brevo-outreach.mjs
 scripts/check-schedule.js
