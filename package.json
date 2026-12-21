@@ -10,7 +10,7 @@
     "test": "for f in tests/*.cjs; do echo \"--- $f\"; node \"$f\" || exit 1; done"
   },
   "dependencies": {
-    "@google-analytics/data": "^7.4.0",
+    "@google-analytics/data": "^7.4.1",
     "@google/generative-ai": "^0.24.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
