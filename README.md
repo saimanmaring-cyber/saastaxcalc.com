@@ -1,20 +1,18 @@
-![SaaSTaxCalc — 50-State Exemption Certificate Management for B2B SaaS](./public/og-image.png)
+![SaaSTaxCalc — 50-State Exemption Certificate Management](./.github/assets/ecm-banner.svg)
 
 # SaaSTaxCalc — Exemption Certificate Management (ECM)
 
-SaaSTaxCalc is a Next.js 16 Exemption Certificate Management (ECM) platform for B2B SaaS finance and tax teams. It covers collecting, validating, tracking, renewing, and auditing customer sales tax exemption certificates across all 50 US states.
+SaaSTaxCalc is a Next.js 16 Exemption Certificate Management (ECM) platform for B2B finance and tax teams. It covers collecting, validating, tracking, renewing, and auditing customer sales tax exemption certificates across all 50 US states.
 
-Live site: [https://saastaxcalc.com](https://saastaxcalc.com) · ECM portal: [https://saastaxcalc.com/exemptions/](https://saastaxcalc.com/exemptions/)
-
-## What it does
+## Features
 
 - **Zero-login buyer portal:** Send magic links so customers can pick the right form, fill it out, e-sign, and upload certificates without creating an account.
-- **50-state form library:** Built-in support for California CDTFA-230, Colorado DR 5002, SST F0003, MTC Uniform, New York ST-120, Texas 01-339, and resale, nonprofit, government, and software exemption workflows.
+- **50-state form library:** Supports California CDTFA-230, Colorado DR 5002, SST F0003, MTC Uniform, New York ST-120, Texas 01-339, and resale, nonprofit, government, and software exemption workflows.
 - **OCR scanning and completeness checks:** Extracts buyer name, tax ID, covered states, dates, and signature status using Gemini, OpenAI, or optional Azure Document Intelligence.
 - **Renewal tracking and automated reminders:** Watches upcoming expiration dates and sends scheduled renewal emails configured through `vercel.json`.
 - **1-click audit defense packets:** Maintains a tamper-resistant audit trail, builds downloadable ZIP defense packets, and issues read-only share links for auditors.
 - **ERP sync and verification API:** Syncs customer exemption status with QuickBooks Online via OAuth and exposes a verification endpoint for billing systems.
-- **Multi-org workspace and billing:** Uses Supabase authentication, role-based team access, an integrated support desk, and Dodo Payments billing webhooks.
+- **Multi-org workspace:** Uses Supabase authentication, role-based team access, and an integrated support desk.
 
 ## How the ECM workflow works
 
@@ -40,9 +38,9 @@ Live site: [https://saastaxcalc.com](https://saastaxcalc.com) · ECM portal: [ht
 
 ## 2027 state rule coverage
 
-![2027 California SB 122 and Colorado HB 26-1223 rules](./saastaxcalc_hero_architecture_photo.png)
+![2027 California SB 122 and Colorado HB 26-1223 rules](./.github/assets/state-rules-2027.png)
 
-In addition to all 50 US states, the repository bundles rate and rule datasets under `data/` for **California SB 122** and **Colorado HB 26-1223** effective January 1, 2027, so SaaS teams can apply state-specific software exemption workflows inside ECM.
+In addition to all 50 US states, the repository bundles rate and rule datasets under `data/` and `data/reference/` for **California SB 122** and **Colorado HB 26-1223** effective January 1, 2027, supporting state-specific exemption workflows inside ECM.
 
 ## Requirements
 
@@ -74,22 +72,35 @@ Copy `.env.example` to `.env.local` in the project root and fill in only the ser
 | Auth, sessions, and cron | `ECM_SESSION_SECRET`, `CRON_SECRET`, `NEXT_PUBLIC_APP_URL` |
 | Email (Resend) | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `ECM_AUTH_FROM_EMAIL` |
 | OCR and AI guide | `GEMINI_API_KEY`, `OPENAI_API_KEY`, optional `AZURE_DOCUMENT_INTELLIGENCE_*` |
-| Payments (Dodo Payments) | `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_ENVIRONMENT`, `DODO_WEBHOOK_SECRET` |
 | ERP integrations | `INTUIT_CLIENT_ID`, `INTUIT_CLIENT_SECRET`, `INTUIT_REDIRECT_URI` (optional) |
 
 Apply `supabase/schema.sql` and migrations under `supabase/migrations/` to your Supabase project. Edge functions live in `supabase/functions/`.
 
 ## Project structure
 
-- `app/exemptions/` — ECM dashboard, login, signup, profile, and certificate upload portal
-- `app/api/ecm/` — ECM API routes (auth, OCR, validation, reminders, webhooks, QBO sync, support)
-- `app/api/v1/exemptions/check/` — certificate verification API
-- `components/` — ECM dashboard, vault, bulk OCR, reports, and support components
-- `lib/ecm*` — ECM types, workflows, validation, session handling, audit events, and exports
-- `data/` — California and Colorado supporting tax rule datasets
-- `public/forms/` — reference state and multistate exemption PDF templates
-- `supabase/` — database schema, migrations, and edge functions
-- `tests/` — test scripts covering auth, security, alerts, ERP integrations, and ECM logic
+```text
+.
+├── .github/
+│   ├── assets/         # README visuals (no pricing, no external links)
+│   └── workflows/      # CI and security audit workflows
+├── app/
+│   ├── exemptions/     # ECM dashboard, login, signup, profile, upload portal
+│   ├── audit/[token]/  # Read-only auditor share page
+│   └── api/            # ECM, OCR, reminders, QBO sync, support, verification APIs
+├── components/         # ECM dashboard, vault, bulk OCR, reports, and UI components
+├── content/            # Reference guide content
+├── data/
+│   └── reference/      # 50-state CSV and 2027 CA/CO city rate datasets
+├── lib/                # ECM workflows, validation, auth helpers, audit logs, exports
+├── public/
+│   ├── forms/          # State and multistate exemption PDF templates
+│   └── images/         # Optimized production web assets (AVIF/WebP/PNG)
+├── scripts/            # Utility scripts
+├── supabase/           # Database schema, migrations, and edge functions
+└── tests/              # Automated test suite
+```
+
+Root files are kept strictly to configuration and documentation (`package.json`, `package-lock.json`, `next.config.ts`, `proxy.ts`, `tsconfig.json`, `vercel.json`, `.env.example`, `.gitignore`, `AGENTS.md`, `README.md`, `SECURITY.md`).
 
 ## Public repository notes
 

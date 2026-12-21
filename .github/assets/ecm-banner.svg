@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Exemption Certificate Management Platform">
+  <rect width="1200" height="480" fill="#f8f9f4"/>
+  <rect width="1200" height="72" fill="#101b16"/>
+  <text x="56" y="45" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="-0.3">SaaSTaxCalc</text>
+  <rect x="926" y="18" width="218" height="36" rx="18" fill="#f8f9f4"/>
+  <text x="1035" y="41" text-anchor="middle" fill="#101b16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.6">EXEMPTION MANAGER</text>
+
+  <text x="56" y="142" fill="#4f5f56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="1.8">50-STATE EXEMPTION CERTIFICATE MANAGEMENT</text>
+  <text x="56" y="210" fill="#101b16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.2">Collect, Validate &amp; Audit</text>
+  <text x="56" y="272" fill="#101b16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.2">Tax Exemption Certificates</text>
+
+  <text x="56" y="330" fill="#3a4a42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400">Zero-login buyer portal · OCR validation · Renewal tracking</text>
+
+  <line x1="56" y1="392" x2="720" y2="392" stroke="#dce2da" stroke-width="1.5"/>
+  <text x="56" y="430" fill="#4f5f56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">CDTFA-230  ·  CO DR 5002  ·  SST F0003  ·  MTC Uniform  ·  1-Click Audit ZIPs</text>
+
+  <rect x="768" y="114" width="376" height="320" rx="18" fill="#ffffff" stroke="#d5ddd3" stroke-width="1.5"/>
+  <text x="800" y="156" fill="#101b16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="600">Built for Finance &amp; Tax Teams</text>
+  <line x1="800" y1="176" x2="1112" y2="176" stroke="#e4eae2" stroke-width="1"/>
+
+  <text x="800" y="216" fill="#5e6e66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">State Coverage</text>
+  <text x="800" y="240" fill="#101b16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">All 50 US States + SST &amp; MTC</text>
+
+  <text x="800" y="282" fill="#5e6e66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Buyer Experience</text>
+  <text x="800" y="306" fill="#101b16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Zero-Login Magic Link &amp; eSign</text>
+
+  <text x="800" y="348" fill="#5e6e66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Audit Readiness</text>
+  <text x="800" y="372" fill="#101b16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Tamper-Resistant Logs &amp; ZIP Export</text>
+
+  <text x="800" y="406" fill="#5e6e66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Stack · Next.js 16 · Supabase · QuickBooks Sync</text>
+</svg>
