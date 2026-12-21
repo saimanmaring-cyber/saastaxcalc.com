@@ -1,4 +1,4 @@
-![SaaSTaxCalc — 50-State Exemption Certificate Management](./.github/assets/ecm-banner.svg)
+![SaaSTaxCalc — Landing Page](./.github/assets/landing-page.png)
 
 # SaaSTaxCalc — Exemption Certificate Management (ECM)
 
@@ -36,9 +36,11 @@ SaaSTaxCalc is a Next.js 16 Exemption Certificate Management (ECM) platform for 
 | `/api/ecm/integrations/qbo/*` | QuickBooks Online OAuth connect, callback, sync, and disconnect |
 | `/api/v1/exemptions/check/` | Certificate status verification API |
 
-## 2027 state rule coverage
+## Dashboard preview
 
-![2027 California SB 122 and Colorado HB 26-1223 rules](./.github/assets/state-rules-2027.png)
+![SaaSTaxCalc — ECM Compliance Overview Dashboard](./.github/assets/dashboard-page.png)
+
+## 2027 state rule coverage
 
 In addition to all 50 US states, the repository bundles rate and rule datasets under `data/` and `data/reference/` for **California SB 122** and **Colorado HB 26-1223** effective January 1, 2027, supporting state-specific exemption workflows inside ECM.
 
