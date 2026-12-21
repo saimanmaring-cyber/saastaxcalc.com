@@ -52,8 +52,14 @@ outreach/
 seo-research/
 reports/
 docs/
+content/drafts/
 scripts/outreach-*.js
 scripts/send-brevo-outreach.mjs
+scripts/check-schedule.js
+scripts/check-sent.js
+scripts/csv-helper.js
+scripts/morning-briefing.js
+scripts/telegram-notify.js
 
 # Local business hub photos (excluded from git)
 business-hub-photos/
