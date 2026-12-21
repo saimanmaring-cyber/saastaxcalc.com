@@ -1,21 +1,48 @@
-<p align="center">
-  <img src="./public/og-image.png" alt="SaaSTaxCalc — 50-State Exemption Certificate Management for B2B SaaS" width="100%" />
-</p>
+![SaaSTaxCalc — 50-State Exemption Certificate Management for B2B SaaS](./public/og-image.png)
 
 # SaaSTaxCalc — Exemption Certificate Management (ECM)
 
-SaaSTaxCalc is a Next.js 16 Exemption Certificate Management (ECM) platform for B2B SaaS finance and tax teams. It handles collecting, validating, tracking, renewing, and auditing customer sales tax exemption certificates across all 50 US states.
+SaaSTaxCalc is a Next.js 16 Exemption Certificate Management (ECM) platform for B2B SaaS finance and tax teams. It covers collecting, validating, tracking, renewing, and auditing customer sales tax exemption certificates across all 50 US states.
 
-## Features
+Live site: [https://saastaxcalc.com](https://saastaxcalc.com) · ECM portal: [https://saastaxcalc.com/exemptions/](https://saastaxcalc.com/exemptions/)
 
-- **Zero-login customer collection portal:** Share magic links so buyers can select, complete, e-sign, and upload exemption certificates without creating an account (`/exemptions/upload/`).
-- **50-state form coverage:** Supports CDTFA-230, CO DR 5002, SST F0003, MTC Uniform, NY ST-120, TX 01-339, and other state resale, nonprofit, government, and software exemption workflows.
-- **Automated OCR and validation:** Extracts and checks certificate fields (buyer name, tax ID, state coverage, dates, signature) using Gemini, OpenAI, or optional Azure Document Intelligence (`/api/ecm/ocr-certificate/`, `/api/ecm/validate-certificate/`).
-- **Renewal tracking and reminders:** Tracks upcoming expirations and sends automated renewal notices on a schedule configured in `vercel.json` (`/api/ecm/cron-renewals/`).
-- **1-click audit defense packets:** Generates tamper-resistant audit trails, downloadable audit ZIP packages, and read-only auditor share links (`/audit/[token]/`).
-- **ERP sync and verification API:** Includes QuickBooks Online OAuth sync (`/api/ecm/integrations/qbo/*`), workspace API keys, and a certificate status check endpoint (`/api/v1/exemptions/check/`).
-- **Multi-org workspace and billing:** Supabase-backed authentication, role-based team access, support desk, and Dodo Payments billing webhooks.
-- **Supporting state rules:** Bundles California SB 122 and Colorado HB 26-1223 datasets (`data/`) to support 2027 software tax exemption rules inside ECM workflows.
+## What it does
+
+- **Zero-login buyer portal:** Send magic links so customers can pick the right form, fill it out, e-sign, and upload certificates without creating an account.
+- **50-state form library:** Built-in support for California CDTFA-230, Colorado DR 5002, SST F0003, MTC Uniform, New York ST-120, Texas 01-339, and resale, nonprofit, government, and software exemption workflows.
+- **OCR scanning and completeness checks:** Extracts buyer name, tax ID, covered states, dates, and signature status using Gemini, OpenAI, or optional Azure Document Intelligence.
+- **Renewal tracking and automated reminders:** Watches upcoming expiration dates and sends scheduled renewal emails configured through `vercel.json`.
+- **1-click audit defense packets:** Maintains a tamper-resistant audit trail, builds downloadable ZIP defense packets, and issues read-only share links for auditors.
+- **ERP sync and verification API:** Syncs customer exemption status with QuickBooks Online via OAuth and exposes a verification endpoint for billing systems.
+- **Multi-org workspace and billing:** Uses Supabase authentication, role-based team access, an integrated support desk, and Dodo Payments billing webhooks.
+
+## How the ECM workflow works
+
+1. **Collect** — Generate a branded request link or invite a customer to `/exemptions/upload/`.
+2. **Validate** — Scan uploaded PDFs or images with OCR and flag missing tax IDs, dates, state coverage, or signatures.
+3. **Track & renew** — Monitor expiration windows across all 50 states and send scheduled renewal reminders automatically.
+4. **Audit & export** — Export signed certificates and event logs as a single defense ZIP or share a scoped `/audit/[token]/` link.
+5. **Sync** — Connect QuickBooks Online or query `/api/v1/exemptions/check/` from your billing stack.
+
+## Key routes
+
+| Route | Purpose |
+| --- | --- |
+| `/exemptions/` | Exemption Certificate Manager entry page |
+| `/exemptions/dashboard/` | Workspace dashboard (certificates vault, customers, alerts, reports, settings) |
+| `/exemptions/upload/` | Zero-login customer upload and e-sign flow |
+| `/audit/[token]/` | Read-only auditor share view |
+| `/api/ecm/ocr-certificate/` | Certificate OCR extraction endpoint |
+| `/api/ecm/validate-certificate/` | Certificate completeness and rule validation |
+| `/api/ecm/cron-renewals/` | Scheduled expiration reminder job |
+| `/api/ecm/integrations/qbo/*` | QuickBooks Online OAuth connect, callback, sync, and disconnect |
+| `/api/v1/exemptions/check/` | Certificate status verification API |
+
+## 2027 state rule coverage
+
+![2027 California SB 122 and Colorado HB 26-1223 rules](./saastaxcalc_hero_architecture_photo.png)
+
+In addition to all 50 US states, the repository bundles rate and rule datasets under `data/` for **California SB 122** and **Colorado HB 26-1223** effective January 1, 2027, so SaaS teams can apply state-specific software exemption workflows inside ECM.
 
 ## Requirements
 
@@ -39,7 +66,7 @@ Open `http://localhost:3000`.
 
 ## Environment configuration
 
-Copy `.env.example` to `.env.local` in the project root and configure only the services you use. Keep server secrets server-side and never prefix them with `NEXT_PUBLIC_`.
+Copy `.env.example` to `.env.local` in the project root and fill in only the services you use. Keep server secrets server-side and never prefix them with `NEXT_PUBLIC_`.
 
 | Group | Variables |
 | --- | --- |
