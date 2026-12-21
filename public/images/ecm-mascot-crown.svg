@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <defs>
+    <clipPath id="ecmMascotCircleClip">
+      <circle cx="60" cy="60" r="60" />
+    </clipPath>
+    <radialGradient id="ecmMascotBg" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1456B8" />
+      <stop offset="72%" stop-color="#0C3F91" />
+      <stop offset="100%" stop-color="#082D6B" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#ecmMascotCircleClip)">
+    <circle cx="60" cy="60" r="60" fill="url(#ecmMascotBg)" />
+    <path d="M35 31 L24 17 L41 21 L49 6 L56 20 Z" fill="#FFA300" stroke="#E08800" stroke-width="0.9" stroke-linejoin="round" />
+    <path d="M35 35 C45 27, 61 22, 68 23 C73 24, 78 33, 82 47 C86 60, 94 69, 94 79 C94 94, 81 106, 63 106 C49 106, 42 98, 41 85 C40 77, 42 71, 41 69 C35 71, 30 67, 30 62 C30 57, 34 54, 39 55 C38 47, 33 41, 35 35 Z" fill="#FFFFFF" />
+    <path d="M44 47 Q50 41 58 43" fill="none" stroke="#071A3C" stroke-width="3.8" stroke-linecap="round" />
+    <path d="M66 42 Q73 38 79 42" fill="none" stroke="#071A3C" stroke-width="3.8" stroke-linecap="round" />
+    <ellipse cx="55" cy="56" rx="3.3" ry="4.2" fill="#071A3C" />
+    <ellipse cx="73" cy="53" rx="3.2" ry="4.1" fill="#071A3C" />
+    <path d="M58 62 Q61 60 61.5 57" fill="none" stroke="#071A3C" stroke-width="1.9" stroke-linecap="round" />
+    <path d="M66 56 L77 72 Q78 74 75 74 L67 72" fill="none" stroke="#071A3C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M56 79 Q66 87 77 79" fill="none" stroke="#071A3C" stroke-width="2.9" stroke-linecap="round" />
+    <path d="M55 77 Q53 80 55 82" fill="none" stroke="#071A3C" stroke-width="2.1" stroke-linecap="round" />
+    <path d="M71 90 L76 88.5" fill="none" stroke="#071A3C" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+</svg>

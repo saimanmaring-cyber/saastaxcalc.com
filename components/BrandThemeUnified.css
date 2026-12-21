@@ -1,0 +1,491 @@
+/* ==========================================================================
+   SaaSTaxCalc — Unified Site-Wide Editorial Brand Theme
+   Matches Homepage Palette Across Every Subpage:
+   - Canvas: Pure White (#ffffff)
+   - Soft Surfaces: Light Neutral Grey (#f5f5f5)
+   - Primary Ink & Buttons: Crisp Charcoal (#161e18 / #0d120e)
+   - Brand Highlight Accent: Golden Yellow (#d9b45c / #f0e6c8)
+   - Borders & Dividers: Clean Neutral (#e8e9e7 / #daddd9)
+   - Typography: Inter / Geometric Sans-Serif
+   ========================================================================== */
+
+:root {
+  --page-bg: #ffffff;
+  --navy: #161e18;
+  --navy-dark: #0d120e;
+  --navy-border: #daddd9;
+  --sub-border: #e8e9e7;
+  --ink: #0d120e;
+  --ink-muted: #545c52;
+  --link: #0d120e;
+  --link-hover: #3a4e3f;
+  --blue-btn-top: #161e18;
+  --blue-btn-bot: #161e18;
+  --blue-tint-top: #f0e6c8;
+  --blue-tint-bot: #f0e6c8;
+  --blue-tint-border: #d9b45c;
+  --total-row-bg: #fef3c7;
+  --font-serif: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Clean pure white canvas & crisp sans-serif site-wide */
+html,
+body {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0d120e;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Shared Classic Header & Subnav (Calculators, Blog, Guides, Legal) ---------- */
+.site-header {
+  background: #ffffff !important;
+  color: #0d120e !important;
+  border-bottom: 1px solid #e8e9e7 !important;
+  padding: 12px 0 !important;
+}
+
+.brand-name {
+  font-family: inherit !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+  color: #0d120e !important;
+}
+
+.brand-name:hover {
+  color: #3a4e3f !important;
+}
+
+.brand-sep {
+  color: #a3aaa1 !important;
+}
+
+.brand-tag {
+  font-family: inherit !important;
+  color: #545c52 !important;
+}
+
+.top-utility-links {
+  color: #a3aaa1 !important;
+}
+
+.top-utility-links a,
+.top-utility-links button {
+  color: #101611 !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.top-utility-links a:hover,
+.top-utility-links button:hover {
+  color: #000000 !important;
+  text-decoration: underline !important;
+}
+
+.nav-strip-wrap {
+  background: #f5f5f5 !important;
+  border-bottom: 1px solid #e8e9e7 !important;
+  padding: 6px 0 !important;
+}
+
+.nav-btn {
+  font-family: inherit !important;
+  color: #1f2921 !important;
+  border-radius: 6px !important;
+  padding: 4px 12px !important;
+}
+
+.nav-btn:hover {
+  background: #e8e9e7 !important;
+  color: #0d120e !important;
+}
+
+.nav-btn.active {
+  background: #161e18 !important;
+  border-color: #161e18 !important;
+  color: #ffffff !important;
+}
+
+.st-top-promo-bar {
+  background: #f5f5f5 !important;
+  border-bottom: 1px solid #e8e9e7 !important;
+  color: #0d120e !important;
+}
+
+.st-top-promo-text {
+  color: #1f2921 !important;
+}
+
+.st-top-promo-btn {
+  background: #161e18 !important;
+  color: #ffffff !important;
+}
+
+.st-top-promo-btn:hover {
+  background: #28362b !important;
+}
+
+/* Mobile Header */
+.mob-app-header,
+.mob-drawer-head {
+  background: #161e18 !important;
+  border-bottom-color: #28362b !important;
+}
+
+.mob-app-login-btn,
+.mob-btn-calc,
+.mob-state-seg button.active,
+.mob-state-seg button[aria-pressed="true"] {
+  background: #161e18 !important;
+  color: #ffffff !important;
+}
+
+.mob-result-box {
+  background: #f0e6c8 !important;
+  border-color: #d9b45c !important;
+}
+
+.mob-result-rate-pill,
+.mob-step-badge {
+  background: #161e18 !important;
+  color: #ffffff !important;
+}
+
+.mob-update-pill {
+  background: #f0e6c8 !important;
+  border-color: #d9b45c !important;
+}
+
+.mob-update-text {
+  color: #0d120e !important;
+}
+
+/* ---------- Panels, Calculators, Buttons & Tax Highlights ---------- */
+.hero-title,
+.avc-h1,
+.avc-h2,
+.about-ed-title,
+.about-ed-h2,
+.lc-hero-title,
+.stc-pr-h1,
+.stc-pr-section-h2,
+.ecmlp-h1,
+.ecmlp-h2,
+.rc-fan-card-title,
+.rc-fan-question,
+.rc-v2-headline,
+.rc-v2-title {
+  font-family: inherit !important;
+  color: #0d120e !important;
+  letter-spacing: -0.03em;
+}
+
+.panel {
+  background: #ffffff !important;
+  border: 1px solid #e8e9e7 !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(13, 18, 14, 0.04) !important;
+}
+
+.panel-header {
+  background: #161e18 !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+  padding: 10px 14px !important;
+}
+
+.panel-title {
+  font-family: inherit !important;
+  font-weight: 700 !important;
+}
+
+.panel-meta {
+  color: #d5d8d4 !important;
+}
+
+.btn-primary,
+.avc-btn-primary,
+.ecm-hero-btn-primary,
+.ecmlp-btn-2d-primary,
+.home-ecm-btn-primary,
+.rc-v2-pdf-btn,
+.rc-fan-circle-btn,
+.rc-submit-btn,
+.stc-pr-card-cta--solid {
+  background: #161e18 !important;
+  border-color: #161e18 !important;
+  color: #ffffff !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+}
+
+.btn-primary:hover,
+.avc-btn-primary:hover,
+.ecm-hero-btn-primary:hover,
+.ecmlp-btn-2d-primary:hover,
+.home-ecm-btn-primary:hover,
+.rc-v2-pdf-btn:hover,
+.rc-fan-circle-btn:hover,
+.rc-submit-btn:hover,
+.stc-pr-card-cta--solid:hover {
+  background: #28362b !important;
+  filter: none !important;
+}
+
+.btn-secondary,
+.avc-btn-outline,
+.ecm-hero-btn-secondary,
+.ecmlp-btn-2d-outline,
+.home-ecm-btn-outline,
+.stc-pr-card-cta--outline {
+  background: #ffffff !important;
+  border: 1px solid #a3aaa1 !important;
+  color: #0d120e !important;
+  border-radius: 7px !important;
+  font-family: inherit !important;
+  font-weight: 600 !important;
+}
+
+.btn-secondary:hover,
+.avc-btn-outline:hover,
+.ecm-hero-btn-secondary:hover,
+.ecmlp-btn-2d-outline:hover,
+.home-ecm-btn-outline:hover,
+.stc-pr-card-cta--outline:hover {
+  border-color: #161e18 !important;
+  background: #f5f5f5 !important;
+}
+
+.tax-highlight {
+  background: #f0e6c8 !important;
+  border: 1px solid #d9b45c !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+}
+
+.tax-label,
+.tax-amount,
+.tax-pct {
+  font-family: inherit !important;
+  color: #0d120e !important;
+}
+
+.sub-box {
+  border-color: #e8e9e7 !important;
+  border-radius: 8px !important;
+}
+
+.sub-box-head {
+  background: #f5f5f5 !important;
+  border-bottom-color: #e8e9e7 !important;
+  font-family: inherit !important;
+  color: #0d120e !important;
+}
+
+.rate-table tr.total-row td {
+  background: #f0e6c8 !important;
+  color: #0d120e !important;
+}
+
+.field-input,
+.field-select {
+  background: #ffffff !important;
+  border: 1px solid #d5d8d4 !important;
+  border-radius: 6px !important;
+  font-family: inherit !important;
+}
+
+.field-input:focus,
+.field-select:focus {
+  border-color: #161e18 !important;
+  box-shadow: 0 0 0 2px rgba(22, 30, 24, 0.12) !important;
+}
+
+/* ---------- Exemptions Landing (/exemptions/) & Pricing (/pricing/) ---------- */
+.ecmlp-page,
+.stc-pr-root,
+.rc-standalone-page,
+.ecm-try-page-wrap,
+.ecm-try-below {
+  background: #ffffff !important;
+  color: #0d120e !important;
+}
+
+.ecmlp-nav {
+  background: #ffffff !important;
+  color: #0d120e !important;
+  border-bottom: 1px solid #e8e9e7 !important;
+}
+
+.ecmlp-brand,
+.ecmlp-nav a.ecmlp-brand,
+.ecmlp-brand-name,
+.ecmlp-nav a.ecmlp-brand-name {
+  color: #0d120e !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em;
+}
+
+.ecmlp-brand-tag {
+  color: #545c52 !important;
+}
+
+.ecmlp-links a {
+  color: #1f2921 !important;
+  font-weight: 500 !important;
+}
+
+.ecmlp-links a:hover {
+  color: #0d120e !important;
+}
+
+.ecmlp-hamburger {
+  background: #ffffff !important;
+  border-color: #d5d8d4 !important;
+  color: #0d120e !important;
+}
+
+.ecmlp-mobile-drawer {
+  background: #f5f5f5 !important;
+  border-top-color: #e8e9e7 !important;
+}
+
+.ecmlp-mobile-drawer a {
+  color: #0d120e !important;
+}
+
+.ecmlp-section-tinted {
+  background: #f5f5f5 !important;
+  border-top: 1px solid #e8e9e7 !important;
+  border-bottom: 1px solid #e8e9e7 !important;
+}
+
+.ecmlp-ov-header,
+.ecm-hp-topbar,
+.rc-fan-topbar,
+.rc-v2-ba-banner,
+.stc-pr-bottom-cta,
+.ecm-try-below-cta {
+  background: #161e18 !important;
+  color: #ffffff !important;
+}
+
+.stc-pr-bottom-btn,
+.ecm-try-below-btn-primary {
+  background: #d9b45c !important;
+  color: #0d120e !important;
+}
+
+.stc-pr-pill,
+.ecmlp-faq-pill,
+.ecm-hero-pill,
+.blog-section-num {
+  background: #f0e6c8 !important;
+  border-color: #d9b45c !important;
+  color: #0d120e !important;
+}
+
+.stc-pr-toggle-btn--active,
+.ecmlp-billing-toggle button.active,
+.stc-pr-popular-badge,
+.stc-pr-popular-badge--desktop,
+.ecmlp-pop-badge,
+.avc-pop-tag,
+.ecmlp-step-num,
+.avc-step-num {
+  background: #161e18 !important;
+  color: #ffffff !important;
+}
+
+.stc-pr-card--popular,
+.ecmlp-price-card.popular,
+.avc-price-card.highlight {
+  border: 2px solid #161e18 !important;
+  box-shadow: 0 10px 26px rgba(13, 18, 14, 0.08) !important;
+}
+
+.stc-pr-card,
+.ecmlp-price-card,
+.ecmlp-step-card,
+.ecmlp-faq-item,
+.stc-pr-faq-item,
+.stc-pr-why-item,
+.guide-panel,
+.avc-hero,
+.avc-verdict-card,
+.avc-reason-card,
+.avc-step-card,
+.avc-price-card,
+.avc-calc-box,
+.avc-faq-item,
+.about-ed-hero,
+.about-ed-section,
+.about-ed-founder-box,
+.lc-article-card,
+.lc-side-card,
+.rc-fan-card,
+.rc-v2-hero,
+.rc-v2-diff-card,
+.rc-v2-downloads-box,
+.rc-v2-prep,
+.ecm-try-below-panel {
+  background: #f5f5f5 !important;
+  border-color: #e8e9e7 !important;
+}
+
+.stc-pr-col-growth,
+.avc-col-st {
+  background: #fef9c3 !important;
+  color: #0d120e !important;
+}
+
+/* ---------- Tables & Footers ---------- */
+.data-table th,
+.avc-table th,
+.about-ed-table th,
+.stc-pr-table th {
+  background: #f5f5f5 !important;
+  color: #0d120e !important;
+  border-bottom-color: #daddd9 !important;
+}
+
+.site-footer,
+.ecmlp-footer,
+.stc-pr-footer,
+.ecm-footer {
+  background: #f5f5f5 !important;
+  border-top: 1px solid #e8e9e7 !important;
+  color: #545c52 !important;
+}
+
+.footer-links a,
+.ecmlp-footer-links a,
+.stc-pr-footer-links a,
+.ecm-footer-links a {
+  color: #1f2921 !important;
+}
+
+.footer-links a:hover,
+.ecmlp-footer-links a:hover,
+.stc-pr-footer-links a:hover,
+.ecm-footer-links a:hover {
+  color: #0d120e !important;
+}
+
+/* ---------- Keep Logged-In ECM Dashboard Shell Clean & Readable ---------- */
+.ecm-shell {
+  background: #ffffff !important;
+  color: #0d120e !important;
+}
+
+.ecm-topbar {
+  background: #161e18 !important;
+  border-bottom-color: #28362b !important;
+}

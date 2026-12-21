@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Do You Owe SaaS Sales Tax? (2-Step Test) — SaaSTaxCalc.com</title>
+  <desc id="d1">Two-step US SaaS sales tax decision flowchart: Step 1 Nexus Check ($100k–$500k sales or remote employee) and Step 2 State Taxability (B2B/B2C). Both Yes means Register and Collect; either No means $0 Tax Required.</desc>
+
+  <!-- Ice-Slate Outer Canvas -->
+  <rect width="1200" height="675" fill="#E9EFF6" />
+  <!-- Crisp White Inner Card -->
+  <rect x="34" y="34" width="1132" height="607" rx="14" fill="#FFFFFF" stroke="#0B224D" stroke-width="3" />
+
+  <!-- Title & Italic Subtitle -->
+  <text x="600" y="148" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="#0B1E40">Do You Owe SaaS Sales Tax?</text>
+  <text x="600" y="206" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-style="italic" fill="#0B1E40">(2-Step Test)</text>
+
+  <!-- STEP 1 BOX -->
+  <rect x="78" y="286" width="286" height="205" rx="14" fill="#FFFFFF" stroke="#0B224D" stroke-width="2.5" />
+  <path d="M 92 286 H 350 Q 364 286 364 300 V 346 H 78 V 300 Q 78 286 92 286 Z" fill="#0B224D" />
+  <text x="221" y="325" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Step 1: Nexus Check</text>
+  <text x="221" y="388" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#0B1E40">$100k–$500k sales</text>
+  <text x="221" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#0B1E40"><tspan font-weight="700">OR</tspan> remote employee</text>
+  <!-- Small Chart + Pin Icons -->
+  <g transform="translate(188, 438)" stroke="#0B224D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="26" height="20" rx="2" />
+    <polyline points="6,16 12,10 17,13 24,6" />
+    <line x1="15" y1="22" x2="15" y2="30" />
+    <line x1="8" y1="30" x2="22" y2="30" />
+    <path d="M 52 2 C 45 2 40 7 40 13 C 40 21 52 31 52 31 C 52 31 64 21 64 13 C 64 7 59 2 52 2 Z" />
+    <circle cx="52" cy="13" r="4" />
+  </g>
+
+  <!-- Arrow Step 1 -> Step 2 -->
+  <line x1="364" y1="388" x2="424" y2="388" stroke="#0B224D" stroke-width="3.5" />
+  <polyline points="412,377 424,388 412,399" fill="none" stroke="#0B224D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- STEP 2 BOX -->
+  <rect x="428" y="286" width="286" height="205" rx="14" fill="#EAF2FC" stroke="#C5D9F1" stroke-width="2.5" />
+  <path d="M 442 286 H 700 Q 714 286 714 300 V 346 H 428 V 300 Q 428 286 442 286 Z" fill="#D4E4F7" />
+  <text x="571" y="325" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0B1E40">Step 2: State Taxability</text>
+  <text x="571" y="388" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#0B1E40">Is SaaS taxable</text>
+  <text x="571" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#0B1E40">for B2B / B2C?</text>
+  <!-- Small Checklist Icon -->
+  <g transform="translate(556, 438)" stroke="#0B224D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="24" height="28" rx="3" />
+    <rect x="10" y="1" width="10" height="5" rx="1.5" fill="#EAF2FC" />
+    <line x1="9" y1="13" x2="22" y2="13" />
+    <line x1="9" y1="19" x2="22" y2="19" />
+    <line x1="9" y1="25" x2="20" y2="25" />
+  </g>
+
+  <!-- Branching Arrows Step 2 -> Outcomes -->
+  <line x1="714" y1="388" x2="754" y2="388" stroke="#0B224D" stroke-width="3.5" />
+  <line x1="754" y1="338" x2="754" y2="438" stroke="#0B224D" stroke-width="3.5" />
+  <line x1="754" y1="338" x2="788" y2="338" stroke="#0B224D" stroke-width="3.5" />
+  <polyline points="777,328 788,338 777,348" fill="none" stroke="#0B224D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="754" y1="438" x2="788" y2="438" stroke="#0B224D" stroke-width="3.5" />
+  <polyline points="777,428 788,438 777,448" fill="none" stroke="#0B224D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Outcome 1: Green Pill -->
+  <rect x="794" y="313" width="326" height="50" rx="25" fill="#179C4A" />
+  <text x="957" y="346" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#FFFFFF"><tspan font-weight="700">Yes + Yes</tspan> → Register &amp; Collect</text>
+
+  <!-- Outcome 2: Slate Pill -->
+  <rect x="794" y="413" width="326" height="50" rx="25" fill="#C4CEDB" />
+  <text x="957" y="446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#0B1E40">Either <tspan font-weight="700">No</tspan> → $0 Tax Required</text>
+</svg>

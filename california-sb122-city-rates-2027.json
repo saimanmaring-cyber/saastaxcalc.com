@@ -1,0 +1,684 @@
+[
+  {
+    "city": "San Francisco",
+    "county": "San Francisco",
+    "state_rate": 0.0725,
+    "district_rate": 0.01375,
+    "total_rate": 0.08625,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Bay Area Rapid Transit (BART)",
+        "rate": 0.005,
+        "description": "Regional transit infrastructure across SF, Alameda, and Contra Costa"
+      },
+      {
+        "name": "San Francisco County Transportation Authority (SFCTA)",
+        "rate": 0.005,
+        "description": "Local street improvements, Muni fleet modernization, and traffic signals"
+      },
+      {
+        "name": "San Francisco Public Financing Authority (Schools)",
+        "rate": 0.0025,
+        "description": "Educational facility repairs and technology investments"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Electrification and commuter rail operations from SF to San Jose"
+      }
+    ]
+  },
+  {
+    "city": "Los Angeles",
+    "county": "Los Angeles",
+    "state_rate": 0.0725,
+    "district_rate": 0.03,
+    "total_rate": 0.1025,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "LA County Transportation Commission (Prop A)",
+        "rate": 0.005,
+        "description": "Countywide bus subsidies, rail development, and local return transit funds"
+      },
+      {
+        "name": "LA County Transportation Commission (Prop C)",
+        "rate": 0.005,
+        "description": "Freeway commuter transit, bus security, and street transit corridors"
+      },
+      {
+        "name": "Metro Rail & Rapid Transit (Measure R)",
+        "rate": 0.005,
+        "description": "Major transit capital projects including subway extensions"
+      },
+      {
+        "name": "Metro Traffic Relief & Rail Expansion (Measure M)",
+        "rate": 0.005,
+        "description": "Permanent countywide highway and light rail improvements"
+      },
+      {
+        "name": "LA County Homeless Services & Housing (Measure H)",
+        "rate": 0.0025,
+        "description": "County health and supportive housing initiatives"
+      },
+      {
+        "name": "LA County Local Public Safety & Transit (Measure A)",
+        "rate": 0.0075,
+        "description": "Voter-approved countywide parks, public safety, and infrastructure"
+      }
+    ]
+  },
+  {
+    "city": "San Jose",
+    "county": "Santa Clara",
+    "state_rate": 0.0725,
+    "district_rate": 0.02125,
+    "total_rate": 0.09375,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Santa Clara Valley Transportation Authority (VTA 1996)",
+        "rate": 0.005,
+        "description": "County highway interchanges and transit maintenance"
+      },
+      {
+        "name": "Santa Clara Valley Transportation Authority (VTA 2000)",
+        "rate": 0.005,
+        "description": "BART Silicon Valley extension and light rail connections"
+      },
+      {
+        "name": "Santa Clara Valley Transportation Authority (VTA 2016 Measure B)",
+        "rate": 0.005,
+        "description": "Pothole repair, bicycle/pedestrian paths, and transit operations"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Electrification and frequent commuter rail service"
+      },
+      {
+        "name": "City of San Jose Transactions & Use Tax",
+        "rate": 0.005,
+        "description": "City essential municipal services, police, fire, and street repairs"
+      }
+    ]
+  },
+  {
+    "city": "San Diego",
+    "county": "San Diego",
+    "state_rate": 0.0725,
+    "district_rate": 0.005,
+    "total_rate": 0.0775,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "San Diego County Regional Transportation Commission (TransNet)",
+        "rate": 0.005,
+        "description": "Countywide freeway relief, transit routes, and local street maintenance"
+      }
+    ]
+  },
+  {
+    "city": "Oakland",
+    "county": "Alameda",
+    "state_rate": 0.0725,
+    "district_rate": 0.035,
+    "total_rate": 0.1075,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Bay Area Rapid Transit (BART)",
+        "rate": 0.005,
+        "description": "BART regional commuter rail operations and upgrades"
+      },
+      {
+        "name": "Alameda County Transportation Commission (Measure B/BB)",
+        "rate": 0.01,
+        "description": "Countywide transit expansion, freeway congestion relief, and street repair"
+      },
+      {
+        "name": "Alameda County Essential Health Care Services",
+        "rate": 0.005,
+        "description": "Emergency medical services and county health facilities"
+      },
+      {
+        "name": "Alameda County Child Care & Early Education",
+        "rate": 0.005,
+        "description": "Countywide pediatric support and educational facilities"
+      },
+      {
+        "name": "City of Oakland Municipal Use Tax (Measure N)",
+        "rate": 0.01,
+        "description": "Oakland municipal public safety, infrastructure, and fire protection"
+      }
+    ]
+  },
+  {
+    "city": "Sacramento",
+    "county": "Sacramento",
+    "state_rate": 0.0725,
+    "district_rate": 0.015,
+    "total_rate": 0.0875,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Sacramento County Transportation Authority (Measure A)",
+        "rate": 0.005,
+        "description": "Countywide roadway maintenance, light rail, and regional transit"
+      },
+      {
+        "name": "City of Sacramento Transactions & Use Tax (Measure U)",
+        "rate": 0.01,
+        "description": "City emergency response, youth programs, and municipal services"
+      }
+    ]
+  },
+  {
+    "city": "Anaheim",
+    "county": "Orange",
+    "state_rate": 0.0725,
+    "district_rate": 0.005,
+    "total_rate": 0.0775,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Orange County Local Transportation Authority (OCTA Measure M2)",
+        "rate": 0.005,
+        "description": "County freeway improvements, street synchronization, and Metrolink rail"
+      }
+    ]
+  },
+  {
+    "city": "Long Beach",
+    "county": "Los Angeles",
+    "state_rate": 0.0725,
+    "district_rate": 0.03,
+    "total_rate": 0.1025,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Los Angeles County Metropolitan Transportation Authority (Prop A, C, R, M)",
+        "rate": 0.02,
+        "description": "Countywide light rail, subway expansion, and bus subsidies"
+      },
+      {
+        "name": "Los Angeles County Measure H & Measure A",
+        "rate": 0.01,
+        "description": "Countywide trauma care, parks, emergency services, and housing"
+      },
+      {
+        "name": "City of Long Beach Transactions & Use Tax (Measure A/MA)",
+        "rate": 0.01,
+        "description": "City essential public safety, fire protection, and street repair"
+      }
+    ]
+  },
+  {
+    "city": "Santa Clara",
+    "county": "Santa Clara",
+    "state_rate": 0.0725,
+    "district_rate": 0.01875,
+    "total_rate": 0.09125,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Santa Clara Valley Transportation Authority (VTA 1996, 2000, 2016)",
+        "rate": 0.015,
+        "description": "County highway corridors, light rail, and BART Silicon Valley connection"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Caltrain commuter rail electrification and frequency upgrades"
+      }
+    ]
+  },
+  {
+    "city": "Sunnyvale",
+    "county": "Santa Clara",
+    "state_rate": 0.0725,
+    "district_rate": 0.01875,
+    "total_rate": 0.09125,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Santa Clara Valley Transportation Authority (VTA 1996, 2000, 2016)",
+        "rate": 0.015,
+        "description": "County highway corridors, light rail, and BART Silicon Valley connection"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Caltrain commuter rail electrification and frequency upgrades"
+      }
+    ]
+  },
+  {
+    "city": "Palo Alto",
+    "county": "Santa Clara",
+    "state_rate": 0.0725,
+    "district_rate": 0.01875,
+    "total_rate": 0.09125,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Santa Clara Valley Transportation Authority (VTA 1996, 2000, 2016)",
+        "rate": 0.015,
+        "description": "County highway corridors, light rail, and BART Silicon Valley connection"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Caltrain commuter rail electrification and frequency upgrades"
+      }
+    ]
+  },
+  {
+    "city": "Mountain View",
+    "county": "Santa Clara",
+    "state_rate": 0.0725,
+    "district_rate": 0.01875,
+    "total_rate": 0.09125,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Santa Clara Valley Transportation Authority (VTA 1996, 2000, 2016)",
+        "rate": 0.015,
+        "description": "County highway corridors, light rail, and BART Silicon Valley connection"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Caltrain commuter rail electrification and frequency upgrades"
+      }
+    ]
+  },
+  {
+    "city": "Berkeley",
+    "county": "Alameda",
+    "state_rate": 0.0725,
+    "district_rate": 0.02,
+    "total_rate": 0.0925,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Bay Area Rapid Transit (BART)",
+        "rate": 0.005,
+        "description": "Regional transit infrastructure across SF and East Bay"
+      },
+      {
+        "name": "Alameda County Transportation Commission (Measure B/BB)",
+        "rate": 0.01,
+        "description": "Countywide transit expansion and roadway repair"
+      },
+      {
+        "name": "Alameda County Health Care & Child Care (Measure A/C)",
+        "rate": 0.01,
+        "description": "County essential pediatric health and early education"
+      },
+      {
+        "name": "City of Berkeley Municipal Transactions Tax",
+        "rate": 0.01,
+        "description": "City public safety, emergency response, and municipal infrastructure"
+      }
+    ]
+  },
+  {
+    "city": "Fremont",
+    "county": "Alameda",
+    "state_rate": 0.0725,
+    "district_rate": 0.02,
+    "total_rate": 0.0925,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Bay Area Rapid Transit (BART)",
+        "rate": 0.005,
+        "description": "Regional transit infrastructure across SF and East Bay"
+      },
+      {
+        "name": "Alameda County Transportation Commission (Measure B/BB)",
+        "rate": 0.01,
+        "description": "Countywide transit expansion and roadway repair"
+      },
+      {
+        "name": "Alameda County Health Care & Child Care (Measure A/C)",
+        "rate": 0.01,
+        "description": "County essential pediatric health and early education"
+      },
+      {
+        "name": "City of Fremont Essential Services Tax",
+        "rate": 0.01,
+        "description": "City police, fire protection, and roadway improvements"
+      }
+    ]
+  },
+  {
+    "city": "Irvine",
+    "county": "Orange",
+    "state_rate": 0.0725,
+    "district_rate": 0.005,
+    "total_rate": 0.0775,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Orange County Local Transportation Authority (OCTA Measure M2)",
+        "rate": 0.005,
+        "description": "County freeway improvements, street synchronization, and Metrolink rail"
+      }
+    ]
+  },
+  {
+    "city": "Fresno",
+    "county": "Fresno",
+    "state_rate": 0.0725,
+    "district_rate": 0.011,
+    "total_rate": 0.0835,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Fresno County Transportation Authority (Measure C)",
+        "rate": 0.005,
+        "description": "Countywide highway expansion and road maintenance"
+      },
+      {
+        "name": "City of Fresno Clean and Safe Neighborhood Parks (Measure P)",
+        "rate": 0.00375,
+        "description": "City parks, recreational youth centers, and arts programming"
+      },
+      {
+        "name": "Fresno County Library & Emergency Services",
+        "rate": 0.00225,
+        "description": "County library operations and emergency response"
+      }
+    ]
+  },
+  {
+    "city": "Bakersfield",
+    "county": "Kern",
+    "state_rate": 0.0725,
+    "district_rate": 0.01,
+    "total_rate": 0.0825,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Kern County Public Safety & Infrastructure",
+        "rate": 0.0025,
+        "description": "Countywide emergency response and road maintenance"
+      },
+      {
+        "name": "City of Bakersfield Public Safety & Vital City Services (Measure N)",
+        "rate": 0.01,
+        "description": "City emergency response, police, and essential municipal services"
+      }
+    ]
+  },
+  {
+    "city": "Pasadena",
+    "county": "Los Angeles",
+    "state_rate": 0.0725,
+    "district_rate": 0.03,
+    "total_rate": 0.1025,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Los Angeles County Metropolitan Transportation Authority (Prop A, C, R, M)",
+        "rate": 0.02,
+        "description": "Countywide light rail, subway expansion, and bus transit"
+      },
+      {
+        "name": "Los Angeles County Measure H & Measure A",
+        "rate": 0.01,
+        "description": "Countywide trauma care, parks, emergency services, and housing"
+      },
+      {
+        "name": "City of Pasadena Community Investment Tax (Measure I)",
+        "rate": 0.0075,
+        "description": "Pasadena city services, public safety, and infrastructure"
+      }
+    ]
+  },
+  {
+    "city": "Glendale",
+    "county": "Los Angeles",
+    "state_rate": 0.0725,
+    "district_rate": 0.03,
+    "total_rate": 0.1025,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Los Angeles County Metropolitan Transportation Authority (Prop A, C, R, M)",
+        "rate": 0.02,
+        "description": "Countywide light rail, subway expansion, and bus transit"
+      },
+      {
+        "name": "Los Angeles County Measure H & Measure A",
+        "rate": 0.01,
+        "description": "Countywide trauma care, parks, emergency services, and housing"
+      },
+      {
+        "name": "City of Glendale Quality of Life Tax (Measure S)",
+        "rate": 0.0075,
+        "description": "Glendale municipal services, infrastructure, and fire protection"
+      }
+    ]
+  },
+  {
+    "city": "Santa Monica",
+    "county": "Los Angeles",
+    "state_rate": 0.0725,
+    "district_rate": 0.03,
+    "total_rate": 0.1025,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Los Angeles County Metropolitan Transportation Authority (Prop A, C, R, M)",
+        "rate": 0.02,
+        "description": "Countywide light rail, subway expansion, and bus transit"
+      },
+      {
+        "name": "Los Angeles County Measure H & Measure A",
+        "rate": 0.01,
+        "description": "Countywide trauma care, parks, emergency services, and housing"
+      },
+      {
+        "name": "City of Santa Monica Essential Services Tax (Measure GSH/SM)",
+        "rate": 0.01,
+        "description": "Santa Monica public safety, schools, and city infrastructure"
+      }
+    ]
+  },
+  {
+    "city": "Culver City",
+    "county": "Los Angeles",
+    "state_rate": 0.0725,
+    "district_rate": 0.03,
+    "total_rate": 0.1025,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Los Angeles County Metropolitan Transportation Authority (Prop A, C, R, M)",
+        "rate": 0.02,
+        "description": "Countywide light rail, subway expansion, and bus transit"
+      },
+      {
+        "name": "Los Angeles County Measure H & Measure A",
+        "rate": 0.01,
+        "description": "Countywide trauma care, parks, emergency services, and housing"
+      },
+      {
+        "name": "City of Culver City Municipal Transactions Tax (Measure CC/C)",
+        "rate": 0.0075,
+        "description": "Culver City essential services, fire protection, and paramedic response"
+      }
+    ]
+  },
+  {
+    "city": "Burbank",
+    "county": "Los Angeles",
+    "state_rate": 0.0725,
+    "district_rate": 0.03,
+    "total_rate": 0.1025,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Los Angeles County Metropolitan Transportation Authority (Prop A, C, R, M)",
+        "rate": 0.02,
+        "description": "Countywide light rail, subway expansion, and bus transit"
+      },
+      {
+        "name": "Los Angeles County Measure H & Measure A",
+        "rate": 0.01,
+        "description": "Countywide trauma care, parks, emergency services, and housing"
+      },
+      {
+        "name": "City of Burbank Infrastructure & Services Tax (Measure B)",
+        "rate": 0.0075,
+        "description": "Burbank municipal services, street repair, and emergency operations"
+      }
+    ]
+  },
+  {
+    "city": "San Mateo",
+    "county": "San Mateo",
+    "state_rate": 0.0725,
+    "district_rate": 0.02375,
+    "total_rate": 0.09625,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "San Mateo County Transportation Authority (Measure A/W)",
+        "rate": 0.01,
+        "description": "Countywide transit improvements and highway relief"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Caltrain commuter rail operations and infrastructure"
+      },
+      {
+        "name": "City of San Mateo Transactions Tax (Measure S)",
+        "rate": 0.0025,
+        "description": "City essential community services, parks, and infrastructure"
+      }
+    ]
+  },
+  {
+    "city": "Redwood City",
+    "county": "San Mateo",
+    "state_rate": 0.0725,
+    "district_rate": 0.02375,
+    "total_rate": 0.09625,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "San Mateo County Transportation Authority (Measure A/W)",
+        "rate": 0.01,
+        "description": "Countywide transit improvements and highway relief"
+      },
+      {
+        "name": "Peninsula Corridor Joint Powers Board (Caltrain)",
+        "rate": 0.00125,
+        "description": "Caltrain commuter rail operations and infrastructure"
+      },
+      {
+        "name": "City of Redwood City Essential Services Tax (Measure RR)",
+        "rate": 0.005,
+        "description": "Redwood City emergency response, fire, and municipal services"
+      }
+    ]
+  },
+  {
+    "city": "Santa Barbara",
+    "county": "Santa Barbara",
+    "state_rate": 0.0725,
+    "district_rate": 0.015,
+    "total_rate": 0.0875,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Santa Barbara County Association of Governments (Measure A)",
+        "rate": 0.005,
+        "description": "Countywide highway safety, commuter transit, and local roads"
+      },
+      {
+        "name": "City of Santa Barbara Vital City Services Tax (Measure I)",
+        "rate": 0.01,
+        "description": "City 911 response, emergency services, and coastal infrastructure"
+      }
+    ]
+  },
+  {
+    "city": "Riverside",
+    "county": "Riverside",
+    "state_rate": 0.0725,
+    "district_rate": 0.015,
+    "total_rate": 0.0875,
+    "effective_date": "2027-01-01",
+    "statute": "California SB 122 (Prewritten Computer Software & Cloud SaaS)",
+    "direct_pay_threshold_usd": 5000000,
+    "district_breakdown": [
+      {
+        "name": "Riverside County Transportation Commission (Measure A)",
+        "rate": 0.005,
+        "description": "Countywide highway congestion relief and commuter rail"
+      },
+      {
+        "name": "City of Riverside Vital City Services Measure (Measure Z)",
+        "rate": 0.01,
+        "description": "Riverside city police, fire protection, and street repair"
+      }
+    ]
+  }
+]

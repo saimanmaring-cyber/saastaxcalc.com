@@ -1,0 +1,937 @@
+/* ==========================================================================
+   Tax Guide Pages — "Surveyor's Atlas" layer for the calculator, direct-pay,
+   security, contact and pricing pages. Sits inside .brand-page-main (sage
+   cream #f3f5ec canvas, Source Serif display) and adds one signature element:
+   a stamped rate seal over the topographic hero band. Everything else stays
+   quiet: hairline rules, tabular figures, editorial column widths.
+   ========================================================================== */
+
+.tg-page {
+  --tg-ink: #1c2b21;
+  --tg-ink-soft: #46534a;
+  --tg-ink-faint: #778177;
+  --tg-cream: #fbfaf4;
+  --tg-sage: #e9eee5;
+  --tg-sage-deep: #d8e0d1;
+  --tg-line: #cdd6c6;
+  --tg-forest: #294c3a;
+  --tg-forest-deep: #183227;
+  --tg-brass: #9a6b1f;
+  --tg-brass-soft: #f3ead6;
+  --tg-red: #a3372b;
+  --tg-green: #2c6b45;
+  color: var(--tg-ink);
+}
+
+/* ---------- Hero band: topographic photo, oversized serif, rate seal ------- */
+
+.tg-hero {
+  position: relative;
+  margin: 4px 0 26px;
+  padding: 30px 30px 26px;
+  border: 1px solid var(--tg-line);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(251, 250, 244, 0.92), rgba(240, 244, 235, 0.94)),
+    url("/images/hero-topo-bg.webp") center top / cover no-repeat;
+  overflow: hidden;
+}
+
+.tg-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.tg-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--tg-ink-faint);
+}
+
+.tg-breadcrumb a {
+  color: var(--tg-forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tg-breadcrumb [aria-current="page"] {
+  color: var(--tg-ink-soft);
+  font-weight: 600;
+}
+
+.tg-hero h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(28px, 4.4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  font-weight: 700;
+  color: var(--tg-forest-deep);
+  max-width: 21ch;
+}
+
+.tg-hero-lede {
+  margin: 0 0 16px;
+  max-width: 62ch;
+  font-size: clamp(15px, 1.6vw, 17px);
+  line-height: 1.6;
+  color: var(--tg-ink-soft);
+}
+
+.tg-hero-lede strong {
+  color: var(--tg-forest-deep);
+  font-weight: 650;
+}
+
+.tg-verify-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--tg-sage-deep);
+  border-radius: 999px;
+  background: rgba(251, 250, 244, 0.85);
+  font-size: 11.5px;
+  color: var(--tg-ink-soft);
+}
+
+.tg-verify-line a {
+  color: var(--tg-forest);
+  font-weight: 600;
+}
+
+/* The stamp — one memorable element */
+.tg-seal {
+  position: absolute;
+  right: clamp(10px, 4vw, 44px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-6deg);
+  z-index: 0;
+  width: clamp(120px, 15vw, 168px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--tg-brass);
+  box-shadow:
+    0 0 0 5px rgba(154, 107, 31, 0.12),
+    0 0 0 6px var(--tg-brass);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), rgba(243, 234, 214, 0.92));
+  color: var(--tg-brass);
+  text-align: center;
+  pointer-events: none;
+}
+
+.tg-seal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px;
+}
+
+.tg-seal-kicker {
+  font-size: clamp(7px, 1vw, 8.5px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.tg-seal-number {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(17px, 2.4vw, 23px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.tg-seal-note {
+  font-size: clamp(7px, 1vw, 8.5px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .tg-seal {
+    display: none;
+  }
+  .tg-hero {
+    padding: 22px 18px;
+    border-radius: 11px;
+  }
+}
+
+/* ---------- Quiet figure strip (no cards) -------------------------------- */
+
+.tg-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0;
+  margin: 0 0 28px;
+  border-top: 1px solid var(--tg-line);
+  border-bottom: 1px solid var(--tg-line);
+}
+
+.tg-fact {
+  padding: 14px 18px;
+  border-right: 1px solid var(--tg-line);
+}
+
+.tg-fact:last-child {
+  border-right: none;
+}
+
+.tg-fact dt {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--tg-ink-faint);
+  margin: 0 0 4px;
+}
+
+.tg-fact dd {
+  margin: 0;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--tg-forest-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-fact dd small {
+  display: block;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--tg-ink-soft);
+  margin-top: 2px;
+}
+
+@media (max-width: 560px) {
+  .tg-fact {
+    border-right: none;
+    border-bottom: 1px solid var(--tg-line);
+  }
+  .tg-fact:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ---------- Widget frame (calculator / checker) --------------------------- */
+
+.tg-widget-frame {
+  margin: 0 0 26px;
+}
+
+.tg-widget-frame .panel {
+  border: 1px solid var(--tg-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ---------- Worked-example slabs ----------------------------------------- */
+
+.tg-worked {
+  margin: 26px 0;
+  border: 1px solid var(--tg-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tg-cream);
+}
+
+.tg-worked-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 13px 18px;
+  background: var(--tg-sage);
+  border-bottom: 1px solid var(--tg-line);
+}
+
+.tg-worked-head h2 {
+  margin: 0;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  color: var(--tg-forest-deep);
+}
+
+.tg-worked-meta {
+  font-size: 11.5px;
+  color: var(--tg-ink-faint);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tg-worked-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tg-worked-grid > * {
+  padding: 16px 18px;
+}
+
+.tg-worked-grid > *:first-child {
+  border-right: 1px solid var(--tg-line);
+}
+
+.tg-worked-title {
+  margin: 0 0 10px;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--tg-forest-deep);
+  text-align: center;
+}
+
+.tg-worked-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tg-ink);
+}
+
+.tg-worked-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--tg-sage-deep);
+}
+
+.tg-worked-lines li:last-child {
+  border-bottom: none;
+  border-top: 1px solid var(--tg-sage-deep);
+  margin-top: 3px;
+  padding-top: 8px;
+  color: var(--tg-forest-deep);
+  font-weight: 700;
+}
+
+.tg-worked-lines .tg-due {
+  color: var(--tg-red);
+  font-weight: 700;
+}
+
+.tg-worked-lines .tg-saved {
+  color: var(--tg-green);
+  font-weight: 700;
+}
+
+.tg-worked-note {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--tg-line);
+  background: #f6f4ea;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--tg-ink-soft);
+}
+
+.tg-worked-note em {
+  color: var(--tg-ink-faint);
+}
+
+@media (max-width: 700px) {
+  .tg-worked-grid {
+    grid-template-columns: 1fr;
+  }
+  .tg-worked-grid > *:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--tg-line);
+  }
+}
+
+/* ---------- Editorial guide --------------------------------------------- */
+
+.tg-guide {
+  margin: 30px 0 8px;
+  max-width: 780px;
+}
+
+.tg-guide > h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(23px, 3vw, 31px);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--tg-forest-deep);
+}
+
+.tg-guide > .tg-guide-sub {
+  margin: 0 0 22px;
+  color: var(--tg-ink-faint);
+  font-size: 13.5px;
+}
+
+.tg-guide h3 {
+  margin: 34px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--tg-line);
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 21px;
+  letter-spacing: -0.014em;
+  font-weight: 700;
+  color: var(--tg-forest-deep);
+  scroll-margin-top: 90px;
+}
+
+.tg-guide p {
+  margin: 0 0 13px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--tg-ink);
+  max-width: 74ch;
+}
+
+.tg-guide p a,
+.tg-guide li a {
+  color: var(--tg-forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--tg-sage-deep);
+}
+
+.tg-guide p a:hover,
+.tg-guide li a:hover {
+  text-decoration-color: var(--tg-forest);
+}
+
+.tg-guide ul,
+.tg-guide ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+
+.tg-guide li {
+  margin: 0 0 9px;
+  padding-left: 3px;
+}
+
+.tg-guide li::marker {
+  color: var(--tg-brass);
+  font-weight: 700;
+}
+
+.tg-guide li strong {
+  color: var(--tg-forest-deep);
+}
+
+/* ---------- Tables ------------------------------------------------------- */
+
+.tg-table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 6px;
+  border: 1px solid var(--tg-line);
+  border-radius: 10px;
+  background: var(--tg-cream);
+}
+
+table.tg-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--tg-sage);
+  color: var(--tg-forest-deep);
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--tg-sage-deep);
+  white-space: nowrap;
+}
+
+.tg-table tbody td {
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--tg-sage-deep);
+  color: var(--tg-ink);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.tg-table tbody tr:nth-child(even) td {
+  background: rgba(233, 238, 229, 0.35);
+}
+
+.tg-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tg-table .tg-city a {
+  font-weight: 650;
+  color: var(--tg-forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--tg-sage-deep);
+  white-space: nowrap;
+}
+
+.tg-table .tg-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tg-table .tg-rate {
+  text-align: right;
+  font-weight: 700;
+  color: var(--tg-forest-deep);
+  white-space: nowrap;
+}
+
+.tg-table .tg-chip {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--tg-sage-deep);
+  background: var(--tg-sage);
+  color: var(--tg-forest);
+  white-space: nowrap;
+}
+
+.tg-table .tg-chip--alt {
+  background: var(--tg-brass-soft);
+  border-color: #e3d3ae;
+  color: var(--tg-brass);
+}
+
+.tg-table-note {
+  margin: 8px 0 18px;
+  font-size: 12px;
+  color: var(--tg-ink-faint);
+  max-width: 78ch;
+  line-height: 1.55;
+}
+
+/* ---------- Step checklist (real sequences only) ------------------------- */
+
+.tg-steps {
+  list-style: none;
+  margin: 14px 0 20px;
+  padding: 0;
+  counter-reset: tg-step;
+}
+
+.tg-steps li {
+  counter-increment: tg-step;
+  position: relative;
+  margin: 0 0 12px;
+  padding: 13px 16px 13px 56px;
+  border: 1px solid var(--tg-line);
+  border-radius: 10px;
+  background: var(--tg-cream);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tg-steps li::before {
+  content: counter(tg-step);
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tg-brass-soft);
+  border: 1px solid #e3d3ae;
+  color: var(--tg-brass);
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+.tg-steps li strong {
+  color: var(--tg-forest-deep);
+}
+
+.tg-steps li a {
+  color: var(--tg-forest);
+  font-weight: 600;
+}
+
+/* ---------- FAQ ---------------------------------------------------------- */
+
+.tg-faq {
+  margin: 14px 0 22px;
+  border-top: 1px solid var(--tg-line);
+}
+
+.tg-faq details {
+  border-bottom: 1px solid var(--tg-line);
+  padding: 0 2px;
+}
+
+.tg-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 15px 4px;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tg-forest-deep);
+}
+
+.tg-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.tg-faq summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--tg-brass);
+  transition: transform 0.18s ease;
+}
+
+.tg-faq details[open] summary::after {
+  content: "–";
+}
+
+.tg-faq .tg-faq-a {
+  margin: 0;
+  padding: 0 4px 17px;
+  font-size: 14px;
+  line-height: 1.66;
+  color: var(--tg-ink);
+  max-width: 74ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-faq summary::after {
+    transition: none;
+  }
+}
+
+/* ---------- Sources ------------------------------------------------------ */
+
+.tg-sources {
+  margin: 28px 0 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--tg-line);
+  border-radius: 10px;
+  background: var(--tg-sage);
+}
+
+.tg-sources h2,
+.tg-sources h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tg-forest-deep);
+  border: none;
+  padding: 0;
+}
+
+.tg-sources ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+}
+
+.tg-sources li {
+  margin: 0 0 9px;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: var(--tg-ink-soft);
+}
+
+.tg-sources li a {
+  color: var(--tg-forest);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tg-crosslink {
+  margin: 20px 0 6px;
+  font-size: 13.5px;
+  color: var(--tg-ink-soft);
+}
+
+.tg-crosslink a {
+  color: var(--tg-forest);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Security / contact / pricing specifics ----------------------- */
+
+.tg-prose {
+  max-width: 780px;
+}
+
+.tg-prose h2 {
+  margin: 30px 0 12px;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(21px, 2.6vw, 27px);
+  letter-spacing: -0.018em;
+  color: var(--tg-forest-deep);
+}
+
+.tg-prose h3 {
+  margin: 26px 0 8px;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 18px;
+  letter-spacing: -0.012em;
+  color: var(--tg-forest-deep);
+}
+
+.tg-prose p,
+.tg-prose li {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--tg-ink);
+}
+
+.tg-prose p {
+  margin: 0 0 13px;
+  max-width: 74ch;
+}
+
+.tg-prose ul,
+.tg-prose ol {
+  margin: 0 0 15px;
+  padding-left: 22px;
+}
+
+.tg-prose li {
+  margin: 0 0 8px;
+}
+
+.tg-prose li::marker {
+  color: var(--tg-brass);
+  font-weight: 700;
+}
+
+.tg-prose a {
+  color: var(--tg-forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tg-prose code {
+  font-size: 0.92em;
+  background: var(--tg-sage);
+  border: 1px solid var(--tg-sage-deep);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.tg-section-rule {
+  margin: 34px 0 0;
+  border: none;
+  border-top: 1px solid var(--tg-line);
+}
+
+.tg-contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+  margin: 8px 0 26px;
+}
+
+@media (max-width: 860px) {
+  .tg-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Atlas widget chrome — calculator / checker / form surfaces
+   Scoped under .brand-page-main so shared widget CSS elsewhere
+   keeps its own look.
+   ============================================================ */
+
+.brand-page-main .panel {
+  border: 1px solid var(--tg-line);
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(28, 43, 33, 0.07);
+}
+
+.brand-page-main .panel-header {
+  background: linear-gradient(180deg, #2f5540 0%, var(--tg-forest-deep) 100%);
+  border-radius: 4px 4px 0 0;
+  padding: 5px 12px;
+  box-shadow: inset 0 -2px 0 rgba(154, 107, 31, 0.55);
+}
+
+.brand-page-main .panel-title {
+  color: var(--tg-cream);
+  letter-spacing: 0.015em;
+}
+
+.brand-page-main .panel-meta {
+  color: rgba(251, 250, 244, 0.72);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.brand-page-main .form-label {
+  color: var(--tg-ink);
+  letter-spacing: 0.01em;
+}
+
+.brand-page-main .field-input,
+.brand-page-main .field-select {
+  background: var(--tg-cream);
+  border: 1px solid var(--tg-line);
+  border-radius: 4px;
+  color: var(--tg-ink);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.brand-page-main .field-input:hover,
+.brand-page-main .field-select:hover {
+  border-color: var(--tg-sage-2, #b9c4b0);
+}
+
+.brand-page-main .field-input:focus,
+.brand-page-main .field-select:focus {
+  border-color: var(--tg-forest);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(154, 107, 31, 0.18);
+}
+
+.brand-page-main .radio-pill input[type="radio"] {
+  accent-color: var(--tg-forest);
+}
+
+.brand-page-main .btn-primary {
+  background: linear-gradient(180deg, #33604a 0%, var(--tg-forest-deep) 100%);
+  border: 1px solid var(--tg-forest-deep);
+  border-radius: 4px;
+  color: var(--tg-cream);
+  box-shadow: 0 2px 5px rgba(24, 50, 39, 0.28);
+  letter-spacing: 0.02em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.brand-page-main .btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(24, 50, 39, 0.32);
+}
+
+.brand-page-main .btn-secondary {
+  background: linear-gradient(180deg, var(--tg-cream, #fbfaf4) 0%, var(--tg-sage) 100%);
+  border: 1px solid var(--tg-sage-2, #b9c4b0);
+  color: var(--tg-forest);
+  border-radius: 4px;
+}
+
+.brand-page-main .btn-secondary:hover {
+  background: var(--tg-sage);
+}
+
+.brand-page-main .tax-highlight {
+  background: linear-gradient(180deg, #f7eed8 0%, var(--tg-brass-soft) 100%);
+  border: 1px solid rgba(154, 107, 31, 0.42);
+  border-top: 3px solid var(--tg-brass);
+  border-radius: 4px;
+}
+
+.brand-page-main .tax-label {
+  color: var(--tg-brass);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.brand-page-main .tax-amount {
+  color: var(--tg-forest-deep);
+  letter-spacing: -0.015em;
+}
+
+.brand-page-main .tax-pct {
+  color: var(--tg-ink-soft);
+}
+
+.brand-page-main .sub-box {
+  border-color: var(--tg-line);
+}
+
+.brand-page-main .sub-box-head {
+  background: linear-gradient(180deg, var(--tg-sage) 0%, var(--tg-sage-deep) 100%);
+  border-bottom: 1px solid var(--tg-line);
+  color: var(--tg-forest-deep);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.brand-page-main .rate-table td {
+  border-bottom-color: var(--tg-line);
+}
+
+.brand-page-main .rate-table tr.total-row td {
+  background: var(--tg-brass-soft);
+  color: var(--tg-forest-deep);
+}
+
+.brand-page-main .nexus-row {
+  border-bottom-color: var(--tg-line);
+}
+
+.brand-page-main .mob-calc-card {
+  background: var(--tg-cream, #fbfaf4);
+  border: 1px solid var(--tg-line);
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(28, 43, 33, 0.08);
+}
+
+.brand-page-main .mob-state-seg {
+  background: var(--tg-sage);
+  border-color: var(--tg-line);
+}
+
+.brand-page-main .mob-step-badge {
+  background: var(--tg-brass);
+  color: var(--tg-cream);
+  box-shadow: 0 1px 3px rgba(28, 43, 33, 0.25);
+}
+
+.brand-page-main .mob-step-title {
+  color: var(--tg-forest-deep);
+}

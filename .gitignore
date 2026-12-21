@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Vercel
+.vercel
+
+# Environment variables (never commit secrets)
+.env*
+!.env.example
+supabase/.temp/
+
+# TypeScript & Next.js generated artifacts
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs & debug
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Certificates & private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local media / scratch exports
+*.mp4
+*.mov
+
+# Local outbound prospect lists and internal notes (contains PII / internal data — never commit)
+leads.csv
+leads*.csv
+outreach/
+seo-research/
+reports/
+docs/
+scripts/outreach-*.js
+scripts/send-brevo-outreach.mjs
+
+# Local business hub photos (excluded from git)
+business-hub-photos/

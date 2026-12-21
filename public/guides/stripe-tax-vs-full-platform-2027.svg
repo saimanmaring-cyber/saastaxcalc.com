@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t-st d-st">
+  <title id="t-st">Stripe Tax Alone vs. Full Tax Platform (2027)</title>
+  <desc id="d-st">Comparison diagram showing Stripe Tax Alone (Checkout Rate Math, Manual CDTFA and CO SUTS Filing, Basic Exempt Flag Only) versus a Full Tax Platform (Stripe + ERP Calculation, Automated CA and CO SUTS Filing, $5M Direct-Pay Certificate Vault).</desc>
+
+  <!-- Soft Ice-Blue Background -->
+  <rect width="1200" height="675" fill="#E8EFFA" />
+  <!-- Crisp White Rounded Card -->
+  <rect x="44" y="40" width="1112" height="595" rx="18" fill="#FFFFFF" stroke="#0D2149" stroke-width="2.5" />
+
+  <!-- Title -->
+  <text x="600" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#0D2149">Stripe Tax Alone vs. Full Tax Platform (2027)</text>
+
+  <!-- Center Vertical Divider -->
+  <line x1="600" y1="186" x2="600" y2="572" stroke="#CBD5E1" stroke-width="2" />
+
+  <!-- LEFT COLUMN: Stripe Tax Alone -->
+  <rect x="96" y="186" width="460" height="76" rx="14" fill="#CBE0F8" />
+  <text x="326" y="234" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="600" fill="#0D2149">Stripe Tax Alone</text>
+
+  <!-- Left Row 1: Green Check -->
+  <circle cx="126" cy="330" r="16" fill="#2E8B57" />
+  <polyline points="118,330 124,336 135,324" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="158" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="500" fill="#0F172A">Checkout Rate Math</text>
+
+  <!-- Left Row 2: Gray Dash -->
+  <line x1="112" y1="416" x2="140" y2="416" stroke="#94A3B8" stroke-width="3.8" stroke-linecap="round" />
+  <text x="158" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="500" fill="#0F172A">Manual CDTFA &amp; CO SUTS Filing</text>
+
+  <!-- Left Row 3: Gray Dash -->
+  <line x1="112" y1="502" x2="140" y2="502" stroke="#94A3B8" stroke-width="3.8" stroke-linecap="round" />
+  <text x="158" y="510" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="500" fill="#0F172A">Basic Exempt Flag Only</text>
+
+  <!-- RIGHT COLUMN: Full Tax Platform -->
+  <rect x="644" y="186" width="460" height="76" rx="14" fill="#0B2149" />
+  <text x="874" y="234" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="600" fill="#FFFFFF">Full Tax Platform</text>
+
+  <!-- Right Row 1: Green Check -->
+  <circle cx="674" cy="330" r="16" fill="#2E8B57" />
+  <polyline points="666,330 672,336 683,324" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="706" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="500" fill="#0F172A">Stripe + ERP Calculation</text>
+
+  <!-- Right Row 2: Green Check -->
+  <circle cx="674" cy="416" r="16" fill="#2E8B57" />
+  <polyline points="666,416 672,422 683,410" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="706" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="500" fill="#0F172A">Automated CA &amp; CO SUTS Filing</text>
+
+  <!-- Right Row 3: Green Check -->
+  <circle cx="674" cy="502" r="16" fill="#2E8B57" />
+  <polyline points="666,502 672,508 683,496" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="706" y="510" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="500" fill="#0F172A">$5M Direct-Pay Certificate Vault</text>
+</svg>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaSTaxCalc.com — SaaS Sales Tax Calculator (2027)</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #111827;
+      --ink-muted: #374151;
+      --border: #B8C2CC;
+      --border-light: #D5DCE4;
+      --panel-head: #EAEEF2;
+      --blue: #0038C7;
+      --blue-hover: #002999;
+      --link: #0038C7;
+      --blue-tint: #E5F0FF;
+      --blue-tint-border: #93BDF7;
+      --red-bg: #FDE2E2;
+      --red-ink: #991B1B;
+      --green-bg: #DCFCE7;
+      --green-ink: #166534;
+      --amber-bg: #FEF3C7;
+      --amber-ink: #92400E;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 15px; line-height: 1.45;
+    }
+    a { color: var(--link); text-decoration: underline; cursor: pointer; }
+    a:hover { color: var(--blue-hover); }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Header */
+    .site-header { border-bottom: 1px solid var(--border); background: #FFFFFF; padding: 12px 0 10px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .brand-name { font-size: 24px; font-weight: 700; color: #0F172A; text-decoration: none; letter-spacing: -0.01em; }
+    .brand-name:hover { color: var(--blue); }
+    .brand-sep { color: #9CA3AF; font-family: Arial, sans-serif; }
+    .brand-tag { font-size: 13.5px; color: var(--ink-muted); }
+    .top-utility-links { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+
+    /* Navigation Strip (Both Desktop & Mobile) */
+    .nav-strip-wrap { background: #F4F6F8; border-bottom: 1px solid var(--border-light); padding: 7px 0; }
+    .nav-strip { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; font-size: 14px; }
+    .nav-sep { color: #9CA3AF; user-select: none; margin: 0 2px; }
+    .nav-item-wrap { position: relative; display: inline-flex; align-items: center; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; border-radius: 3px;
+      padding: 3px 9px; font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px; color: #111827; cursor: pointer; white-space: nowrap;
+    }
+    .nav-btn:hover { background: #E8EEF6; color: var(--blue); }
+    .nav-btn.active {
+      background: var(--blue-tint); border-color: #B4D0FA;
+      color: var(--blue); font-weight: 700;
+    }
+    .nav-btn.active .nav-underline { text-decoration: underline; }
+    .mob-txt { display: none; }
+
+    .dropdown-menu {
+      display: none; position: absolute; top: 100%; left: 0; margin-top: 4px;
+      min-width: 230px; background: #FFFFFF; border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12); z-index: 40; padding: 6px 0;
+    }
+    .dropdown-menu.align-right { left: auto; right: 0; }
+    .dropdown-menu.open { display: block; }
+    .dropdown-menu button {
+      display: block; width: 100%; text-align: left; background: transparent; border: none;
+      padding: 7px 14px; font-family: Georgia, serif; font-size: 13.5px; color: var(--ink); cursor: pointer;
+    }
+    .dropdown-menu button:hover { background: var(--blue-tint); color: var(--blue); }
+
+    /* Main Content */
+    main { padding: 20px 0 32px; }
+    .hero-title { font-size: 30px; font-weight: 700; margin: 0 0 6px; line-height: 1.18; color: #0F172A; }
+    .hero-sub { font-size: 15px; color: var(--ink-muted); margin: 0 0 18px; }
+
+    .calc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    .panel { border: 1px solid var(--border); background: #FFFFFF; border-radius: 4px; overflow: hidden; }
+    .panel-header {
+      background: var(--panel-head); border-bottom: 1px solid var(--border);
+      padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .panel-title { font-size: 17px; font-weight: 700; margin: 0; color: #0F172A; }
+    .panel-meta { font-size: 12.5px; color: var(--ink-muted); font-family: Arial, Helvetica, sans-serif; white-space: nowrap; }
+    .panel-body { padding: 15px 16px 16px; }
+
+    /* Form Rows */
+    .form-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .form-label { font-size: 14.5px; color: #111827; }
+    .radio-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .radio-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+    .radio-pill input[type="radio"] { accent-color: var(--blue); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+/* [RESTORE NOTE: Missing lines 101-617 not in session logs] */

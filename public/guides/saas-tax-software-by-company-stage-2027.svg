@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t-cs d-cs">
+  <title id="t-cs">2027 SaaS Tax Software by Company Stage — SaaSTaxCalc.com</title>
+  <desc id="d-cs">Three-stage comparison of 2027 SaaS sales tax software: Stage 01 Under $1M ARR (Stripe-first, Watch CO $100k — Quaderno or Numeral), Stage 02 $1M–$15M ARR (CA CDTFA + CO SUTS Filing — Kintsugi or Numeral), and Stage 03 $15M+ / Enterprise (NetSuite + $5M Direct-Pay Vault — Avalara or Kintsugi).</desc>
+
+  <!-- Soft Ice-Slate Background -->
+  <rect width="1200" height="675" fill="#E6EDF7" />
+
+  <!-- Top Title & Subtitle -->
+  <text x="600" y="118" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#0B1E40">2027 SaaS TAX SOFTWARE</text>
+  <text x="600" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="500" letter-spacing="2" fill="#0B1E40">BY COMPANY STAGE</text>
+
+  <!-- Outer Crisp White Rounded Container -->
+  <rect x="80" y="202" width="1040" height="436" rx="22" fill="#FFFFFF" stroke="#0B224D" stroke-width="2.5" />
+
+  <!-- STAGE 01 CARD -->
+  <rect x="122" y="242" width="292" height="356" rx="14" fill="#FFFFFF" stroke="#0B224D" stroke-width="2.2" />
+  <path d="M 136 242 H 400 Q 414 242 414 254 V 256 H 122 V 254 Q 122 242 136 242 Z" fill="#C4DBFA" />
+  <text x="268" y="290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" letter-spacing="1" fill="#334155">STAGE 01</text>
+  <text x="268" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#0B1E40">Under</text>
+  <text x="268" y="416" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#0B1E40">$1M ARR</text>
+  <text x="268" y="464" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B">Stripe-first •</text>
+  <text x="268" y="496" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B">Watch CO $100k</text>
+  <rect x="142" y="522" width="252" height="52" rx="26" fill="#C4DBFA" />
+  <text x="268" y="556" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#0B1E40">Quaderno or Numeral</text>
+
+  <!-- STAGE 02 CARD -->
+  <rect x="454" y="242" width="292" height="356" rx="14" fill="#FFFFFF" stroke="#0B224D" stroke-width="2.2" />
+  <path d="M 468 242 H 732 Q 746 242 746 254 V 256 H 454 V 254 Q 454 242 468 242 Z" fill="#C4DBFA" />
+  <text x="600" y="290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" letter-spacing="1" fill="#334155">STAGE 02</text>
+  <text x="600" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#0B1E40">$1M–$15M</text>
+  <text x="600" y="416" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#0B1E40">ARR</text>
+  <text x="600" y="464" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B">CA CDTFA +</text>
+  <text x="600" y="496" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B">CO SUTS Filing</text>
+  <rect x="474" y="522" width="252" height="52" rx="26" fill="#C4DBFA" />
+  <text x="600" y="556" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#0B1E40">Kintsugi or Numeral</text>
+
+  <!-- STAGE 03 CARD -->
+  <rect x="786" y="242" width="292" height="356" rx="14" fill="#FFFFFF" stroke="#0B224D" stroke-width="2.2" />
+  <path d="M 800 242 H 1064 Q 1078 242 1078 254 V 256 H 786 V 254 Q 786 242 800 242 Z" fill="#C4DBFA" />
+  <text x="932" y="290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" letter-spacing="1" fill="#334155">STAGE 03</text>
+  <text x="932" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#0B1E40">$15M+ /</text>
+  <text x="932" y="416" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#0B1E40">Enterprise</text>
+  <text x="932" y="464" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B">NetSuite + $5M</text>
+  <text x="932" y="496" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#1E293B">Direct-Pay Vault</text>
+  <rect x="806" y="522" width="252" height="52" rx="26" fill="#C4DBFA" />
+  <text x="932" y="556" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#0B1E40">Avalara or Kintsugi</text>
+</svg>

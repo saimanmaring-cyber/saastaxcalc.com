@@ -1,0 +1,480 @@
+/* Classic Old-Style 2D Executive Finance Auth Panels (Matches saastaxcalc.com Homepage) */
+
+.ecm-auth-page {
+  width: 100%;
+  max-width: 520px;
+  margin: 22px auto 32px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.ecm-auth-page--narrow {
+  max-width: 400px;
+}
+
+.ecm-auth-card {
+  background: #ffffff;
+  border: 1px solid #315338;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(25, 43, 29, 0.08);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ecm-auth-card * {
+  box-sizing: border-box;
+}
+
+/* Exact Homepage .panel-header Navy Bar */
+.ecm-auth-banner {
+  background: linear-gradient(180deg, #365d3f 0%, #26422c 100%);
+  border-bottom: 1px solid #192a1d;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #ffffff;
+}
+
+.ecm-auth-banner-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.ecm-auth-banner-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e8ebe7;
+  white-space: nowrap;
+}
+
+.ecm-auth-banner-sub {
+  margin: 3px 0 0;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #eaede9;
+}
+
+.ecm-auth-body {
+  padding: 14px 16px 16px;
+}
+
+.ecm-auth-strip {
+  margin-bottom: 12px;
+  padding: 7px 10px;
+  background: #f7f8f6;
+  border: 1px solid #d1dbce;
+  border-radius: 2px;
+  font-size: 12px;
+  color: #315338;
+  line-height: 1.4;
+}
+
+.ecm-auth-alert {
+  margin-bottom: 11px;
+  padding: 7px 10px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.ecm-auth-alert--error {
+  background: #fef2f2;
+  border: 1px solid #b91c1c;
+  color: #991b1b;
+}
+
+.ecm-auth-alert--success {
+  background: #effaf3;
+  border: 1px solid #15803d;
+  color: #14532d;
+}
+
+/* Compact Classic Form Controls */
+.ecm-auth-field {
+  margin-bottom: 10px;
+}
+
+.ecm-auth-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ecm-auth-two-col .ecm-auth-field {
+  margin-bottom: 0;
+}
+
+.ecm-auth-plan-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 8px;
+}
+
+.ecm-auth-label {
+  display: block;
+  margin-bottom: 3px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1d3222;
+}
+
+.ecm-auth-req {
+  color: #991b1b;
+  margin-left: 2px;
+}
+
+.ecm-auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ecm-auth-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid #97a287;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #182018;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: inset 0 1px 2px rgba(25, 43, 29, 0.08);
+}
+
+.ecm-auth-input--with-right {
+  padding-right: 32px;
+}
+
+.ecm-auth-input::placeholder {
+  color: #7a8876;
+}
+
+.ecm-auth-input:focus {
+  outline: none;
+  border-color: #294c3a;
+  box-shadow: inset 0 1px 2px rgba(25, 43, 29, 0.08), 0 0 0 1px #294c3a;
+}
+
+.ecm-auth-eye-btn {
+  position: absolute;
+  right: 5px;
+  background: transparent;
+  border: none;
+  padding: 3px;
+  color: #3a443c;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ecm-auth-eye-btn:hover {
+  color: #294c3a;
+}
+
+.ecm-auth-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 12px;
+  font-size: 12px;
+  color: #315338;
+}
+
+.ecm-auth-checkbox-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  color: #222b24;
+  line-height: 1.4;
+}
+
+.ecm-auth-checkbox-label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  accent-color: #294c3a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ecm-auth-link {
+  color: #24523a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ecm-auth-link:hover {
+  color: #2b4a32;
+}
+
+.ecm-auth-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ecm-auth-btn-primary {
+  width: 100%;
+  height: 35px;
+  border-radius: 3px;
+  border: 1px solid #1b2d1f;
+  background: linear-gradient(180deg, #506549 0%, #29452f 100%);
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ecm-auth-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5b7253 0%, #315439 100%);
+}
+
+.ecm-auth-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ecm-auth-btn-outline {
+  width: 100%;
+  height: 33px;
+  border-radius: 3px;
+  border: 1px solid #97a287;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f2f0 100%);
+  color: #294c3a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ecm-auth-btn-outline:hover {
+  background: #ebeeea;
+  border-color: #315338;
+}
+
+.ecm-auth-footer-switch {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dfe6dc;
+  text-align: center;
+  font-size: 12px;
+  color: #3a443c;
+}
+
+.ecm-auth-saved {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dfe6dc;
+}
+
+.ecm-auth-saved-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #46534a;
+  margin-bottom: 6px;
+}
+
+.ecm-auth-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ecm-auth-saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid #c5d2c1;
+  border-radius: 2px;
+  background: #f9faf9;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+  color: #1d3222;
+}
+
+.ecm-auth-saved-row:hover {
+  background: #f3f4f2;
+  border-color: #315338;
+}
+
+.ecm-auth-saved-badge {
+  width: 21px;
+  height: 21px;
+  border-radius: 2px;
+  background: #294c3a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ecm-auth-otp-input {
+  width: 100%;
+  height: 40px;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  border: 1px solid #97a287;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #14261c;
+}
+
+.ecm-auth-otp-input:focus {
+  outline: none;
+  border-color: #294c3a;
+  box-shadow: 0 0 0 1px #294c3a;
+}
+
+/* Forgot Password two-column card layout */
+.ecm-auth-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+
+.ecm-auth-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.ecm-auth-info-box {
+  background: #f8faf4;
+  border: 1px solid #dde4da;
+  border-radius: 3px;
+  padding: 12px 13px;
+}
+
+.ecm-auth-info-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ecm-auth-info-icon {
+  color: #294c3a;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ecm-auth-info-title {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #14261c;
+}
+
+.ecm-auth-info-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #525f4d;
+}
+
+.ecm-auth-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid #e2e6da;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ecm-auth-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.8px;
+  color: #28442e;
+  line-height: 1.35;
+}
+
+.ecm-auth-check-icon {
+  color: #15803d;
+  flex-shrink: 0;
+}
+
+.ecm-auth-right {
+  padding-left: 0;
+}
+
+@media (max-width: 560px) {
+  .ecm-auth-page {
+    margin: 12px auto 22px;
+    padding: 0 8px;
+  }
+
+  .ecm-auth-body,
+  .ecm-auth-grid {
+    padding: 12px 12px 14px;
+  }
+
+  .ecm-auth-two-col,
+  .ecm-auth-plan-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Tablet / iPad Responsive Polish */
+@media (max-width: 1024px) and (min-width: 561px) {
+  .ecm-auth-card {
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .ecm-auth-plan-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

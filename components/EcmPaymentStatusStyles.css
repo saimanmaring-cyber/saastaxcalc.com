@@ -1,0 +1,636 @@
+/* ============================================================================
+   SaaSTaxCalc Payment Processing & Confirmation Screens
+   Unified Light Sage-Cream Topographic Brand System:
+   - Canvas: #f5f6f0 | Surface: #fcfcf9 / #fafbf7
+   - Borders: #dfe4d6 (strong #c8d1bd)
+   - Primary Forest: #193b25 (hover #234f33) | Soft Tint: #edf3ed
+   - Ink: #111a16 | Muted Ink: #556256
+   ============================================================================ */
+
+.stc-pay-page {
+  position: relative;
+  min-height: calc(100vh - 84px);
+  width: 100%;
+  background-color: #f5f6f0;
+  background-image:
+    repeating-radial-gradient(
+      ellipse at 85% 20%,
+      transparent 0 26px,
+      rgba(155, 168, 145, 0.08) 26px 27px
+    ),
+    repeating-radial-gradient(
+      ellipse at 14% 85%,
+      transparent 0 32px,
+      rgba(155, 168, 145, 0.06) 32px 33px
+    );
+  border: 1px solid #dfe4d6;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #111a16;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+.stc-pay-page *,
+.stc-pay-page *::before,
+.stc-pay-page *::after {
+  box-sizing: border-box;
+}
+
+.stc-pay-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Minimal Top Bar */
+.stc-pay-topbar {
+  background: #fafbf7;
+  border-bottom: 1px solid #dfe4d6;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stc-pay-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stc-pay-brand {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111a16;
+  white-space: nowrap;
+}
+
+.stc-pay-sep {
+  width: 1px;
+  height: 16px;
+  background: #dfe4d6;
+}
+
+.stc-pay-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: #556256;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 7px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.stc-pay-back:hover {
+  background: #edf3ed;
+  color: #193b25;
+}
+
+.stc-pay-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #c8d1bd;
+  background: #fcfcf9;
+  color: #193b25;
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.stc-pay-replay-btn:hover {
+  background: #edf3ed;
+  border-color: #9eb09a;
+}
+
+/* Centered Compact Body Container */
+.stc-pay-body {
+  flex: 1;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 24px 18px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Status Icon Circle */
+.stc-pay-icon-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #193b25;
+  color: #193b25;
+  background: #e6f2e8;
+}
+
+.stc-pay-icon-ring.is-processing {
+  border-color: #193b25;
+  color: #193b25;
+  background: #edf3ed;
+}
+
+.stc-pay-icon-ring.is-pending {
+  border-color: #b45309;
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.stc-pay-icon-ring.is-failed {
+  border-color: #b91c1c;
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.stc-pay-icon-ring.is-cancelled {
+  border-color: #556256;
+  color: #556256;
+  background: #eef2ea;
+}
+
+.stc-pay-spin {
+  animation: stcPaySpin 1.1s linear infinite;
+}
+
+@keyframes stcPaySpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.stc-pay-heading-wrap {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 520px;
+}
+
+.stc-pay-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111a16;
+  line-height: 1.2;
+}
+
+.stc-pay-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #556256;
+  line-height: 1.45;
+}
+
+/* Plan Transition Row (From -> To) */
+.stc-pay-plan-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.stc-pay-plan-box {
+  background: #fafbf7;
+  border: 1px solid #dfe4d6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stc-pay-plan-box.is-target-success {
+  background: #fcfcf9;
+  border-color: #193b25;
+  box-shadow: 0 2px 8px rgba(25, 59, 37, 0.08);
+}
+
+.stc-pay-plan-box.is-target-processing {
+  background: #fafbf7;
+  border-color: #9eb09a;
+}
+
+.stc-pay-plan-box.is-target-failed {
+  background: #fef5f5;
+  border-color: #fca5a5;
+}
+
+.stc-pay-plan-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #556256;
+}
+
+.stc-pay-plan-box.is-target-success .stc-pay-plan-name,
+.stc-pay-plan-box.is-target-processing .stc-pay-plan-name,
+.stc-pay-plan-box.is-target-failed .stc-pay-plan-name {
+  color: #111a16;
+}
+
+.stc-pay-plan-price-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stc-pay-plan-price {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111a16;
+  font-variant-numeric: tabular-nums;
+}
+
+.stc-pay-plan-unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: #556256;
+}
+
+.stc-pay-effective-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e6f2e8;
+  color: #193b25;
+  white-space: nowrap;
+}
+
+.stc-pay-effective-pill.is-processing {
+  background: #edf3ed;
+  color: #193b25;
+  border: 1px solid #c8d1bd;
+}
+
+.stc-pay-effective-pill.is-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.stc-pay-effective-pill.is-failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.stc-pay-effective-pill.is-cancelled {
+  background: #eef2ea;
+  color: #556256;
+}
+
+.stc-pay-arrow {
+  color: #556256;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stc-pay-arrow-mobile {
+  display: none;
+}
+
+/* Breakdown Card */
+.stc-pay-breakdown-card {
+  width: 100%;
+  background: #fcfcf9;
+  border: 1px solid #dfe4d6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.stc-pay-breakdown-rows {
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stc-pay-b-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #556256;
+}
+
+.stc-pay-b-row strong {
+  color: #111a16;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stc-pay-b-credit {
+  color: #193b25;
+  font-weight: 700;
+}
+
+.stc-pay-b-total {
+  background: #f5f6f0;
+  border-top: 1px solid #dfe4d6;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #111a16;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Info Strips (Next Invoice & Invoice / Payment Method) */
+.stc-pay-strip {
+  width: 100%;
+  background: #fafbf7;
+  border: 1px solid #dfe4d6;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #556256;
+}
+
+.stc-pay-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.stc-pay-strip-divider {
+  width: 1px;
+  height: 16px;
+  background: #dfe4d6;
+}
+
+.stc-pay-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #193b25;
+  font-weight: 700;
+  text-decoration: underline;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.stc-pay-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid #c8d1bd;
+  background: #edf3ed;
+  color: #193b25;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Live Listening Pulse Pill */
+.stc-pay-listening-bar {
+  width: 100%;
+  background: #edf3ed;
+  border: 1px solid #c8d1bd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #193b25;
+}
+
+.stc-pay-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #193b25;
+  box-shadow: 0 0 0 3px rgba(25, 59, 37, 0.16);
+  animation: stcPayPulse 1.4s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes stcPayPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.stc-pay-receipt-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #556256;
+  text-align: center;
+}
+
+/* Bottom Action Row */
+.stc-pay-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  width: 100%;
+}
+
+.stc-pay-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid #193b25;
+  background: #193b25;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.stc-pay-btn-primary:hover:not(:disabled) {
+  background: #234f33;
+  border-color: #234f33;
+}
+
+.stc-pay-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.stc-pay-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #c8d1bd;
+  background: #fafbf7;
+  color: #193b25;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.stc-pay-btn-secondary:hover:not(:disabled) {
+  background: #edf3ed;
+  border-color: #9eb09a;
+}
+
+.stc-pay-btn-link {
+  border: none;
+  background: transparent;
+  color: #556256;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+.stc-pay-btn-link:hover {
+  color: #193b25;
+}
+
+/* ============================================================================
+   TABLET & MOBILE RESPONSIVE
+   ============================================================================ */
+@media (max-width: 640px) {
+  .stc-pay-topbar {
+    padding: 10px 12px;
+  }
+
+  .stc-pay-brand {
+    font-size: 15.5px;
+  }
+
+  .stc-pay-body {
+    padding: 18px 12px 26px;
+    gap: 12px;
+  }
+
+  .stc-pay-title {
+    font-size: 19px;
+  }
+
+  .stc-pay-subtitle {
+    font-size: 13px;
+  }
+
+  .stc-pay-plan-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stc-pay-arrow-desktop {
+    display: none;
+  }
+
+  .stc-pay-arrow-mobile {
+    display: inline-flex;
+  }
+
+  .stc-pay-plan-box {
+    padding: 11px 12px;
+  }
+
+  .stc-pay-plan-price {
+    font-size: 18px;
+  }
+
+  .stc-pay-breakdown-rows {
+    padding: 11px 12px;
+  }
+
+  .stc-pay-b-row {
+    font-size: 12px;
+  }
+
+  .stc-pay-b-total {
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+
+  .stc-pay-strip {
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .stc-pay-strip-divider {
+    display: none;
+  }
+
+  .stc-pay-listening-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 12px;
+  }
+
+  .stc-pay-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .stc-pay-btn-primary,
+  .stc-pay-btn-secondary {
+    width: 100%;
+  }
+
+  .stc-pay-btn-link {
+    width: 100%;
+    text-align: center;
+  }
+}

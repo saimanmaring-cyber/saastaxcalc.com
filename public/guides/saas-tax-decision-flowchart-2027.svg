@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="t-flow d-flow">
+  <title id="t-flow">2027 SaaS Sales Tax Decision Flowchart: Stripe Tax vs. Dedicated Tax Software vs. Merchant of Record</title>
+  <desc id="d-flow">Three-step decision flowchart answering whether a SaaS company should use Stripe Tax, dedicated sales tax software (Kintsugi, Numeral, Anrok, Avalara), or a Merchant of Record (Paddle, Polar, Stripe Managed Payments) based on off-Stripe B2B invoicing, ARR above $2M, and having 3 or more US nexus states.</desc>
+
+  <!-- Canvas & Card -->
+  <rect width="1200" height="720" fill="#E8EFFA" />
+  <rect x="34" y="28" width="1132" height="664" rx="16" fill="#FFFFFF" stroke="#0D2149" stroke-width="2.5" />
+
+  <!-- Title -->
+  <text x="600" y="78" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" fill="#0D2149">2027 Decision Flowchart: Stripe Tax vs. Tax Platform vs. MoR</text>
+  <text x="600" y="108" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#475569">Follow three yes/no questions to pick the right compliance architecture before January 1, 2027</text>
+
+  <!-- Arrowhead Definition -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Q1 Box -->
+  <rect x="320" y="134" width="560" height="74" rx="10" fill="#0B224D" />
+  <text x="600" y="166" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">1. Do you send off-Stripe B2B invoices?</text>
+  <text x="600" y="191" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" fill="#CBE0F8">(ACH/wire contracts via QuickBooks, Xero, or NetSuite)</text>
+
+  <!-- Q1 YES branch (Right) -->
+  <line x1="880" y1="171" x2="950" y2="171" stroke="#475569" stroke-width="2" />
+  <line x1="950" y1="171" x2="950" y2="238" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="892" y="152" width="46" height="22" rx="4" fill="#DCFCE7" stroke="#166534" stroke-width="1" />
+  <text x="915" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#166534">YES</text>
+
+  <!-- Result A: Dedicated Tax Platform (Right Top) -->
+  <rect x="780" y="246" width="340" height="122" rx="10" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" />
+  <text x="950" y="278" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#0B224D">Dedicated Tax Platform</text>
+  <text x="950" y="304" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#1E3A8A">Kintsugi • Numeral • Anrok • Avalara</text>
+  <text x="950" y="328" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#334155">Consolidates Stripe + ERP invoices,</text>
+  <text x="950" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#334155">B2B exemptions &amp; CA/CO returns.</text>
+
+  <!-- Q1 NO branch (Down to Q2) -->
+  <line x1="460" y1="208" x2="460" y2="262" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="438" y="220" width="44" height="22" rx="4" fill="#FEF3C7" stroke="#92400E" stroke-width="1" />
+  <text x="460" y="235" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">NO</text>
+
+  <!-- Q2 Box -->
+  <rect x="190" y="270" width="540" height="74" rx="10" fill="#1E3A8A" />
+  <text x="460" y="302" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">2. Is your ARR above $2M (or avg invoice &gt; $3k)?</text>
+  <text x="460" y="327" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" fill="#DBEAFE">(Tests whether a ~5% MoR fee hurts your unit margins)</text>
+
+  <!-- Q2 NO branch (Left to MoR) -->
+  <line x1="280" y1="344" x2="280" y2="412" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="258" y="362" width="44" height="22" rx="4" fill="#FEF3C7" stroke="#92400E" stroke-width="1" />
+  <text x="280" y="377" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">NO</text>
+
+  <!-- Result B: Merchant of Record (Bottom Left) -->
+  <rect x="80" y="420" width="380" height="146" rx="10" fill="#ECFDF5" stroke="#2E8B57" stroke-width="2" />
+  <text x="270" y="454" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="700" fill="#166534">Merchant of Record (MoR)</text>
+  <text x="270" y="482" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#15803D">Paddle • Polar • Stripe Managed Payments</text>
+  <text x="270" y="510" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#334155">Zero CA/CO state permits or tax filings.</text>
+  <text x="270" y="532" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#334155">MoR owns remittance &amp; audit liability</text>
+  <text x="270" y="552" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#475569">(~$1.00 fee on a $10/mo SaaS plan).</text>
+
+  <!-- Q2 YES branch (Right to Q3) -->
+  <line x1="630" y1="344" x2="630" y2="412" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="607" y="362" width="46" height="22" rx="4" fill="#DCFCE7" stroke="#166534" stroke-width="1" />
+  <text x="630" y="377" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#166534">YES</text>
+
+  <!-- Q3 Box -->
+  <rect x="520" y="420" width="560" height="72" rx="10" fill="#1E3A8A" />
+  <text x="800" y="451" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">3. Do you have nexus in 3+ US states (incl. CA or CO)?</text>
+  <text x="800" y="475" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" fill="#DBEAFE">(Crossing $100k CO or $500k CA + other taxing states)</text>
+
+  <!-- Q3 NO branch (Left bottom: Stripe Tax) -->
+  <line x1="650" y1="492" x2="650" y2="546" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="628" y="505" width="44" height="22" rx="4" fill="#FEF3C7" stroke="#92400E" stroke-width="1" />
+  <text x="650" y="520" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">NO</text>
+
+  <rect x="495" y="554" width="295" height="96" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
+  <text x="642" y="584" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#92400E">Stripe Tax (or Quaderno)</text>
+  <text x="642" y="608" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#334155">Fast checkout rate math for 1–2 states.</text>
+  <text x="642" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#334155">Self-file or use Stripe Tax Complete.</text>
+
+  <!-- Q3 YES branch (Right bottom: Dedicated Tax Platform) -->
+  <line x1="965" y1="492" x2="965" y2="546" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="942" y="505" width="46" height="22" rx="4" fill="#DCFCE7" stroke="#166534" stroke-width="1" />
+  <text x="965" y="520" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#166534">YES</text>
+
+  <rect x="815" y="554" width="305" height="96" rx="10" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" />
+  <text x="967" y="584" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#0B224D">Dedicated Tax Platform</text>
+  <text x="967" y="608" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Kintsugi • Numeral • Anrok</text>
+  <text x="967" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#334155">Automated CDTFA + CO SUTS filings.</text>
+
+  <!-- Footer -->
+  <text x="600" y="676" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748B">SaaSTaxCalc.com • 2027 California SB 122 &amp; Colorado HB 26-1223 Architecture Guide</text>
+</svg>

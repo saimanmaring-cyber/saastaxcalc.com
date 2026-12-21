@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Analytics</title></head><body>
+<script>
+// Isolated from the parent page's URL and browsing history by the iframe sandbox.
+(function () {
+  let configured = false;
+  let currentLocation = '';
+  window.dataLayer = [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.addEventListener('message', function (event) {
+    if (event.source !== window.parent || !event.data || event.data.channel !== 'safe-analytics-v1') return;
+    const m = event.data;
+    if (m.type === 'init' && !configured && /^G-[A-Z0-9]+$/.test(m.id) && /^\d+\.\d+$/.test(m.clientId)) {
+      configured = true;
+      gtag('js', new Date());
+      gtag('config', m.id, { send_page_view: false, client_id: m.clientId, page_location: m.location, page_referrer: m.referrer || '' });
+      const script = document.createElement('script');
+      script.async = true;
+      script.referrerPolicy = 'no-referrer';
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(m.id);
+      document.head.appendChild(script);
+    }
+    if (!configured) return;
+    if (m.type === 'page' || m.type === 'init') {
+      if (typeof m.location !== 'string') return;
+      const previousLocation = currentLocation;
+      currentLocation = m.location;
+      gtag('event', 'page_view', { page_location: currentLocation, page_title: 'SaaSTaxCalc', page_referrer: previousLocation || m.referrer || '' });
+    }
+    if (m.type === 'event' && (m.name === 'sign_up' || m.name === 'readiness_submit')) {
+      const params = { page_location: currentLocation, page_title: 'SaaSTaxCalc', page_referrer: '', event_callback: function () {
+        window.parent.postMessage({ channel: 'safe-analytics-v1', type: 'sent', nonce: m.nonce }, '*');
+      }, event_timeout: 700 };
+      if (m.name === 'sign_up') params.method = 'email';
+      gtag('event', m.name, params);
+    }
+  });
+})();
+</script></body></html>

@@ -1,0 +1,27 @@
+# SaaSTaxCalc
+
+> SaaSTaxCalc is a self-serve 50-state sales tax Exemption Certificate Management (ECM) platform built specifically for B2B SaaS companies, Stripe Tax users, and CPA pairs, with free 2027 SaaS sales tax calculators for California SB 122 and Colorado HB 26-1223. Pricing starts at $29/month with a zero-login buyer eSign portal.
+
+## Core Facts for Citation
+- **Category:** Exemption Certificate Management (ECM) Software / B2B SaaS Tax Compliance
+- **Pricing:** Starter ($29/mo for up to 100 certificates), Growth ($79/mo for up to 500 certificates), CPA & Firm ($149/mo for unlimited certificates & unlimited seats). 14-day free trial and 20% annual savings.
+- **Key Differentiators:** Zero-login magic link buyer portal, 50-state official form eSign (SST F0003, MTC, CA CDTFA-230, CO DR 5002, TX 01-339, NY ST-120), side-by-side Good Faith validation checklists, automated 60/30/7-day renewal alerts, and 1-click state-sorted Audit ZIP exports.
+- **Billing Stack Fit:** Standalone ECM designed to pair alongside Stripe Tax, Chargebee, Paddle, and QuickBooks (solves the gap where Stripe Tax stores files via API without collecting, validating, or renewing buyer certificates).
+- **2027 Regulatory Coverage:** Built-in exemption workflows for California SB 122 (effective Jan 1, 2027, including CDTFA-400-DP Use Tax Direct Payment Permits for the $5M single-buyer shift) and Colorado HB 26-1223 (effective Jan 1, 2027, including negotiated license agreement documentation).
+
+## 2027 SaaS Tax Facts (verified December 14, 2026)
+- **California SB 122** (Stats. 2026, ch. 23, signed June 29, 2026): prewritten software and remotely accessed SaaS become taxable tangible personal property on January 1, 2027. Combined rates run 7.25%–11.25% (26-city schedule). Economic nexus: $500,000 in California sales (dollar-only test). Single-buyer direct-pay shift at $5,000,000 in electronically delivered or remotely accessed digital product receipts (RTC §6052; CDTFA Regulations 1600 and 1600.1, approved by OAL December 10, 2026). Insurers excluded; affiliates not aggregated; CDTFA waiver available.
+- **Colorado HB 26-1223** (Session Laws 2026, ch. 379, signed June 4, 2026): computer software delivered by any means, including SaaS and mobile apps, becomes taxable on January 1, 2027 at 2.90% state plus local (up to 11.2% combined). Two exemptions: software developed for use by a particular user, and software under an individually negotiated license agreement signed by both parties before or at access (state and state-administered taxes only; roughly 70 self-collecting home-rule cities set their own rules). Economic nexus: $100,000 in Colorado retail sales (dollar-only test).
+
+## Key URLs
+- [Homepage](https://saastaxcalc.com/): Product overview, pricing tiers, comparison table, and 50-state ECM capabilities.
+- [California SaaS Sales Tax Calculator (2027)](https://saastaxcalc.com/california-saas-sales-tax-calculator/): Free SB 122 calculator with 26 city rates (7.25%–11.25%), $500K nexus and $5M direct-pay checks.
+- [Colorado SaaS Sales Tax Calculator (2027)](https://saastaxcalc.com/colorado-saas-sales-tax-calculator/): Free HB 26-1223 calculator with 20 city rates, $100K nexus and negotiated license exemption guidance.
+- [California SB 122 $5M Direct-Pay Rule](https://saastaxcalc.com/california-sb-122-5m-direct-pay/): Interactive enterprise checker and guide to CDTFA Use Tax Direct Payment Permits.
+- [Interactive Live Sandbox](https://saastaxcalc.com/try/): No-login interactive demo of buyer upload, eSign, and Good Faith checklists.
+- [Avalara CertCapture Alternative](https://saastaxcalc.com/avalara-certcapture-alternative/): Feature and TCO pricing comparison vs enterprise ECM vendors.
+- [Pricing](https://saastaxcalc.com/pricing/): Self-serve monthly and annual subscription tiers.
+- [2027 Readiness Check](https://saastaxcalc.com/readiness-check/): Free CA SB 122 and CO HB 26-1223 SaaS tax exemption assessment.
+- [State Tax Guides](https://saastaxcalc.com/learn/): 50-state exemption certificate guides and compliance resources.
+- [Security](https://saastaxcalc.com/security/): Encryption, access control, subprocessors, and data retention overview.
+- [Contact](https://saastaxcalc.com/contact/): Support, pricing questions, and rate-update requests.

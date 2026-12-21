@@ -1,0 +1,34 @@
+{
+  "name": "saastaxcalc.com",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "for f in tests/*.cjs; do echo \"--- $f\"; node \"$f\" || exit 1; done"
+  },
+  "dependencies": {
+    "@google-analytics/data": "^7.4.0",
+    "@google/generative-ai": "^0.24.1",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.0",
+    "dodopayments": "^2.66.0",
+    "lucide-react": "^1.76.0",
+    "next": "16.4.6",
+    "pdf-lib": "^1.17.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

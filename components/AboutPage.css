@@ -1,0 +1,934 @@
+/* Pixel-accurate About Page with full-bleed bands & collision-free mobile layout */
+
+.brand-page-main:has(.ab3-page) {
+  padding: 0 !important;
+  background: #f3f5ec !important;
+}
+
+.brand-page-content:has(.ab3-page) {
+  max-width: 100% !important;
+}
+
+.brand-page-content:has(.ab3-page) > .brand-page-kicker {
+  display: none;
+}
+
+.ab3-page {
+  width: 100%;
+  color: #17221a;
+  overflow-x: hidden;
+}
+
+.ab3-inner {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Band 1: Hero + 3-Column Showcase (Topographic Cream) ────────── */
+.ab3-band-hero {
+  position: relative;
+  padding: 46px 0 58px;
+  background:
+    linear-gradient(rgba(243, 245, 236, 0.88), rgba(243, 245, 236, 0.96)),
+    url("/images/hero-topo-bg.webp") center top / cover no-repeat,
+    #f3f5ec;
+}
+
+.ab3-hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 40px;
+}
+
+.ab3-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #c96b4b;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.ab3-h1 {
+  margin: 0 auto 18px;
+  color: #111a16;
+  font-size: clamp(32px, 4.8vw, 52px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.ab3-hero-sub {
+  margin: 0 auto 26px;
+  max-width: 600px;
+  color: #46534a;
+  font-size: 15.5px;
+  line-height: 1.62;
+}
+
+.ab3-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ab3-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #111a16 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 650;
+  border: 1px solid #111a16;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ab3-btn-dark:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(17, 26, 22, 0.16);
+}
+
+.ab3-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #ffffff !important;
+  color: #17221a !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 650;
+  border: 1px solid #d5ddd0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ab3-btn-light:hover {
+  border-color: #96ab93;
+  transform: translateY(-1px);
+}
+
+/* ── 3-Column Connected Showcase Card ───────────────────────────── */
+.ab3-showcase-card {
+  border-radius: 20px;
+  border: 1px solid #dce3d8;
+  background: #ffffff;
+  padding: 26px 28px;
+  box-shadow: 0 14px 36px rgba(30, 42, 32, 0.06);
+}
+
+.ab3-showcase-grid {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr) 230px;
+  gap: 12px;
+  align-items: center;
+}
+
+.ab3-col-kicker {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #6b786e;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.ab3-col-kicker--left {
+  text-align: left;
+}
+
+.ab3-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab3-stack-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e0e6dc;
+  background: #fbfcf9;
+  font-size: 13px;
+  font-weight: 650;
+  color: #17221a;
+}
+
+.ab3-stack-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* Map Center Stage */
+.ab3-map-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.ab3-map-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab3-map-connectors {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.ab3-conn-svg {
+  width: 52px;
+  height: 190px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ab3-usmap-box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.ab3-usmap-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ab3-map-callout {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d5ddd1;
+  box-shadow: 0 6px 16px rgba(17, 26, 22, 0.08);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #17221a;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ab3-map-callout--ca {
+  top: 34%;
+  left: 20%;
+}
+
+.ab3-map-callout--co {
+  top: 52%;
+  left: 42%;
+}
+
+.ab3-map-callout-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c96b4b;
+  flex-shrink: 0;
+}
+
+.ab3-map-pills-mob {
+  display: none;
+}
+
+/* Vault Health Card */
+.ab3-vault-box {
+  border-radius: 14px;
+  border: 1px solid #dfe5db;
+  background: #f6f8f2;
+  padding: 14px;
+}
+
+.ab3-vault-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.ab3-vault-bar-seg1 {
+  width: 78%;
+  background: #496a51;
+}
+
+.ab3-vault-bar-seg2 {
+  width: 13%;
+  background: #c96b4b;
+}
+
+.ab3-vault-bar-seg3 {
+  width: 9%;
+  background: #d8ad56;
+}
+
+.ab3-vault-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8de;
+  margin-bottom: 12px;
+}
+
+.ab3-vault-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #46534a;
+}
+
+.ab3-vault-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+}
+
+.ab3-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ab3-vault-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.ab3-vault-kpi-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111a16;
+  line-height: 1.1;
+}
+
+.ab3-vault-kpi-sub {
+  font-size: 10px;
+  color: #647167;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.ab3-vault-zip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d5ddd0;
+  background: #ffffff;
+  color: #17221a !important;
+  text-decoration: none !important;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* ── Band 2: Why We Built SaaSTaxCalc (Deeper Sage Band) ─────────── */
+.ab3-band-why {
+  padding: 58px 0;
+  background: #e9eee3;
+  border-top: 1px solid #dce2d6;
+  border-bottom: 1px solid #dce2d6;
+}
+
+.ab3-h2-center {
+  margin: 0 auto 36px;
+  text-align: center;
+  color: #111a16;
+  font-size: clamp(25px, 3.3vw, 35px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  max-width: 680px;
+}
+
+.ab3-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.ab3-why-lead {
+  margin: 0 0 34px;
+  color: #111a16;
+  font-size: clamp(20px, 2.3vw, 25px);
+  font-weight: 750;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+}
+
+.ab3-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.ab3-timeline-line {
+  position: absolute;
+  top: 18px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: #c7d1c1;
+}
+
+.ab3-tl-node {
+  position: relative;
+  z-index: 1;
+}
+
+.ab3-tl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #17221a;
+  margin-bottom: 10px;
+}
+
+.ab3-tl-dot--terra {
+  background: #c96b4b;
+  box-shadow: 0 0 0 4px rgba(201, 107, 75, 0.18);
+}
+
+.ab3-tl-dot--sage {
+  background: #496a51;
+}
+
+.ab3-tl-title {
+  font-size: 12px;
+  font-weight: 750;
+  color: #17221a;
+}
+
+.ab3-tl-title--terra {
+  color: #c96b4b;
+}
+
+.ab3-tl-sub {
+  font-size: 11px;
+  color: #5b685f;
+  margin-top: 2px;
+}
+
+.ab3-why-copy p {
+  margin: 0 0 15px;
+  color: #3d4a41;
+  font-size: 14.5px;
+  line-height: 1.66;
+}
+
+.ab3-why-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Band 3: Two Connected Layers (Light Cream Band) ────────────── */
+.ab3-band-layers {
+  padding: 58px 0;
+  background: #f4f7ef;
+}
+
+.ab3-two-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ab3-layer-card {
+  border-radius: 20px;
+  border: 1px solid #dce3d8;
+  background: #ffffff;
+  padding: 28px;
+  box-shadow: 0 10px 24px rgba(30, 42, 32, 0.045);
+  display: flex;
+  flex-direction: column;
+}
+
+.ab3-layer-title {
+  margin: 0 0 18px;
+  color: #111a16;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+/* Browser Mini Preview (HTML/CSS + SVG for sharp scaling) */
+.ab3-browser-frame {
+  border-radius: 14px;
+  border: 1px solid #dce3d8;
+  background: #f8faf5;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.ab3-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e3e8df;
+  background: #ffffff;
+}
+
+.ab3-browser-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d3dcd0;
+}
+
+.ab3-browser-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 14px;
+}
+
+.ab3-mini-widget {
+  border-radius: 10px;
+  border: 1px solid #e0e6dc;
+  background: #ffffff;
+  padding: 10px;
+}
+
+.ab3-mini-widget-title {
+  font-size: 10px;
+  font-weight: 750;
+  color: #17221a;
+  margin-bottom: 8px;
+}
+
+/* 4-Step ECM Flow (Responsive Grid) */
+.ab3-ecm-flow {
+  border-radius: 14px;
+  border: 1px solid #dce3d8;
+  background: #f8faf5;
+  padding: 18px 14px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ab3-ecm-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.ab3-ecm-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #d5ddd1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #496a51;
+}
+
+.ab3-ecm-step-label {
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #17221a;
+}
+
+.ab3-layer-kicker {
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #647167;
+  margin-bottom: 8px;
+}
+
+.ab3-layer-text {
+  margin: 0;
+  color: #46534a;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+/* ── Band 4: Statutory Accuracy (Warm Sage-Tint Band) ───────────── */
+.ab3-band-accuracy {
+  padding: 58px 0;
+  background: #e9eee3;
+  border-top: 1px solid #dce2d6;
+  border-bottom: 1px solid #dce2d6;
+}
+
+.ab3-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ab3-acc-card {
+  border-radius: 20px;
+  border: 1px solid #dce3d8;
+  background: #f8faf5;
+  padding: 24px 22px;
+  box-shadow: 0 10px 24px rgba(30, 42, 32, 0.04);
+}
+
+.ab3-acc-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: #c96b4b;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.ab3-acc-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  margin-bottom: 18px;
+}
+
+/* Crisp Checklist Graphic for Card 02 */
+.ab3-check-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ab3-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #dce3d8;
+}
+
+.ab3-check-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.ab3-check-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid #496a51;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #496a51;
+  font-size: 9px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ab3-check-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #cfd8cc;
+  flex: 1;
+}
+
+.ab3-verified-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e9f1e5;
+  color: #34543c;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Crisp Vault + Roles Graphic for Card 03 */
+.ab3-roles-art {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ab3-role-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ab3-role-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d5ddd1;
+  font-size: 11px;
+  font-weight: 650;
+  color: #17221a;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ab3-role-pill--sage {
+  background: #edf3e8;
+  border-color: #b7c8b3;
+  color: #34543c;
+}
+
+.ab3-acc-title {
+  margin: 0 0 8px;
+  color: #111a16;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.ab3-acc-text {
+  margin: 0;
+  color: #4b584f;
+  font-size: 13.8px;
+  line-height: 1.6;
+}
+
+/* ── Band 5: Company Facts at a Glance (Cream Band) ─────────────── */
+.ab3-band-facts {
+  padding: 58px 0 68px;
+  background: #f3f5ec;
+}
+
+.ab3-facts-head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.ab3-facts-pill {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #f2dfd7;
+  color: #9e4b30;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.ab3-facts-card {
+  border-radius: 18px;
+  border: 1px solid #dce3d8;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(30, 42, 32, 0.045);
+}
+
+.ab3-fact-row {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  border-bottom: 1px solid #e8ede5;
+}
+
+.ab3-fact-row:last-child {
+  border-bottom: 0;
+}
+
+.ab3-fact-key {
+  padding: 15px 22px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17221a;
+  background: #fafbf8;
+  border-right: 1px solid #e8ede5;
+}
+
+.ab3-fact-val {
+  padding: 15px 22px;
+  font-size: 13.5px;
+  color: #46534a;
+  line-height: 1.55;
+}
+
+.ab3-fact-val a {
+  color: #496a51 !important;
+  font-weight: 650;
+}
+
+/* ── Tablet & Mobile Responsive (Zero Collisions) ───────────────── */
+@media (max-width: 960px) {
+  .ab3-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ab3-col-kicker--left {
+    text-align: center;
+  }
+
+  .ab3-stack-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ab3-conn-svg {
+    display: none;
+  }
+
+  .ab3-map-callout {
+    display: none;
+  }
+
+  .ab3-map-pills-mob {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .ab3-map-pill-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #f6f8f2;
+    border: 1px solid #d5ddd1;
+    font-size: 11.5px;
+    font-weight: 650;
+    color: #17221a;
+  }
+
+  .ab3-why-grid,
+  .ab3-two-grid,
+  .ab3-three-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab3-inner {
+    padding: 0 16px;
+  }
+
+  .ab3-band-hero {
+    padding: 28px 0 38px;
+  }
+
+  .ab3-band-why,
+  .ab3-band-layers,
+  .ab3-band-accuracy,
+  .ab3-band-facts {
+    padding: 38px 0;
+  }
+
+  .ab3-h1 {
+    font-size: clamp(28px, 7.6vw, 36px);
+    line-height: 1.1;
+  }
+
+  .ab3-hero-sub {
+    font-size: 14.5px;
+  }
+
+  .ab3-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ab3-showcase-card,
+  .ab3-layer-card,
+  .ab3-acc-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .ab3-browser-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .ab3-ecm-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+
+  .ab3-timeline {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .ab3-timeline-line {
+    display: none;
+  }
+
+  .ab3-fact-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ab3-fact-key {
+    border-right: 0;
+    border-bottom: 1px solid #edf0eb;
+    padding: 12px 16px 6px;
+  }
+
+  .ab3-fact-val {
+    padding: 8px 16px 14px;
+  }
+}

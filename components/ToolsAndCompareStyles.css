@@ -1,0 +1,1603 @@
+/* ==========================================================================
+   SaaSTaxCalc — Unified Compact Styles for Calculators, Checkers &
+   Comparison Pages (Desktop + Mobile-First)
+   Brand Theme:
+   - Sage-Cream Canvas: #f3f5ec | Paper: #fafbf7 | Soft Sage: #eef2e6
+   - Border: #dce2d4 | Deep Ink: #111a16 | Body Ink: #37443b | Forest: #24523a
+   - Warm Golden Yellow: #d9b45c (accent/border) | #fbf3d5 / #fcf6df (soft tint)
+     | #4a3505 / #6b4c08 (high-contrast gold ink)
+   ========================================================================== */
+
+/* ---------- Compact Touch Ergonomics Across All Tool & Compare Pages ---------- */
+.brand-page-shell .tg-page,
+.brand-page-shell .avc-article,
+.brand-page-shell .st-tool-page {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  color: #37443b;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand-page-shell .tg-page *,
+.brand-page-shell .avc-article *,
+.brand-page-shell .st-tool-page * {
+  box-sizing: border-box;
+}
+
+.brand-page-shell .tg-page button,
+.brand-page-shell .tg-page summary,
+.brand-page-shell .avc-article button,
+.brand-page-shell .avc-article summary,
+.brand-page-shell .st-tool-page button,
+.brand-page-shell .st-tool-page summary {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent iOS Safari auto-zoom on form inputs on phones */
+@media (max-width: 768px) {
+  .brand-page-shell .field-input,
+  .brand-page-shell .field-select,
+  .brand-page-shell .mob-input,
+  .brand-page-shell .mob-select,
+  .brand-page-shell .mob-field-row input,
+  .brand-page-shell .mob-select-wrap select {
+    font-size: 16px !important;
+  }
+}
+
+/* ==========================================================================
+   1. SHARED COMPACT CALCULATOR & CHECKER WIDGETS (.calc-grid, .mob-calc-card)
+   ========================================================================== */
+.brand-page-main .calc-grid {
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.brand-page-main .calc-grid .panel {
+  border: 1px solid #dce2d4 !important;
+  border-top: 3px solid #d9b45c !important;
+  border-radius: 12px !important;
+  background: #fafbf7 !important;
+  box-shadow: 0 4px 14px rgba(17, 26, 22, 0.04) !important;
+}
+
+.brand-page-main .calc-grid .panel-header {
+  min-height: 44px;
+  padding: 10px 15px !important;
+  background: #eef2e6 !important;
+  border-bottom: 1px solid #dce2d4 !important;
+  box-shadow: none !important;
+}
+
+.brand-page-main .calc-grid .panel-title {
+  color: #111a16 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  font-family: inherit !important;
+}
+
+.brand-page-main .calc-grid .panel-meta {
+  color: #5c4106 !important;
+  background: #fbf3d5;
+  border: 1px solid #e5cf8e;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.brand-page-main .calc-grid .panel-body {
+  padding: 14px 15px 15px !important;
+}
+
+.brand-page-main .calc-grid .form-row {
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 8px 10px;
+  margin-bottom: 9px;
+}
+
+.brand-page-main .calc-grid .form-label {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111a16;
+  line-height: 1.3;
+}
+
+.brand-page-main .calc-grid .field-input,
+.brand-page-main .calc-grid .field-select {
+  height: 36px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #cdd6c6;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #111a16;
+}
+
+.brand-page-main .calc-grid .field-input:focus,
+.brand-page-main .calc-grid .field-select:focus {
+  border-color: #d9b45c !important;
+  box-shadow: 0 0 0 3px rgba(217, 180, 92, 0.2) !important;
+}
+
+.brand-page-main .calc-grid .radio-group {
+  gap: 8px 14px;
+}
+
+.brand-page-main .calc-grid .radio-pill {
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #24332a;
+}
+
+.brand-page-main .calc-grid .btn-row {
+  margin-top: 12px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.brand-page-main .calc-grid .btn-primary {
+  background: #17231d !important;
+  border: 1px solid #17231d !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.brand-page-main .calc-grid .btn-secondary {
+  background: #fafbf7 !important;
+  border: 1px solid #c5d0be !important;
+  color: #17231d !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.brand-page-main .calc-grid .tax-highlight {
+  background: #fcf6df !important;
+  border: 1px solid #e5cf8e !important;
+  border-top: 3px solid #d9b45c !important;
+  border-radius: 9px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.brand-page-main .calc-grid .tax-label {
+  color: #6b4c08 !important;
+  font-family: inherit;
+  font-size: 11px !important;
+  font-weight: 800;
+}
+
+.brand-page-main .calc-grid .tax-amount {
+  color: #111a16 !important;
+  font-size: 26px !important;
+}
+
+.brand-page-main .calc-grid .sub-box {
+  border: 1px solid #dce2d4;
+  border-radius: 9px;
+  background: #ffffff;
+  margin-bottom: 9px;
+}
+
+.brand-page-main .calc-grid .sub-box-head {
+  background: #eef2e6 !important;
+  border-bottom: 1px solid #dce2d4 !important;
+  color: #111a16 !important;
+  font-family: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  padding: 6px 11px !important;
+}
+
+.brand-page-main .calc-grid .rate-table {
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.brand-page-main .calc-grid .rate-table td {
+  padding: 5px 11px;
+  border-bottom-color: #e6ebe0;
+}
+
+.brand-page-main .calc-grid .rate-table tr.total-row td {
+  background: #fbf3d5 !important;
+  color: #111a16 !important;
+}
+
+.brand-page-main .calc-grid .nexus-body {
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.brand-page-main .calc-grid .nexus-desc {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #37443b;
+}
+
+@media (max-width: 680px) {
+  .brand-page-main .calc-grid .form-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .brand-page-main .calc-grid .panel-header {
+    padding: 9px 12px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap;
+  }
+
+  .brand-page-main .calc-grid .panel-body {
+    padding: 12px !important;
+  }
+
+  .brand-page-main .calc-grid .btn-row {
+    flex-wrap: wrap;
+  }
+
+  .brand-page-main .calc-grid .btn-primary,
+  .brand-page-main .calc-grid .btn-secondary {
+    min-height: 40px;
+  }
+}
+
+/* MobileCalculatorHero warm golden yellow brand touches */
+.brand-page-main .mob-hero-head {
+  padding: 6px 2px 8px;
+}
+
+.brand-page-main .mob-update-pill {
+  background: #fbf3d5;
+  border-color: #dfc06c;
+}
+
+.brand-page-main .mob-update-text {
+  color: #4a3505;
+}
+
+.brand-page-main .mob-calc-card {
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-top: 3px solid #d9b45c;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 6px 0 14px;
+  box-shadow: 0 4px 14px rgba(17, 26, 22, 0.05);
+}
+
+.brand-page-main .mob-step-badge {
+  background: #fbf1cc;
+  border: 1px solid #dfc06c;
+  color: #4a3505;
+  box-shadow: none;
+}
+
+.brand-page-main .mob-result-box {
+  background: #fcf6df;
+  border: 1px solid #e5cf8e;
+  border-left: 3.5px solid #d9b45c;
+}
+
+.brand-page-main .mob-result-rate-pill {
+  background: #17231d;
+  color: #fbf3d5;
+}
+
+/* ==========================================================================
+   2. STATE CALCULATORS & $5M DIRECT-PAY (.tg-page) — Compact + Golden Yellow
+   ========================================================================== */
+.brand-page-shell .tg-page {
+  --tg-ink: #111a16;
+  --tg-ink-soft: #3f4d43;
+  --tg-ink-faint: #5d6b60;
+  --tg-cream: #fafbf7;
+  --tg-sage: #eef2e6;
+  --tg-sage-deep: #dce2d4;
+  --tg-line: #dce2d4;
+  --tg-forest: #24523a;
+  --tg-forest-deep: #111a16;
+  --tg-brass: #7c5608;
+  --tg-brass-soft: #fbf3d5;
+}
+
+.brand-page-shell .tg-hero {
+  margin: 0 0 14px;
+  padding: 18px 22px 16px;
+  border: 1px solid #dce2d4;
+  border-top: 3px solid #d9b45c;
+  border-radius: 13px;
+  background: #fafbf7;
+  box-shadow: 0 3px 12px rgba(17, 26, 22, 0.04);
+}
+
+.brand-page-shell .tg-breadcrumb {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.brand-page-shell .tg-hero h1 {
+  margin: 0 0 7px;
+  font-family: inherit;
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  max-width: 720px;
+}
+
+.brand-page-shell .tg-hero-lede {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.54;
+  max-width: 680px;
+}
+
+.brand-page-shell .tg-seal {
+  width: 118px;
+  right: 22px;
+  border-color: #d9b45c;
+  box-shadow: 0 0 0 4px rgba(217, 180, 92, 0.16), 0 0 0 5px #d9b45c;
+  background: #fcf6df;
+  color: #5c4106;
+}
+
+.brand-page-shell .tg-seal-number {
+  font-size: 17px;
+}
+
+/* Compact golden-tinted figure strip */
+.brand-page-shell .tg-facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+  border: none;
+}
+
+.brand-page-shell .tg-fact {
+  padding: 9px 11px;
+  border: 1px solid #e5cf8e;
+  border-radius: 9px;
+  background: #fbf4dc;
+}
+
+.brand-page-shell .tg-fact dt {
+  font-size: 10px;
+  color: #6b5012;
+  margin-bottom: 2px;
+}
+
+.brand-page-shell .tg-fact dd {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111a16;
+}
+
+.brand-page-shell .tg-fact dd small {
+  font-size: 10.5px;
+  color: #5c4d26;
+}
+
+.brand-page-shell .tg-widget-frame {
+  margin: 0 0 16px;
+}
+
+.brand-page-shell .tg-worked {
+  margin: 14px 0;
+  border: 1px solid #dce2d4;
+  border-radius: 12px;
+  background: #fafbf7;
+}
+
+.brand-page-shell .tg-worked-head {
+  padding: 10px 14px;
+  background: #eef2e6;
+  border-bottom: 1px solid #dce2d4;
+}
+
+.brand-page-shell .tg-worked-head h2 {
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.brand-page-shell .tg-worked-meta {
+  background: #fbf3d5;
+  border: 1px solid #e5cf8e;
+  color: #5c4106;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.brand-page-shell .tg-worked-grid > * {
+  padding: 12px 14px;
+}
+
+.brand-page-shell .tg-worked-title {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.brand-page-shell .tg-worked-note {
+  background: #fcf6df;
+  border-top: 1px solid #e5cf8e;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.brand-page-shell .tg-guide {
+  margin: 18px 0 8px;
+  max-width: 100%;
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-radius: 12px;
+  padding: 18px 22px 22px;
+}
+
+.brand-page-shell .tg-guide > h2 {
+  font-family: inherit;
+  font-size: clamp(19px, 2.5vw, 24px);
+  font-weight: 800;
+}
+
+.brand-page-shell .tg-guide > .tg-guide-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+
+.brand-page-shell .tg-guide h3 {
+  margin: 20px 0 8px;
+  padding-top: 14px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  scroll-margin-top: 76px;
+}
+
+.brand-page-shell .tg-guide p,
+.brand-page-shell .tg-guide ul,
+.brand-page-shell .tg-guide ol {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 100%;
+}
+
+.brand-page-shell .tg-guide p {
+  margin-bottom: 10px;
+}
+
+.brand-page-shell .tg-table-wrap {
+  margin: 10px 0 6px;
+  border-radius: 9px;
+  border-color: #dce2d4;
+}
+
+.brand-page-shell table.tg-table {
+  font-size: 12.5px;
+  min-width: 520px;
+}
+
+.brand-page-shell .tg-table thead th {
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 8px 10px;
+  background: #eef2e6;
+}
+
+.brand-page-shell .tg-table tbody td {
+  padding: 7px 10px;
+  line-height: 1.45;
+}
+
+.brand-page-shell .tg-table .tg-chip--alt {
+  background: #fbf3d5;
+  border-color: #dfc06c;
+  color: #4a3505;
+}
+
+.brand-page-shell .tg-steps li {
+  margin-bottom: 8px;
+  padding: 10px 13px 10px 44px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  background: #f5f7f0;
+}
+
+.brand-page-shell .tg-steps li::before {
+  left: 12px;
+  top: 10px;
+  width: 22px;
+  height: 22px;
+  font-family: inherit;
+  font-size: 11px;
+  background: #fbf1cc;
+  border-color: #dfc06c;
+  color: #4a3505;
+}
+
+.brand-page-shell .tg-faq {
+  margin: 10px 0 14px;
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.brand-page-shell .tg-faq details {
+  border: 1px solid #dce2d4;
+  border-radius: 9px;
+  background: #f5f7f0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.brand-page-shell .tg-faq details[open] {
+  background: #fdfbf3;
+  border-color: #d9b45c;
+}
+
+.brand-page-shell .tg-faq summary {
+  padding: 10px 13px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.brand-page-shell .tg-faq .tg-faq-a {
+  padding: 0 13px 11px;
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 100%;
+}
+
+.brand-page-shell .tg-sources {
+  margin: 16px 0 10px;
+  padding: 13px 15px;
+  border: 1px solid #dce2d4;
+  border-left: 3.5px solid #d9b45c;
+  border-radius: 10px;
+  background: #f5f7f0;
+}
+
+.brand-page-shell .tg-sources h2 {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.brand-page-shell .tg-sources li {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.brand-page-shell .tg-crosslink {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+@media (max-width: 820px) {
+  .brand-page-shell .tg-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand-page-shell .tg-hero {
+    padding: 13px 13px 12px;
+    margin-bottom: 10px;
+  }
+
+  .brand-page-shell .tg-hero h1 {
+    font-size: 20px;
+  }
+
+  .brand-page-shell .tg-hero-lede {
+    font-size: 12.8px;
+  }
+
+  .brand-page-shell .tg-facts {
+    margin-bottom: 12px;
+  }
+
+  .brand-page-shell .tg-fact {
+    padding: 7px 9px;
+    border-bottom: 1px solid #e5cf8e;
+  }
+
+  .brand-page-shell .tg-fact:last-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid #e5cf8e;
+  }
+
+  .brand-page-shell .tg-fact dd {
+    font-size: 13.5px;
+  }
+
+  .brand-page-shell .tg-worked {
+    margin: 10px 0;
+  }
+
+  .brand-page-shell .tg-worked-head {
+    padding: 9px 12px;
+  }
+
+  .brand-page-shell .tg-worked-head h2 {
+    font-size: 14px;
+  }
+
+  .brand-page-shell .tg-worked-grid > * {
+    padding: 10px 12px;
+  }
+
+  .brand-page-shell .tg-guide {
+    padding: 13px 12px 16px;
+    margin: 12px 0 8px;
+  }
+
+  .brand-page-shell .tg-guide > h2 {
+    font-size: 17.5px;
+  }
+
+  .brand-page-shell .tg-guide h3 {
+    margin: 16px 0 7px;
+    padding-top: 12px;
+    font-size: 15.5px;
+  }
+
+  .brand-page-shell .tg-guide p,
+  .brand-page-shell .tg-guide li {
+    font-size: 13.2px;
+    line-height: 1.54;
+  }
+
+  .brand-page-shell .tg-table thead th,
+  .brand-page-shell .tg-table tbody td {
+    padding: 6px 8px;
+    font-size: 11.8px;
+  }
+}
+
+/* ==========================================================================
+   3. AVALARA COMPARISON PAGE (.avc-article) — Compact + Golden Yellow
+   ========================================================================== */
+.brand-page-shell .avc-article {
+  padding: 0 0 12px;
+}
+
+.brand-page-shell .avc-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #5d6b60;
+  margin-bottom: 10px;
+}
+
+.brand-page-shell .avc-crumb a {
+  color: #24523a;
+  text-decoration: none;
+}
+
+.brand-page-shell .avc-hero {
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-top: 3px solid #d9b45c;
+  border-radius: 13px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px rgba(17, 26, 22, 0.04);
+}
+
+.brand-page-shell .avc-byline {
+  font-size: 11.5px;
+  color: #5d6b60;
+  margin: 0 0 8px;
+}
+
+.brand-page-shell .avc-h1 {
+  font-family: inherit;
+  font-size: clamp(22px, 3.1vw, 31px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #111a16;
+  margin: 0 0 8px;
+}
+
+.brand-page-shell .avc-sublead {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3f4d43;
+  margin: 0 0 10px;
+}
+
+.brand-page-shell .avc-p {
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: #37443b;
+  margin: 0 0 10px;
+}
+
+.brand-page-shell .avc-section {
+  margin: 18px 0;
+}
+
+.brand-page-shell .avc-h2 {
+  font-family: inherit;
+  font-size: clamp(18px, 2.3vw, 22px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111a16;
+  margin: 0 0 9px;
+}
+
+.brand-page-shell .avc-cta-row {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.brand-page-shell .avc-btn-primary {
+  background: #17231d;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  padding: 9px 16px;
+  font-size: 13px;
+  min-height: 38px;
+}
+
+.brand-page-shell .avc-btn-outline {
+  background: #fafbf7;
+  color: #17231d !important;
+  border: 1px solid #c5d0be;
+  text-decoration: none !important;
+  padding: 9px 15px;
+  font-size: 13px;
+  min-height: 38px;
+}
+
+.brand-page-shell .avc-calc-box {
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-top: 3px solid #d9b45c;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+
+.brand-page-shell .avc-calc-head {
+  padding: 11px 15px;
+  background: #eef2e6;
+  border-bottom: 1px solid #dce2d4;
+}
+
+.brand-page-shell .avc-calc-body {
+  padding: 14px 15px;
+  gap: 14px;
+}
+
+.brand-page-shell .avc-calc-output {
+  background: #fcf6df;
+  border: 1px solid #e5cf8e;
+  padding: 13px;
+}
+
+.brand-page-shell .avc-save-lbl {
+  color: #6b4c08;
+}
+
+.brand-page-shell .avc-save-val {
+  font-family: inherit;
+  font-size: 26px;
+  color: #111a16;
+}
+
+.brand-page-shell .avc-reasons-grid,
+.brand-page-shell .avc-steps-grid,
+.brand-page-shell .avc-pricing-grid {
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.brand-page-shell .avc-verdict-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.brand-page-shell .avc-reason-card,
+.brand-page-shell .avc-step-card,
+.brand-page-shell .avc-price-card,
+.brand-page-shell .avc-verdict-card {
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-radius: 11px;
+  padding: 13px 14px;
+}
+
+.brand-page-shell .avc-reason-card h3,
+.brand-page-shell .avc-step-card h3,
+.brand-page-shell .avc-price-card h3,
+.brand-page-shell .avc-verdict-card h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #111a16;
+  margin: 0 0 5px;
+}
+
+.brand-page-shell .avc-reason-card p,
+.brand-page-shell .avc-step-card p,
+.brand-page-shell .avc-price-card p,
+.brand-page-shell .avc-verdict-card li {
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: #3f4d43;
+}
+
+.brand-page-shell .avc-price-card.popular {
+  border: 2px solid #d9b45c;
+  background: #fdfbf2;
+}
+
+.brand-page-shell .avc-verdict-card.highlight {
+  border: 1.5px solid #d9b45c;
+  background: #fcf7e3;
+}
+
+.brand-page-shell .avc-pop-tag {
+  background: #fbf3d5;
+  border: 1px solid #dfc06c;
+  color: #4a3505;
+}
+
+.brand-page-shell .avc-step-num {
+  background: #fbf1cc;
+  border: 1px solid #dfc06c;
+  color: #4a3505;
+  width: 23px;
+  height: 23px;
+  font-size: 11px;
+}
+
+.brand-page-shell .avc-table-wrap {
+  border-color: #dce2d4;
+  border-radius: 9px;
+  margin: 10px 0;
+}
+
+.brand-page-shell .avc-table {
+  font-size: 12.8px;
+  min-width: 480px;
+}
+
+.brand-page-shell .avc-table th {
+  padding: 8px 11px;
+  background: #eef2e6;
+  color: #111a16;
+  font-size: 12px;
+}
+
+.brand-page-shell .avc-table td {
+  padding: 8px 11px;
+  line-height: 1.45;
+}
+
+.brand-page-shell .avc-col-st {
+  background: #fcf7e3;
+  color: #111a16;
+}
+
+.brand-page-shell .avc-faq-list {
+  gap: 7px;
+}
+
+.brand-page-shell .avc-faq-item {
+  background: #f5f7f0;
+  border: 1px solid #dce2d4;
+  border-radius: 9px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.brand-page-shell .avc-faq-item[open] {
+  background: #fdfbf3;
+  border-color: #d9b45c;
+}
+
+.brand-page-shell .avc-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111a16;
+  cursor: pointer;
+}
+
+.brand-page-shell .avc-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.brand-page-shell .avc-faq-item summary::after {
+  content: "+";
+  font-size: 16px;
+  color: #6b4c08;
+  flex-shrink: 0;
+}
+
+.brand-page-shell .avc-faq-item[open] summary::after {
+  content: "−";
+}
+
+.brand-page-shell .avc-faq-item p {
+  margin: 0;
+  padding: 0 13px 11px;
+  font-size: 12.8px;
+  line-height: 1.54;
+  color: #3f4d43;
+}
+
+.brand-page-shell .avc-verify-box {
+  background: #f5f7f0;
+  border: 1px solid #dce2d4;
+  border-left: 3.5px solid #d9b45c;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+@media (max-width: 680px) {
+  .brand-page-shell .avc-hero {
+    padding: 13px 13px 12px;
+  }
+
+  .brand-page-shell .avc-h1 {
+    font-size: 20px;
+  }
+
+  .brand-page-shell .avc-sublead,
+  .brand-page-shell .avc-p {
+    font-size: 13px;
+    line-height: 1.52;
+  }
+
+  .brand-page-shell .avc-cta-row {
+    flex-direction: column;
+  }
+
+  .brand-page-shell .avc-btn-primary,
+  .brand-page-shell .avc-btn-outline {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  .brand-page-shell .avc-verdict-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-page-shell .avc-table th,
+  .brand-page-shell .avc-table td {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   4. CITY CALCULATORS, CO EXEMPTION TEST & SOFTWARE COMPARISON (.st-tool-page)
+   ========================================================================== */
+.st-tool-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #5d6b60;
+}
+
+.brand-page-shell .st-tool-crumb a {
+  color: #24523a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.st-tool-crumb-sep {
+  color: #9aa79c;
+}
+
+.st-tool-crumb-cur {
+  color: #111a16;
+  font-weight: 600;
+}
+
+.st-tool-hero {
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-top: 3px solid #d9b45c;
+  border-radius: 13px;
+  padding: 18px 22px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px rgba(17, 26, 22, 0.04);
+}
+
+.st-tool-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: #5d6b60;
+}
+
+.st-tool-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fbf3d5;
+  border: 1px solid #dfc06c;
+  color: #4a3505;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.st-tool-title {
+  margin: 0 0 7px;
+  font-size: clamp(22px, 3.1vw, 31px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #111a16;
+}
+
+.st-tool-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.54;
+  color: #3f4d43;
+  max-width: 760px;
+}
+
+.st-tool-sub + .st-tool-sub {
+  margin-top: 6px;
+  font-size: 12.8px;
+  color: #556459;
+}
+
+.st-tool-card {
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-radius: 13px;
+  overflow: hidden;
+  margin: 14px 0;
+  box-shadow: 0 3px 12px rgba(17, 26, 22, 0.035);
+}
+
+.st-tool-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 11px 18px;
+  background: #eef2e6;
+  border-bottom: 1px solid #dce2d4;
+}
+
+.st-tool-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #111a16;
+}
+
+.st-tool-card-meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5c4106;
+  background: #fbf3d5;
+  border: 1px solid #e5cf8e;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.st-tool-body {
+  padding: 18px 22px 22px;
+  overflow-wrap: break-word;
+}
+
+.st-tool-body p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #37443b;
+}
+
+.st-tool-body h2,
+.st-tool-h2 {
+  margin: 22px 0 9px;
+  padding-top: 14px;
+  border-top: 1px solid #e3e8db;
+  font-size: 18.5px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #111a16;
+  scroll-margin-top: 76px;
+}
+
+.st-tool-body h3 {
+  margin: 18px 0 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: #111a16;
+  scroll-margin-top: 76px;
+}
+
+.st-tool-body ul,
+.st-tool-body ol {
+  margin: 6px 0 12px;
+  padding-left: 19px;
+}
+
+.st-tool-body li {
+  margin: 0 0 6px;
+  font-size: 13.8px;
+  line-height: 1.56;
+  color: #2f3d34;
+}
+
+/* Collapsible TOC for long tool/comparison guides */
+.st-tool-toc {
+  margin: 0 0 14px;
+  background: #f5f7f0;
+  border: 1px solid #dce2d4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.st-tool-toc summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 750;
+  color: #111a16;
+  cursor: pointer;
+}
+
+.st-tool-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.st-tool-toc-pill {
+  font-size: 11px;
+  font-weight: 700;
+  background: #fbf3d5;
+  border: 1px solid #e5cf8e;
+  color: #5c4106;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.st-tool-toc-list {
+  list-style: none;
+  margin: 0 !important;
+  padding: 8px 13px 11px !important;
+  border-top: 1px solid #e3e8db;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+
+.st-tool-toc-list li {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+}
+
+.brand-page-shell .st-tool-toc-list a {
+  color: #24523a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Warm Golden Yellow Highlight & Info Boxes */
+.st-tool-callout {
+  margin: 14px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5cf8e;
+  border-left: 3.5px solid #d9b45c;
+  background: #fcf6df;
+}
+
+.st-tool-callout--sage {
+  border-color: #d4decb;
+  border-left-color: #24523a;
+  background: #eef3ea;
+}
+
+.st-tool-callout-head {
+  padding: 8px 13px;
+  background: #f6ebc0;
+  border-bottom: 1px solid #e5cf8e;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #4a3505;
+}
+
+.st-tool-callout--sage .st-tool-callout-head {
+  background: #e2eadb;
+  border-bottom-color: #d4decb;
+  color: #1e4230;
+}
+
+.st-tool-callout-body {
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.56;
+  color: #242f26;
+}
+
+.st-tool-callout-body p:last-child,
+.st-tool-callout-body ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Compact Tables inside .st-tool-page */
+.st-tool-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 10px 0 12px;
+  border: 1px solid #dce2d4;
+  border-radius: 9px;
+  background: #fafbf7;
+}
+
+.st-tool-page .compare-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  margin: 0;
+}
+
+.st-tool-page .compare-table th {
+  background: #eef2e6;
+  color: #111a16;
+  font-weight: 750;
+  font-size: 11.8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #d4decb;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.st-tool-page .compare-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e6ebe0;
+  color: #37443b;
+  line-height: 1.46;
+  vertical-align: top;
+}
+
+.st-tool-page .compare-table tbody tr:nth-child(even) td {
+  background: #f4f7ef;
+}
+
+.st-tool-page .compare-table tbody tr.st-tool-total-row td {
+  background: #fbf3d5;
+  color: #111a16;
+  font-weight: 700;
+  border-top: 1.5px solid #d9b45c;
+}
+
+/* Pros & Cons Compact 2-Column Grid */
+.st-tool-pros-cons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+
+.st-tool-pros {
+  background: #eef5ec;
+  border: 1px solid #c9dec4;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.st-tool-cons {
+  background: #fcf4f2;
+  border: 1px solid #ebd0ca;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.st-tool-pros-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1b4d2e;
+  margin-bottom: 5px;
+}
+
+.st-tool-cons-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8c2620;
+  margin-bottom: 5px;
+}
+
+.st-tool-pros ul,
+.st-tool-cons ul {
+  margin: 0 !important;
+  padding-left: 16px !important;
+}
+
+.st-tool-pros li,
+.st-tool-cons li {
+  font-size: 12.3px !important;
+  line-height: 1.46 !important;
+  margin-bottom: 4px !important;
+}
+
+/* Figures inside software comparison */
+.st-tool-figure {
+  margin: 12px 0;
+  padding: 6px;
+  background: #f2f5ec;
+  border: 1px solid #dce2d4;
+  border-radius: 9px;
+}
+
+.st-tool-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.st-tool-figure figcaption {
+  margin-top: 6px;
+  font-size: 11.8px;
+  color: #5d6b60;
+  text-align: center;
+}
+
+/* Compact FAQ Accordions */
+.st-tool-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 14px;
+}
+
+.st-tool-faq-item {
+  background: #f5f7f0;
+  border: 1px solid #dce2d4;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.st-tool-faq-item[open] {
+  background: #fdfbf3;
+  border-color: #d9b45c;
+}
+
+.st-tool-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #111a16;
+  cursor: pointer;
+}
+
+.st-tool-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.st-tool-faq-item summary::after {
+  content: "+";
+  font-size: 16px;
+  color: #6b4c08;
+  flex-shrink: 0;
+}
+
+.st-tool-faq-item[open] summary::after {
+  content: "−";
+}
+
+.st-tool-faq-body {
+  padding: 0 13px 11px;
+  font-size: 12.8px;
+  line-height: 1.54;
+  color: #3f4d43;
+}
+
+.st-tool-faq-body p {
+  margin: 0 0 6px;
+  font-size: 12.8px;
+  line-height: 1.54;
+}
+
+.st-tool-faq-body p:last-child {
+  margin-bottom: 0;
+}
+
+.st-tool-faq-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.st-tool-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  background: #17231d;
+  color: #ffffff !important;
+  font-size: 12.8px;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.st-tool-cities-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 14px;
+}
+
+.brand-page-shell .st-tool-cities-bar a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f2f5ec;
+  border: 1px solid #dce2d4;
+  color: #17231d;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Software Cost Chart compact golden-yellow alignment */
+.brand-page-shell .sc-chart-card {
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+  border-top: 3px solid #d9b45c;
+  border-radius: 11px;
+  padding: 15px 16px;
+  margin: 14px 0;
+}
+
+@media (max-width: 680px) {
+  .st-tool-hero {
+    padding: 13px 13px 12px;
+    margin-bottom: 10px;
+  }
+
+  .st-tool-title {
+    font-size: 20px;
+  }
+
+  .st-tool-sub {
+    font-size: 12.8px;
+    line-height: 1.5;
+  }
+
+  .st-tool-card-head {
+    padding: 9px 12px;
+  }
+
+  .st-tool-card-title {
+    font-size: 14.5px;
+  }
+
+  .st-tool-body {
+    padding: 13px 12px 16px;
+  }
+
+  .st-tool-body p,
+  .st-tool-body li {
+    font-size: 13.2px;
+    line-height: 1.54;
+  }
+
+  .st-tool-body h2,
+  .st-tool-h2 {
+    font-size: 16.5px;
+    margin: 16px 0 7px;
+    padding-top: 12px;
+  }
+
+  .st-tool-body h3 {
+    font-size: 14.5px;
+    margin: 14px 0 6px;
+  }
+
+  .st-tool-toc-list {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .st-tool-pros-cons {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .st-tool-page .compare-table th,
+  .st-tool-page .compare-table td {
+    padding: 6px 8px;
+    font-size: 11.8px;
+  }
+
+  .st-tool-cta-btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-page-shell .st-tool-cities-bar a:hover {
+    background: #fbf3d5;
+    border-color: #d9b45c;
+  }
+
+  .brand-page-shell .st-tool-toc-list a:hover {
+    text-decoration: underline;
+    color: #111a16;
+  }
+}

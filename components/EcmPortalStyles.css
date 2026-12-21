@@ -1,0 +1,794 @@
+/* ============================================================================
+   SaaSTaxCalc Buyer Exemption Portal — Minimalist Sage-Cream Step Flow
+   Supports vendor custom accentColor via --portal-accent (default #193b25).
+   ============================================================================ */
+
+.ecm-portal-canvas {
+  --portal-accent: #193b25;
+  --portal-bg: #f4f5ef;
+  --portal-surface: #fcfcf9;
+  --portal-well: #f4f6f0;
+  --portal-border: #dde3d5;
+  --portal-border-strong: #c4ceb9;
+  --portal-ink: #16201a;
+  --portal-muted: #566358;
+  --portal-danger: #9f2d2d;
+  --portal-danger-bg: #fdf2f2;
+  --portal-danger-border: #f2c6c6;
+  --portal-warn: #8a5314;
+  --portal-warn-bg: #fdf8ec;
+  --portal-warn-border: #ebd49d;
+
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--portal-bg);
+  background-image:
+    repeating-radial-gradient(
+      ellipse at 86% 14%,
+      transparent 0 28px,
+      rgba(155, 168, 145, 0.08) 28px 29px
+    ),
+    repeating-radial-gradient(
+      ellipse at 12% 88%,
+      transparent 0 34px,
+      rgba(155, 168, 145, 0.07) 34px 35px
+    );
+  padding: 36px 16px 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--portal-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ecm-portal-canvas *,
+.ecm-portal-canvas *::before,
+.ecm-portal-canvas *::after {
+  box-sizing: border-box;
+}
+
+.ecm-portal-shell {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Header above the card */
+.ecm-portal-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 0 8px;
+}
+
+.ecm-portal-logo {
+  max-height: 38px;
+  max-width: 164px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.ecm-portal-vendor-name {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--portal-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.ecm-portal-vendor-sub {
+  margin: 6px auto 0;
+  max-width: 44ch;
+  font-size: 13.5px;
+  color: var(--portal-muted);
+  line-height: 1.5;
+}
+
+/* Main centered card */
+.ecm-portal-card {
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(22, 32, 26, 0.05);
+  overflow: hidden;
+}
+
+/* Slim top progress bar */
+.ecm-portal-progress-track {
+  width: 100%;
+  height: 3px;
+  background: #e9ede2;
+  overflow: hidden;
+}
+
+.ecm-portal-progress-fill {
+  height: 100%;
+  background: var(--portal-accent, #193b25);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ecm-portal-body {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Step navigation bar inside card */
+.ecm-portal-step-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: -4px;
+}
+
+.ecm-portal-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 4px 2px;
+  margin-left: -4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--portal-muted);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.ecm-portal-back-btn:hover {
+  color: var(--portal-ink);
+  background: var(--portal-well);
+}
+
+.ecm-portal-back-btn:focus-visible {
+  outline: 2px solid var(--portal-accent, #193b25);
+  outline-offset: 2px;
+}
+
+.ecm-portal-step-counter {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--portal-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Step title & helper copy */
+.ecm-portal-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ecm-portal-step-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--portal-ink);
+}
+
+.ecm-portal-step-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--portal-muted);
+}
+
+/* Subtle context line on Step 1 */
+.ecm-portal-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--portal-well);
+  border: 1px solid var(--portal-border);
+  font-size: 13px;
+  color: var(--portal-muted);
+}
+
+.ecm-portal-context-bar strong {
+  color: var(--portal-ink);
+  font-weight: 600;
+}
+
+/* Revision note banner when vendor requested a fix */
+.ecm-portal-notice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--portal-warn-bg);
+  border: 1px solid var(--portal-warn-border);
+  color: var(--portal-warn);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ecm-portal-notice strong {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 650;
+  color: #6b3f0c;
+}
+
+/* Step 1: Two minimalist choice cards */
+.ecm-portal-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ecm-portal-choice-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.ecm-portal-choice-card:hover {
+  border-color: var(--portal-accent, #193b25);
+  background: #f8faf5;
+  box-shadow: 0 3px 12px rgba(22, 32, 26, 0.05);
+}
+
+.ecm-portal-choice-card:focus-visible {
+  outline: 2px solid var(--portal-accent, #193b25);
+  outline-offset: 2px;
+}
+
+.ecm-portal-choice-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--portal-well);
+  border: 1px solid var(--portal-border);
+  color: var(--portal-accent, #193b25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ecm-portal-choice-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.ecm-portal-choice-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 620;
+  color: var(--portal-ink);
+  line-height: 1.3;
+}
+
+.ecm-portal-choice-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--portal-muted);
+  line-height: 1.4;
+}
+
+.ecm-portal-choice-chevron {
+  color: #8b978c;
+  flex-shrink: 0;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.ecm-portal-choice-card:hover .ecm-portal-choice-chevron {
+  color: var(--portal-accent, #193b25);
+  transform: translateX(2px);
+}
+
+/* Form layout */
+.ecm-portal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ecm-portal-step-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: ecmStepFade 180ms ease-out;
+}
+
+@keyframes ecmStepFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ecm-portal-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ecm-portal-grid-city {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+}
+
+.ecm-portal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ecm-portal-label {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--portal-ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ecm-portal-optional {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--portal-muted);
+}
+
+.ecm-portal-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--portal-border-strong);
+  background: #ffffff;
+  color: var(--portal-ink);
+  font-size: 14.5px;
+  font-family: inherit;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ecm-portal-input::placeholder {
+  color: #8f9a90;
+}
+
+.ecm-portal-input:focus {
+  outline: none;
+  border-color: var(--portal-accent, #193b25);
+  box-shadow: 0 0 0 3px rgba(25, 59, 37, 0.12);
+}
+
+textarea.ecm-portal-input {
+  height: auto;
+  min-height: 76px;
+  padding: 10px 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+/* Dropzone */
+.ecm-portal-dropzone {
+  position: relative;
+  border: 1.5px dashed var(--portal-border-strong);
+  border-radius: 12px;
+  background: var(--portal-well);
+  padding: 28px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.ecm-portal-dropzone:hover,
+.ecm-portal-dropzone.is-dragover {
+  border-color: var(--portal-accent, #193b25);
+  background: #eff4eb;
+}
+
+.ecm-portal-dropzone:focus-within {
+  outline: 2px solid var(--portal-accent, #193b25);
+  outline-offset: 2px;
+}
+
+.ecm-portal-dropzone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+  color: var(--portal-accent, #193b25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ecm-portal-dropzone-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--portal-ink);
+}
+
+.ecm-portal-dropzone-hint {
+  font-size: 12.5px;
+  color: var(--portal-muted);
+}
+
+.ecm-portal-file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ecm-portal-file-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: var(--portal-well);
+  border: 1px solid var(--portal-border);
+}
+
+.ecm-portal-file-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ecm-portal-file-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--portal-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ecm-portal-file-size {
+  font-size: 12.5px;
+  color: var(--portal-muted);
+}
+
+.ecm-portal-text-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--portal-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ecm-portal-text-btn:hover {
+  color: var(--portal-danger);
+  background: var(--portal-danger-bg);
+}
+
+/* Compact review strip on dedicated signature step */
+.ecm-portal-review-strip {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--portal-well);
+  border: 1px solid var(--portal-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--portal-muted);
+}
+
+.ecm-portal-review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ecm-portal-review-row strong {
+  color: var(--portal-ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Signature box */
+.ecm-portal-sig-box {
+  padding: 14px;
+  background: var(--portal-well);
+  border: 1px solid var(--portal-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ecm-portal-sig-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ecm-portal-sig-toggle {
+  display: inline-flex;
+  padding: 2px;
+  background: #e9ede2;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.ecm-portal-sig-tab {
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 560;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--portal-muted);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.ecm-portal-sig-tab.is-active {
+  background: var(--portal-surface);
+  color: var(--portal-ink);
+  font-weight: 620;
+  box-shadow: 0 1px 2px rgba(22, 32, 26, 0.08);
+}
+
+.ecm-portal-sig-canvas {
+  width: 100%;
+  height: 128px;
+  background: #ffffff;
+  border: 1.5px dashed var(--portal-border-strong);
+  border-radius: 9px;
+  cursor: crosshair;
+  display: block;
+  touch-action: none;
+}
+
+.ecm-portal-sig-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--portal-muted);
+}
+
+.ecm-portal-sig-clear {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--portal-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ecm-portal-sig-clear:hover {
+  color: var(--portal-danger);
+  background: var(--portal-danger-bg);
+}
+
+.ecm-portal-sig-typed {
+  padding: 22px 16px;
+  background: #ffffff;
+  border: 1px solid var(--portal-border);
+  border-radius: 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--portal-ink);
+  text-align: center;
+}
+
+/* Checkbox row */
+.ecm-portal-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--portal-well);
+  border: 1px solid var(--portal-border);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--portal-ink);
+  cursor: pointer;
+}
+
+.ecm-portal-check input {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--portal-accent, #193b25);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Error message */
+.ecm-portal-error {
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--portal-danger-bg);
+  border: 1px solid var(--portal-danger-border);
+  color: var(--portal-danger);
+  font-size: 13px;
+  font-weight: 540;
+  line-height: 1.45;
+}
+
+/* Action buttons */
+.ecm-portal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ecm-portal-btn-primary {
+  width: 100%;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--portal-accent, #193b25);
+  background: var(--portal-accent, #193b25);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 140ms ease, transform 100ms ease;
+}
+
+.ecm-portal-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.ecm-portal-btn-primary:active:not(:disabled) {
+  transform: scale(0.995);
+}
+
+.ecm-portal-btn-primary:focus-visible {
+  outline: 2px solid var(--portal-accent, #193b25);
+  outline-offset: 2px;
+}
+
+.ecm-portal-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Confirmation & status states */
+.ecm-portal-status-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ecm-portal-status-icon.is-success {
+  background: #e7f3ea;
+  color: var(--portal-accent, #193b25);
+}
+
+.ecm-portal-status-icon.is-warn {
+  background: var(--portal-warn-bg);
+  color: var(--portal-warn);
+}
+
+.ecm-portal-status-icon.is-neutral {
+  background: var(--portal-well);
+  color: var(--portal-muted);
+}
+
+.ecm-portal-notes-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--portal-warn-bg);
+  border: 1px solid var(--portal-warn-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--portal-warn);
+}
+
+.ecm-portal-notes-box strong {
+  color: #6b3f0c;
+  font-weight: 650;
+}
+
+.ecm-portal-link {
+  color: var(--portal-accent, #193b25);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ecm-portal-foot {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--portal-muted);
+}
+
+@media (max-width: 560px) {
+  .ecm-portal-canvas {
+    padding: 20px 12px 32px;
+  }
+  .ecm-portal-body {
+    padding: 20px 18px 22px;
+    gap: 16px;
+  }
+  .ecm-portal-step-title {
+    font-size: 19px;
+  }
+  .ecm-portal-grid-2,
+  .ecm-portal-grid-city {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ecm-portal-input {
+    font-size: 16px;
+  }
+  .ecm-portal-sig-canvas {
+    height: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecm-portal-step-panel {
+    animation: none;
+  }
+  .ecm-portal-progress-fill,
+  .ecm-portal-choice-card,
+  .ecm-portal-choice-chevron,
+  .ecm-portal-btn-primary {
+    transition: none;
+  }
+}

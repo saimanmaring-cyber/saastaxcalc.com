@@ -1,0 +1,184 @@
+[
+  {
+    "city": "San Francisco",
+    "county": "San Francisco",
+    "stateRate": 0.0725,
+    "districtRate": 0.01375,
+    "totalRate": 0.08625
+  },
+  {
+    "city": "Los Angeles",
+    "county": "Los Angeles",
+    "stateRate": 0.0725,
+    "districtRate": 0.03,
+    "totalRate": 0.1025
+  },
+  {
+    "city": "San Jose",
+    "county": "Santa Clara",
+    "stateRate": 0.0725,
+    "districtRate": 0.0275,
+    "totalRate": 0.1
+  },
+  {
+    "city": "San Diego",
+    "county": "San Diego",
+    "stateRate": 0.0725,
+    "districtRate": 0.005,
+    "totalRate": 0.0775
+  },
+  {
+    "city": "Oakland",
+    "county": "Alameda",
+    "stateRate": 0.0725,
+    "districtRate": 0.035,
+    "totalRate": 0.1075
+  },
+  {
+    "city": "Sacramento",
+    "county": "Sacramento",
+    "stateRate": 0.0725,
+    "districtRate": 0.015,
+    "totalRate": 0.0875
+  },
+  {
+    "city": "Anaheim",
+    "county": "Orange",
+    "stateRate": 0.0725,
+    "districtRate": 0.005,
+    "totalRate": 0.0775
+  },
+  {
+    "city": "Long Beach",
+    "county": "Los Angeles",
+    "stateRate": 0.0725,
+    "districtRate": 0.0375,
+    "totalRate": 0.11
+  },
+  {
+    "city": "Santa Clara",
+    "county": "Santa Clara",
+    "stateRate": 0.0725,
+    "districtRate": 0.025,
+    "totalRate": 0.0975
+  },
+  {
+    "city": "Sunnyvale",
+    "county": "Santa Clara",
+    "stateRate": 0.0725,
+    "districtRate": 0.025,
+    "totalRate": 0.0975
+  },
+  {
+    "city": "Palo Alto",
+    "county": "Santa Clara",
+    "stateRate": 0.0725,
+    "districtRate": 0.025,
+    "totalRate": 0.0975
+  },
+  {
+    "city": "Mountain View",
+    "county": "Santa Clara",
+    "stateRate": 0.0725,
+    "districtRate": 0.025,
+    "totalRate": 0.0975
+  },
+  {
+    "city": "Berkeley",
+    "county": "Alameda",
+    "stateRate": 0.0725,
+    "districtRate": 0.03,
+    "totalRate": 0.1025
+  },
+  {
+    "city": "Fremont",
+    "county": "Alameda",
+    "stateRate": 0.0725,
+    "districtRate": 0.03,
+    "totalRate": 0.1025
+  },
+  {
+    "city": "Irvine",
+    "county": "Orange",
+    "stateRate": 0.0725,
+    "districtRate": 0.005,
+    "totalRate": 0.0775
+  },
+  {
+    "city": "Fresno",
+    "county": "Fresno",
+    "stateRate": 0.0725,
+    "districtRate": 0.011,
+    "totalRate": 0.0835
+  },
+  {
+    "city": "Bakersfield",
+    "county": "Kern",
+    "stateRate": 0.0725,
+    "districtRate": 0.01,
+    "totalRate": 0.0825
+  },
+  {
+    "city": "Pasadena",
+    "county": "Los Angeles",
+    "stateRate": 0.0725,
+    "districtRate": 0.0375,
+    "totalRate": 0.11
+  },
+  {
+    "city": "Glendale",
+    "county": "Los Angeles",
+    "stateRate": 0.0725,
+    "districtRate": 0.0375,
+    "totalRate": 0.11
+  },
+  {
+    "city": "Santa Monica",
+    "county": "Los Angeles",
+    "stateRate": 0.0725,
+    "districtRate": 0.04,
+    "totalRate": 0.1125
+  },
+  {
+    "city": "Culver City",
+    "county": "Los Angeles",
+    "stateRate": 0.0725,
+    "districtRate": 0.04,
+    "totalRate": 0.1125
+  },
+  {
+    "city": "Burbank",
+    "county": "Los Angeles",
+    "stateRate": 0.0725,
+    "districtRate": 0.0375,
+    "totalRate": 0.11
+  },
+  {
+    "city": "San Mateo",
+    "county": "San Mateo",
+    "stateRate": 0.0725,
+    "districtRate": 0.02375,
+    "totalRate": 0.09625
+  },
+  {
+    "city": "Redwood City",
+    "county": "San Mateo",
+    "stateRate": 0.0725,
+    "districtRate": 0.02625,
+    "totalRate": 0.09875
+  },
+  {
+    "city": "Santa Barbara",
+    "county": "Santa Barbara",
+    "stateRate": 0.0725,
+    "districtRate": 0.02,
+    "totalRate": 0.0925
+  },
+  {
+    "city": "Riverside",
+    "county": "Riverside",
+    "stateRate": 0.0725,
+    "districtRate": 0.015,
+    "totalRate": 0.0875
+  }
+]

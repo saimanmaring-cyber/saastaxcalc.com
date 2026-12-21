@@ -1,0 +1,1853 @@
+/* ==========================================================================
+   SaaSTaxCalc — Fanned-Card Readiness Assessment & Live Animated Report
+   Matches the approved desktop & mobile fanned-card design.
+   ========================================================================== */
+
+.rc-topo-shell {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 120px);
+  padding: 26px 20px 56px;
+  color: #121f15;
+  overflow-x: clip;
+  background: radial-gradient(ellipse at 50% 0%, #ffffff 0%, #f6f8f1 68%, #eff3e8 100%);
+}
+
+.rc-topo-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rc-topo-bg-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 700px;
+  opacity: 0.42;
+}
+
+.rc-topo-inner {
+  position: relative;
+  z-index: 5;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.rc-topo-inner.is-report {
+  max-width: 760px;
+}
+
+/* --------------------------------------------------------------------------
+   Centered Breadcrumb
+   -------------------------------------------------------------------------- */
+.rc-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.rc-breadcrumb-link {
+  color: #647468;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.rc-breadcrumb-link:hover {
+  color: #23422b;
+}
+
+.rc-breadcrumb-sep {
+  color: #9aa79c;
+  font-weight: 600;
+}
+
+.rc-breadcrumb-cur {
+  color: #23422b;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Fanned 3-Card Assessment Stage (Desktop & Mobile)
+   -------------------------------------------------------------------------- */
+.rc-fan-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rc-step-anim {
+  animation: rcStepFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rcStepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rc-q-title {
+  margin: 0 0 10px;
+  max-width: 620px;
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #121f15;
+}
+
+.rc-q-hint {
+  margin: 0 0 28px;
+  max-width: 540px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #4d5a51;
+}
+
+/* Fanned 3-Card Deck */
+.rc-fan-deck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 6px 0 18px;
+}
+
+.rc-fan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 214px;
+  min-height: 248px;
+  padding: 22px 16px 20px;
+  border-radius: 22px;
+  border: 1px solid #e4e9de;
+  background: #ffffff;
+  color: #121f15;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(19, 32, 22, 0.065);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.rc-fan-card.is-left {
+  transform: rotate(-4.5deg) translateY(8px);
+  margin-right: -18px;
+  z-index: 1;
+}
+
+.rc-fan-card.is-center {
+  width: 236px;
+  min-height: 276px;
+  padding: 24px 18px 22px;
+  z-index: 3;
+  box-shadow: 0 22px 46px rgba(19, 32, 22, 0.09);
+}
+
+.rc-fan-card.is-right {
+  transform: rotate(4.5deg) translateY(8px);
+  margin-left: -18px;
+  z-index: 2;
+}
+
+.rc-fan-card:hover {
+  border-color: #9ab09e;
+  box-shadow: 0 20px 44px rgba(35, 66, 43, 0.12);
+}
+
+.rc-fan-card.is-left:hover {
+  transform: rotate(-3.5deg) translateY(3px);
+}
+
+.rc-fan-card.is-center:hover {
+  transform: translateY(-3px);
+}
+
+.rc-fan-card.is-right:hover {
+  transform: rotate(3.5deg) translateY(3px);
+}
+
+.rc-fan-card.selected {
+  background: #f1f5ec;
+  border: 1.5px solid #9ab09e;
+  box-shadow: 0 22px 48px rgba(35, 66, 43, 0.13);
+}
+
+.rc-fan-icon-pair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rc-fan-plus {
+  font-size: 16px;
+  font-weight: 700;
+  color: #17221a;
+}
+
+.rc-fan-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #f0f4eb;
+  border: 1px solid #e1e8d9;
+  color: #2c4c34;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+.rc-fan-card.selected .rc-fan-icon-box {
+  background: #e6eee0;
+  border-color: #c8d6c2;
+}
+
+.rc-stack-svg-ca {
+  width: 24px;
+  height: 36px;
+}
+
+.rc-stack-svg-co {
+  width: 30px;
+  height: 24px;
+}
+
+.rc-stack-svg-us {
+  width: 36px;
+  height: 24px;
+}
+
+.rc-fan-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.rc-fan-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #121f15;
+}
+
+.rc-fan-card.is-center .rc-fan-title {
+  font-size: 18.5px;
+}
+
+.rc-fan-sub {
+  font-size: 12.5px;
+  line-height: 1.38;
+  color: #4f5d54;
+}
+
+.rc-num-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #fbe1cb;
+  color: #8c4a27;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.rc-fan-card.selected .rc-num-pill,
+.rc-horiz-card.selected .rc-num-pill {
+  background: #23422b;
+  color: #ffffff;
+}
+
+/* Horizontal 04 / 05 Cards Underneath Fanned Deck */
+.rc-horiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.rc-horiz-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 1px solid #e4e9de;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(19, 32, 22, 0.055);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease;
+}
+
+.rc-horiz-card:hover {
+  border-color: #9ab09e;
+  transform: translateY(-1px);
+}
+
+.rc-horiz-card.selected {
+  background: #f1f5ec;
+  border: 1.5px solid #9ab09e;
+}
+
+.rc-horiz-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #f0f4eb;
+  color: #2c4c34;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px;
+}
+
+.rc-horiz-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rc-horiz-title {
+  font-size: 14.5px;
+  font-weight: 750;
+  color: #121f15;
+  line-height: 1.25;
+}
+
+.rc-horiz-sub {
+  font-size: 12.5px;
+  color: #556358;
+  line-height: 1.35;
+}
+
+/* Centered Continue Action Row */
+.rc-fan-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  width: 100%;
+}
+
+.rc-btn-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 38px;
+  border-radius: 14px;
+  border: none;
+  background: #23422b;
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(35, 66, 43, 0.22);
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.rc-btn-continue:hover:not(:disabled) {
+  background: #1a3320;
+}
+
+.rc-btn-continue:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.rc-btn-continue:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Contact Form Card Container (Step 8) */
+.rc-compact-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dfe5d6;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(19, 32, 22, 0.07);
+}
+
+.rc-card-body {
+  padding: 28px 32px 30px;
+}
+
+.rc-compact-card .rc-q-title {
+  font-size: clamp(22px, 2.6vw, 28px);
+  text-align: left;
+}
+
+.rc-compact-card .rc-q-hint {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* Navigation Footer inside Card */
+.rc-card-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0e7;
+}
+
+.rc-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #d4dccb;
+  background: #ffffff;
+  color: #2f3b32;
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.rc-btn-back:hover:not(:disabled) {
+  background: #f6f8f1;
+  border-color: #9cb09e;
+}
+
+.rc-btn-back:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.rc-btn-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  background: #132016;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.rc-btn-next:hover:not(:disabled) {
+  background: #1f3424;
+}
+
+.rc-btn-next:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.rc-btn-next:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Contact Form (Step 8) */
+.rc-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rc-contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rc-field-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #17221a;
+}
+
+.rc-field-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1.5px solid #d5dccb;
+  background: #ffffff;
+  color: #111a16;
+  font-family: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.rc-field-input:focus {
+  border-color: #496a51;
+  box-shadow: 0 0 0 3px rgba(73, 106, 81, 0.14);
+}
+
+.rc-optin-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e0e6d9;
+  background: #f8faf5;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3b493e;
+  cursor: pointer;
+}
+
+.rc-optin-label input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #496a51;
+  flex-shrink: 0;
+}
+
+.rc-form-error {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Compact Live Animated Audit Report (Matches Approved Mobile & Desktop Look)
+   -------------------------------------------------------------------------- */
+.rc-report-card {
+  background: #ffffff;
+  border: 1px solid #dfe5d6;
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 20px 50px rgba(19, 32, 22, 0.075);
+}
+
+.rc-report-hero {
+  text-align: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e7ece0;
+}
+
+.rc-email-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.rc-report-title {
+  margin: 0 0 4px;
+  font-size: clamp(23px, 2.8vw, 29px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #111a16;
+}
+
+.rc-report-prep {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: #556358;
+}
+
+/* Semi-Circular Arc Gauge */
+.rc-arc-wrap {
+  position: relative;
+  width: 214px;
+  height: 124px;
+  margin: 0 auto 8px;
+}
+
+.rc-arc-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rc-arc-center {
+  position: absolute;
+  inset: auto 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.rc-arc-score {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  line-height: 1;
+}
+
+.rc-arc-score strong {
+  font-size: 38px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: #132016;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-arc-score span {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #6b786d;
+}
+
+.rc-risk-badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.rc-risk-badge.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rc-risk-badge.mod {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rc-risk-badge.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rc-report-headline {
+  max-width: 560px;
+  margin: 10px auto 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3b493e;
+  font-weight: 550;
+}
+
+/* 3 Stacked Full-Width Horizontal Animated Progress Bars (Unified Across All Screens) */
+.rc-pillars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 auto 20px;
+  text-align: left;
+}
+
+.rc-pillar-row {
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #f8faf5;
+  border: 1px solid #dfe5d6;
+}
+
+.rc-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.rc-pillar-lbl {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17221a;
+}
+
+.rc-pillar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rc-pillar-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.rc-pillar-tag.good {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rc-pillar-tag.mod {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rc-pillar-tag.bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rc-pillar-num {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111a16;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-pillar-num span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6b786d;
+}
+
+.rc-pillar-bar-track {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: #e4eadc;
+  overflow: hidden;
+}
+
+.rc-pillar-bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  will-change: width;
+}
+
+.rc-pillar-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: rcBarShimmer 2.2s infinite;
+}
+
+@keyframes rcBarShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* CA & CO Status Cards */
+.rc-states-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.rc-state-box {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #dfe5d6;
+}
+
+.rc-state-box span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: #5b695d;
+  margin-bottom: 3px;
+}
+
+.rc-state-box strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #111a16;
+}
+
+/* PDF Download Buttons */
+.rc-downloads-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f5f8f0;
+  border: 1px solid #d9e2cf;
+  text-align: center;
+}
+
+.rc-downloads-card h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111a16;
+}
+
+.rc-downloads-card p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: #4b584d;
+}
+
+.rc-downloads-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rc-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d5dccb;
+  background: #ffffff;
+  color: #111a16;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.rc-pdf-btn:hover:not(:disabled) {
+  background: #f2f6ee;
+  border-color: #496a51;
+}
+
+.rc-pdf-btn.secondary {
+  background: #496a51;
+  border-color: #496a51;
+  color: #ffffff;
+}
+
+.rc-pdf-btn.secondary:hover:not(:disabled) {
+  background: #3b5843;
+}
+
+.rc-pdf-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Difference Cards */
+.rc-diff-section {
+  padding: 20px 0;
+  border-bottom: 1px solid #e7ece0;
+}
+
+.rc-diff-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #111a16;
+}
+
+.rc-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rc-diff-card {
+  padding: 16px;
+  border-radius: 13px;
+  border: 1px solid #dfe5d6;
+}
+
+.rc-diff-card.without {
+  background: #fff9f8;
+  border-color: #f1d8d4;
+}
+
+.rc-diff-card.with {
+  background: #f4f8f1;
+  border-color: #cfe0cf;
+}
+
+.rc-diff-card h4 {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #111a16;
+}
+
+.rc-diff-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-diff-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #334135;
+}
+
+.rc-diff-ico {
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.rc-diff-ico.bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.rc-diff-ico.good {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Primary Dual CTA Stack (Terracotta Primary + Outlined Try It Yourself) */
+.rc-ba-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.rc-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 11px;
+  background: #c96b4b;
+  color: #ffffff !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 150ms ease;
+}
+
+.rc-cta-primary:hover {
+  background: #b55b3d;
+}
+
+.rc-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1.5px solid #d5dccb;
+  color: #17221a !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.rc-cta-secondary:hover {
+  background: #f2f6ee;
+  border-color: #496a51;
+}
+
+.rc-reset-wrap {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.rc-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #d5dccb;
+  background: #ffffff;
+  color: #46534a;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.rc-reset-btn:hover {
+  background: #f6f8f1;
+  color: #111a16;
+}
+
+/* ==========================================================================
+   iPad / Tablet & Mobile Adjustments (Preserves Fanned 3-Card Deck on Mobile)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .rc-topo-shell {
+    padding: 16px 12px 40px;
+  }
+
+  .rc-breadcrumb {
+    font-size: 12.5px;
+    margin-bottom: 10px;
+  }
+
+  .rc-q-title {
+    font-size: 27px;
+    line-height: 1.08;
+  }
+
+  .rc-q-hint {
+    font-size: 13.5px;
+    margin-bottom: 20px;
+  }
+
+  .rc-fan-deck {
+    padding: 4px 0 14px;
+  }
+
+  .rc-fan-card {
+    width: 118px;
+    min-height: 194px;
+    padding: 14px 9px 14px;
+    border-radius: 18px;
+  }
+
+  .rc-fan-card.is-left {
+    transform: rotate(-4.5deg) translateY(8px);
+    margin-right: -14px;
+  }
+
+  .rc-fan-card.is-center {
+    width: 142px;
+    min-height: 222px;
+    padding: 16px 10px 16px;
+  }
+
+  .rc-fan-card.is-right {
+    transform: rotate(4.5deg) translateY(8px);
+    margin-left: -14px;
+  }
+
+  .rc-fan-icon-pair {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .rc-fan-plus {
+    font-size: 13px;
+  }
+
+  .rc-fan-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    padding: 6px;
+    margin-bottom: 6px;
+  }
+
+  .rc-fan-icon-pair .rc-fan-icon-box {
+    margin-bottom: 0;
+  }
+
+  .rc-stack-svg-ca {
+    width: 17px;
+    height: 26px;
+  }
+
+  .rc-stack-svg-co {
+    width: 22px;
+    height: 17px;
+  }
+
+  .rc-fan-copy {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .rc-fan-title {
+    font-size: 13.5px;
+  }
+
+  .rc-fan-card.is-center .rc-fan-title {
+    font-size: 14.5px;
+  }
+
+  .rc-fan-sub {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  .rc-num-pill {
+    min-width: 38px;
+    height: 24px;
+    font-size: 11.5px;
+  }
+
+  .rc-horiz-card {
+    padding: 12px 13px;
+    gap: 11px;
+  }
+
+  .rc-horiz-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rc-horiz-title {
+    font-size: 13.5px;
+  }
+
+  .rc-horiz-sub {
+    font-size: 12px;
+  }
+
+  .rc-fan-actions {
+    margin-top: 18px;
+  }
+
+  .rc-btn-continue {
+    flex: 1;
+    max-width: 320px;
+    padding: 14px 24px;
+  }
+
+  .rc-card-body,
+  .rc-report-card {
+    padding: 20px 16px 22px;
+  }
+
+  .rc-contact-row,
+  .rc-states-grid,
+  .rc-downloads-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rc-diff-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .rc-diff-card {
+    padding: 12px 10px;
+    border-radius: 12px;
+  }
+
+  .rc-diff-card h4 {
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+
+  .rc-diff-card ul {
+    gap: 7px;
+  }
+
+  .rc-diff-card li {
+    font-size: 11.5px;
+    line-height: 1.35;
+    gap: 6px;
+  }
+
+  .rc-diff-ico {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+
+  .rc-card-nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   V3 Fanned-Card Animated Audit Report (Unified Forest Green & Sage-Cream)
+   ========================================================================== */
+.rc-report-v3 {
+  --rc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 18px 28px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faf5 100%);
+  border: 1px solid #d7e1d0;
+  border-radius: 22px;
+  box-shadow: 0 22px 54px rgba(22, 44, 28, 0.085);
+}
+
+.rc-r3-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 13px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e4ebde;
+}
+
+.rc-r3-brand {
+  font-size: 15.5px;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  color: #162c1c;
+  text-decoration: none;
+}
+
+.rc-r3-top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rc-r3-top-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4d5a51;
+}
+
+.rc-r3-top-div {
+  width: 1px;
+  height: 18px;
+  background: #d7e1d0;
+}
+
+.rc-r3-step-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.rc-r3-step-txt {
+  font-size: 11px;
+  font-weight: 700;
+  color: #23422b;
+  line-height: 1;
+}
+
+.rc-r3-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rc-r3-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #d9e2d3;
+}
+
+.rc-r3-dot.active {
+  background: #23422b;
+}
+
+.rc-r3-hero {
+  text-align: center;
+}
+
+.rc-r3-title {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 3.2vw, 31px);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  color: #162c1c;
+  line-height: 1.12;
+}
+
+.rc-r3-prep {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: #556358;
+}
+
+.rc-r3-arc-wrap {
+  position: relative;
+  width: 224px;
+  height: 126px;
+  margin: 0 auto 6px;
+}
+
+.rc-r3-arc-center {
+  position: absolute;
+  inset: auto 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.rc-r3-arc-score {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  line-height: 1;
+}
+
+.rc-r3-arc-score strong {
+  font-size: 40px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: #162c1c;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-r3-arc-score span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #6b786d;
+}
+
+.rc-r3-headline {
+  max-width: 440px;
+  margin: 10px auto 22px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #2f3e34;
+  font-weight: 550;
+}
+
+/* Signature 3 Fanned Tilted Pillar Cards */
+.rc-r3-pillars-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 18px;
+  margin: 0 auto 10px;
+}
+
+@keyframes rcR3CardInLeft {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-2deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4.5deg) translateY(4px) scale(1);
+  }
+}
+
+@keyframes rcR3CardInCenter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1.2deg) translateY(-2px) scale(1);
+  }
+}
+
+@keyframes rcR3CardInRight {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(2deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(3.8deg) translateY(5px) scale(1);
+  }
+}
+
+.rc-r3-pillar-card {
+  position: relative;
+  width: 176px;
+  min-height: 138px;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  border: 1px solid #e1e8db;
+  background: #ffffff;
+  color: #162c1c;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 34px rgba(22, 44, 28, 0.085);
+  opacity: 0;
+  animation-duration: 460ms;
+  animation-timing-function: var(--rc-ease-out);
+  animation-fill-mode: forwards;
+  transition: transform 200ms var(--rc-ease-out), box-shadow 200ms ease;
+}
+
+.rc-r3-pillar-card.is-left {
+  margin-right: -14px;
+  z-index: 3;
+  animation-name: rcR3CardInLeft;
+}
+
+.rc-r3-pillar-card.is-dark {
+  background: linear-gradient(145deg, #23422b 0%, #162c1c 100%);
+  border-color: #1c3623;
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(22, 44, 28, 0.24);
+}
+
+.rc-r3-pillar-card.is-center {
+  width: 182px;
+  min-height: 142px;
+  z-index: 2;
+  animation-name: rcR3CardInCenter;
+}
+
+.rc-r3-pillar-card.is-right {
+  margin-left: -14px;
+  z-index: 1;
+  animation-name: rcR3CardInRight;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rc-r3-pillar-card.is-left:hover {
+    transform: rotate(-3deg) translateY(-4px) scale(1.02);
+    z-index: 5;
+  }
+  .rc-r3-pillar-card.is-center:hover {
+    transform: rotate(0deg) translateY(-7px) scale(1.02);
+    z-index: 5;
+  }
+  .rc-r3-pillar-card.is-right:hover {
+    transform: rotate(2.5deg) translateY(-4px) scale(1.02);
+    z-index: 5;
+  }
+}
+
+.rc-r3-pillar-title {
+  display: flex;
+  flex-direction: column;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.rc-r3-pillar-score {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 10px 0 8px;
+  line-height: 1;
+}
+
+.rc-r3-pillar-score strong {
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-r3-pillar-score span {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.rc-r3-pillar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e6ece1;
+  overflow: hidden;
+}
+
+.rc-r3-pillar-card.is-dark .rc-r3-pillar-track {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.rc-r3-pillar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* 2-Column State Status Row */
+.rc-r3-states-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.rc-r3-state-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #dfe7d9;
+  box-shadow: 0 4px 12px rgba(22, 44, 28, 0.035);
+}
+
+.rc-r3-state-card span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #5b695d;
+  margin-bottom: 3px;
+}
+
+.rc-r3-state-card strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #162c1c;
+}
+
+/* Bottlenecks List */
+.rc-r3-bottlenecks {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.rc-r3-sec-title {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: #162c1c;
+}
+
+.rc-r3-bn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@keyframes rcR3FadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rc-r3-bn-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid #dfe7d9;
+  opacity: 0;
+  animation: rcR3FadeUp 380ms var(--rc-ease-out) forwards;
+}
+
+.rc-r3-bn-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #edf3e7;
+  border: 1px solid #dce6d4;
+  color: #23422b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rc-r3-bn-copy h3 {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #162c1c;
+  line-height: 1.25;
+}
+
+.rc-r3-bn-copy p {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.4;
+  color: #4a5a4e;
+}
+
+/* Primary Download & Rerun Actions */
+.rc-r3-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.rc-r3-pdf-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.rc-r3-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 215px;
+  padding: 12px 22px;
+  border-radius: 11px;
+  border: none;
+  background: #23422b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(35, 66, 43, 0.22);
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.rc-r3-btn-primary:hover:not(:disabled) {
+  background: #18301e;
+}
+
+.rc-r3-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.rc-r3-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rc-r3-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  border: 1.5px solid #cfdacc;
+  background: #ffffff;
+  color: #162c1c;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.rc-r3-btn-outline:hover:not(:disabled) {
+  background: #f2f6ee;
+  border-color: #496a51;
+}
+
+.rc-r3-rerun {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: #4d5a51;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.rc-r3-rerun:hover {
+  color: #162c1c;
+  background: #edf3e7;
+}
+
+/* Compact Preserved Trial & Live Sandbox Footer Strip */
+.rc-r3-trial-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e4ebde;
+}
+
+.rc-r3-trial-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #c96b4b;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none !important;
+  transition: background-color 150ms ease;
+}
+
+.rc-r3-trial-primary:hover {
+  background: #b55b3d;
+}
+
+.rc-r3-trial-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f5f8f1;
+  border: 1px solid #d5e0ce;
+  color: #162c1c !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.rc-r3-trial-secondary:hover {
+  background: #ebf2e4;
+  border-color: #496a51;
+}
+
+@media (max-width: 640px) {
+  .rc-report-v3 {
+    padding: 15px 14px 18px;
+    border-radius: 18px;
+  }
+
+  .rc-r3-top-label,
+  .rc-r3-top-div {
+    display: none;
+  }
+
+  .rc-r3-pillars-fan {
+    padding: 4px 0 14px;
+  }
+
+  .rc-r3-pillar-card {
+    width: 112px;
+    min-height: 116px;
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+
+  .rc-r3-pillar-card.is-left {
+    margin-right: -10px;
+  }
+
+  .rc-r3-pillar-card.is-center {
+    width: 118px;
+    min-height: 120px;
+  }
+
+  .rc-r3-pillar-card.is-right {
+    margin-left: -10px;
+  }
+
+  .rc-r3-pillar-title {
+    font-size: 12px;
+  }
+
+  .rc-r3-pillar-score strong {
+    font-size: 20px;
+  }
+
+  .rc-r3-pillar-score span {
+    font-size: 11px;
+  }
+
+  .rc-r3-states-grid,
+  .rc-r3-trial-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .rc-r3-pdf-row {
+    flex-direction: column;
+  }
+
+  .rc-r3-btn-primary,
+  .rc-r3-btn-outline {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-r3-pillar-card,
+  .rc-r3-bn-card {
+    animation: rcR3ReducedFade 200ms ease forwards;
+  }
+
+  .rc-r3-pillar-card.is-left {
+    transform: rotate(-4.5deg) translateY(4px);
+  }
+  .rc-r3-pillar-card.is-center {
+    transform: rotate(-1.2deg) translateY(-2px);
+  }
+  .rc-r3-pillar-card.is-right {
+    transform: rotate(3.8deg) translateY(5px);
+  }
+}
+
+@keyframes rcR3ReducedFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+

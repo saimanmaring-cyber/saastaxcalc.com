@@ -1,0 +1,142 @@
+[
+  {
+    "city": "Denver",
+    "county": "Denver",
+    "stateRate": 0.029,
+    "districtRate": 0.0625,
+    "totalRate": 0.0915
+  },
+  {
+    "city": "Boulder",
+    "county": "Boulder",
+    "stateRate": 0.029,
+    "districtRate": 0.06295,
+    "totalRate": 0.09195
+  },
+  {
+    "city": "Colorado Springs",
+    "county": "El Paso",
+    "stateRate": 0.029,
+    "districtRate": 0.053,
+    "totalRate": 0.082
+  },
+  {
+    "city": "Aurora",
+    "county": "Arapahoe / Adams / Douglas",
+    "stateRate": 0.029,
+    "districtRate": 0.051,
+    "totalRate": 0.08
+  },
+  {
+    "city": "Fort Collins",
+    "county": "Larimer",
+    "stateRate": 0.029,
+    "districtRate": 0.054,
+    "totalRate": 0.083
+  },
+  {
+    "city": "Lakewood",
+    "county": "Jefferson",
+    "stateRate": 0.029,
+    "districtRate": 0.046,
+    "totalRate": 0.075
+  },
+  {
+    "city": "Thornton",
+    "county": "Adams",
+    "stateRate": 0.029,
+    "districtRate": 0.056,
+    "totalRate": 0.085
+  },
+  {
+    "city": "Arvada",
+    "county": "Jefferson / Adams",
+    "stateRate": 0.029,
+    "districtRate": 0.0506,
+    "totalRate": 0.0796
+  },
+  {
+    "city": "Westminster",
+    "county": "Jefferson / Adams",
+    "stateRate": 0.029,
+    "districtRate": 0.0585,
+    "totalRate": 0.0875
+  },
+  {
+    "city": "Centennial",
+    "county": "Arapahoe",
+    "stateRate": 0.029,
+    "districtRate": 0.0385,
+    "totalRate": 0.0675
+  },
+  {
+    "city": "Pueblo",
+    "county": "Pueblo",
+    "stateRate": 0.029,
+    "districtRate": 0.047,
+    "totalRate": 0.076
+  },
+  {
+    "city": "Greeley",
+    "county": "Weld",
+    "stateRate": 0.029,
+    "districtRate": 0.0411,
+    "totalRate": 0.0701
+  },
+  {
+    "city": "Longmont",
+    "county": "Boulder",
+    "stateRate": 0.029,
+    "districtRate": 0.05965,
+    "totalRate": 0.08865
+  },
+  {
+    "city": "Loveland",
+    "county": "Larimer",
+    "stateRate": 0.029,
+    "districtRate": 0.0405,
+    "totalRate": 0.0695
+  },
+  {
+    "city": "Broomfield",
+    "county": "Broomfield",
+    "stateRate": 0.029,
+    "districtRate": 0.0525,
+    "totalRate": 0.0815
+  },
+  {
+    "city": "Castle Rock",
+    "county": "Douglas",
+    "stateRate": 0.029,
+    "districtRate": 0.052,
+    "totalRate": 0.081
+  },
+  {
+    "city": "Grand Junction",
+    "county": "Mesa",
+    "stateRate": 0.029,
+    "districtRate": 0.0576,
+    "totalRate": 0.0866
+  },
+  {
+    "city": "Littleton",
+    "county": "Arapahoe / Douglas / Jefferson",
+    "stateRate": 0.029,
+    "districtRate": 0.051,
+    "totalRate": 0.08
+  },
+  {
+    "city": "Vail",
+    "county": "Eagle",
+    "stateRate": 0.029,
+    "districtRate": 0.065,
+    "totalRate": 0.094
+  },
+  {
+    "city": "Aspen",
+    "county": "Pitkin",
+    "stateRate": 0.029,
+    "districtRate": 0.0745,
+    "totalRate": 0.1035
+  }
+]

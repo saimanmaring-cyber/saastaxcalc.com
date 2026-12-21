@@ -1,0 +1,497 @@
+[
+  {
+    "city": "Denver",
+    "county": "Denver",
+    "state_rate": 0.029,
+    "district_rate": 0.0625,
+    "total_rate": 0.0915,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City & County of Denver Local Home-Rule Tax (self-collected / SUTS)",
+        "rate": 0.0515,
+        "description": "Denver general fund, public safety, and municipal services"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Denver metro commuter rail, light rail, and bus transit network"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Denver Art Museum, Zoo, Botanic Gardens, and cultural facilities"
+      }
+    ]
+  },
+  {
+    "city": "Boulder",
+    "county": "Boulder",
+    "state_rate": 0.029,
+    "district_rate": 0.06145,
+    "total_rate": 0.09045,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Boulder Municipal Sales Tax (Home-Rule)",
+        "rate": 0.0386,
+        "description": "Boulder city services, parks, climate initiatives, and open space"
+      },
+      {
+        "name": "Boulder County Local Sales Tax",
+        "rate": 0.01185,
+        "description": "Countywide health services, transportation corridors, and open space"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional transit and bus rapid transit along US-36"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Scientific and cultural organization support"
+      }
+    ]
+  },
+  {
+    "city": "Colorado Springs",
+    "county": "El Paso",
+    "state_rate": 0.029,
+    "district_rate": 0.053,
+    "total_rate": 0.082,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Colorado Springs Sales Tax (Home-Rule)",
+        "rate": 0.0312,
+        "description": "Municipal public safety, fire protection, and park maintenance"
+      },
+      {
+        "name": "El Paso County Sales Tax",
+        "rate": 0.0123,
+        "description": "County roads, criminal justice, and public health services"
+      },
+      {
+        "name": "Pikes Peak Rural Transportation Authority (PPRTA)",
+        "rate": 0.0095,
+        "description": "Regional capital roadway projects, bridge maintenance, and transit"
+      }
+    ]
+  },
+  {
+    "city": "Aurora",
+    "county": "Arapahoe / Adams",
+    "state_rate": 0.029,
+    "district_rate": 0.0585,
+    "total_rate": 0.0875,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Aurora Municipal Sales Tax (Home-Rule)",
+        "rate": 0.0375,
+        "description": "Aurora municipal operations, police, fire, and street infrastructure"
+      },
+      {
+        "name": "County Sales Tax (Adams / Arapahoe)",
+        "rate": 0.01,
+        "description": "Countywide infrastructure, law enforcement, and human services"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional light rail (R Line) and local commuter transit"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Regional cultural, zoo, and scientific district funding"
+      }
+    ]
+  },
+  {
+    "city": "Fort Collins",
+    "county": "Larimer",
+    "state_rate": 0.029,
+    "district_rate": 0.0465,
+    "total_rate": 0.0755,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Fort Collins Municipal Sales Tax",
+        "rate": 0.0385,
+        "description": "Fort Collins city services, parks, fire, and street infrastructure"
+      },
+      {
+        "name": "Larimer County Local Sales Tax",
+        "rate": 0.008,
+        "description": "County criminal justice, open space, and behavioral health facilities"
+      }
+    ]
+  },
+  {
+    "city": "Lakewood",
+    "county": "Jefferson",
+    "state_rate": 0.029,
+    "district_rate": 0.046,
+    "total_rate": 0.075,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Lakewood Municipal Sales Tax",
+        "rate": 0.03,
+        "description": "Lakewood municipal operations, parks, and emergency services"
+      },
+      {
+        "name": "Jefferson County / Local Law Enforcement",
+        "rate": 0.005,
+        "description": "County services and public safety"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional light rail (W Line) and bus transit"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Regional scientific and cultural district funding"
+      }
+    ]
+  },
+  {
+    "city": "Thornton",
+    "county": "Adams",
+    "state_rate": 0.029,
+    "district_rate": 0.056,
+    "total_rate": 0.085,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Thornton Municipal Sales Tax",
+        "rate": 0.0375,
+        "description": "Thornton police, fire protection, and municipal capital projects"
+      },
+      {
+        "name": "Adams County Sales Tax",
+        "rate": 0.0075,
+        "description": "County transportation, open space, and social services"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional light rail (N Line) and commuter bus transit"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Regional cultural, zoo, and museum district support"
+      }
+    ]
+  },
+  {
+    "city": "Arvada",
+    "county": "Jefferson / Adams",
+    "state_rate": 0.029,
+    "district_rate": 0.0506,
+    "total_rate": 0.0796,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Arvada Municipal Sales Tax",
+        "rate": 0.0346,
+        "description": "Arvada municipal operations, street maintenance, and police services"
+      },
+      {
+        "name": "Jefferson / Adams County Sales Tax",
+        "rate": 0.005,
+        "description": "County health, transit, and human services"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional G Line commuter rail and local transit"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Regional scientific and cultural facilities funding"
+      }
+    ]
+  },
+  {
+    "city": "Westminster",
+    "county": "Adams / Jefferson",
+    "state_rate": 0.029,
+    "district_rate": 0.057,
+    "total_rate": 0.086,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Westminster Municipal Sales Tax",
+        "rate": 0.0385,
+        "description": "Westminster city services, fire protection, and park maintenance"
+      },
+      {
+        "name": "Adams / Jefferson County Sales Tax",
+        "rate": 0.0075,
+        "description": "County roadway improvements and human services"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional commuter rail (B Line) and US-36 transit"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Regional scientific and cultural facilities funding"
+      }
+    ]
+  },
+  {
+    "city": "Centennial",
+    "county": "Arapahoe",
+    "state_rate": 0.029,
+    "district_rate": 0.0385,
+    "total_rate": 0.0675,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Centennial Municipal Sales Tax",
+        "rate": 0.025,
+        "description": "Centennial public safety contract, road maintenance, and local services"
+      },
+      {
+        "name": "Arapahoe County Local Sales Tax",
+        "rate": 0.0025,
+        "description": "County law enforcement, open space, and county infrastructure"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional transit and light rail corridors"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Scientific and cultural organization funding"
+      }
+    ]
+  },
+  {
+    "city": "Pueblo",
+    "county": "Pueblo",
+    "state_rate": 0.029,
+    "district_rate": 0.045,
+    "total_rate": 0.074,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Pueblo Municipal Sales Tax",
+        "rate": 0.037,
+        "description": "Pueblo municipal public safety, police, fire, and street repairs"
+      },
+      {
+        "name": "Pueblo County Sales Tax",
+        "rate": 0.013,
+        "description": "County jail operations, courts, and regional infrastructure"
+      }
+    ]
+  },
+  {
+    "city": "Greeley",
+    "county": "Weld",
+    "state_rate": 0.029,
+    "district_rate": 0.041,
+    "total_rate": 0.07,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Greeley Municipal Sales Tax",
+        "rate": 0.0346,
+        "description": "Greeley public safety, fire, street maintenance, and municipal services"
+      },
+      {
+        "name": "Weld County Local Authority",
+        "rate": 0.0064,
+        "description": "County and regional emergency services"
+      }
+    ]
+  },
+  {
+    "city": "Longmont",
+    "county": "Boulder",
+    "state_rate": 0.029,
+    "district_rate": 0.0563,
+    "total_rate": 0.0853,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Longmont Municipal Sales Tax",
+        "rate": 0.0353,
+        "description": "Longmont municipal operations, police, fire, and street infrastructure"
+      },
+      {
+        "name": "Boulder County Local Sales Tax",
+        "rate": 0.01,
+        "description": "County open space, transit, and social health programs"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "Regional bus transit and future commuter rail corridor"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Scientific and cultural facilities district funding"
+      }
+    ]
+  },
+  {
+    "city": "Loveland",
+    "county": "Larimer",
+    "state_rate": 0.029,
+    "district_rate": 0.041,
+    "total_rate": 0.07,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City of Loveland Municipal Sales Tax",
+        "rate": 0.03,
+        "description": "Loveland city operations, fire, library, and park facilities"
+      },
+      {
+        "name": "Larimer County Local Sales Tax",
+        "rate": 0.008,
+        "description": "Larimer County justice center, open space, and behavioral health"
+      }
+    ]
+  },
+  {
+    "city": "Broomfield",
+    "county": "Broomfield",
+    "state_rate": 0.029,
+    "district_rate": 0.0525,
+    "total_rate": 0.0815,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "City and County of Broomfield Local Tax",
+        "rate": 0.0415,
+        "description": "Broomfield combined municipal and county operations"
+      },
+      {
+        "name": "Regional Transportation District (RTD)",
+        "rate": 0.01,
+        "description": "US-36 transit corridor and commuter bus lines"
+      },
+      {
+        "name": "Scientific & Cultural Facilities District (SCFD)",
+        "rate": 0.001,
+        "description": "Scientific and cultural organization funding"
+      }
+    ]
+  },
+  {
+    "city": "Castle Rock",
+    "county": "Douglas",
+    "state_rate": 0.029,
+    "district_rate": 0.05,
+    "total_rate": 0.079,
+    "home_rule": true,
+    "suts_participating": true,
+    "suts_portal_url": "https://tax.colorado.gov/SUTS",
+    "statute": "Colorado HB 26-1223 (Prewritten Software & Digital Goods)",
+    "effective_date": "2027-01-01",
+    "negotiated_license_exemption_eligible": true,
+    "district_breakdown": [
+      {
+        "name": "Town of Castle Rock Municipal Sales Tax",
+        "rate": 0.04,
+        "description": "Castle Rock public safety, fire protection, and municipal infrastructure"
+      },
+      {
+        "name": "Douglas County Local Sales Tax",
+        "rate": 0.01,
+        "description": "Douglas County roads, parks, and law enforcement"
+      }
+    ]
+  }
+]
