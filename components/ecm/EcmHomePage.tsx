@@ -785,7 +785,7 @@ export default function EcmHomePage() {
               </p>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-              <Link href="/contact/" className="stc-topo-pill-dark stc-cta-btn">
+              <Link href="/managed-intake/?service=managed" className="stc-topo-pill-dark stc-cta-btn">
                 Request Managed Cleanup <ArrowRight size={14} />
               </Link>
               <Link href="/pricing/#managed" className="stc-topo-pill-light stc-cta-btn">
