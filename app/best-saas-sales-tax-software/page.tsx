@@ -1015,7 +1015,11 @@ export default function BestSoftwarePage() {
               registered in 15+ low-volume US states. Because pricing scales
               monthly with every state or country you add, per-filing platforms
               (Kintsugi or Numeral) cost substantially less when your state
-              count grows faster than your ARR.
+              count grows faster than your ARR. Read our{" "}
+              <Link href="/blog/anrok-vs-stripe-tax/">
+                Anrok vs Stripe Tax cost breakdown for 2027
+              </Link>{" "}
+              for side-by-side $1M, $2M, and $3M ARR math.
             </p>
 
             <div className="st-tool-pros-cons">

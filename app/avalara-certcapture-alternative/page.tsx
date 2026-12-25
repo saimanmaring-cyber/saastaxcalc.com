@@ -518,7 +518,11 @@ export default function AvalaraCertCaptureAlternativePage() {
           <p className="avc-note-link">
             Still comparing full tax calculation and filing engines? See our comparison
             of the <Link href="/best-saas-sales-tax-software/">Best SaaS Sales Tax Software for 2027</Link>,
-            or read our{" "}
+            check{" "}
+            <Link href="/blog/anrok-vs-stripe-tax/">
+              Anrok vs Stripe Tax all-in pricing at $1M to $3M ARR
+            </Link>
+            , or read our{" "}
             <Link href="/blog/florida-dr-13-annual-resale-certificate-2027/">
               Florida 2027 Annual Resale Certificate (Form DR-13) Guide
             </Link>{" "}

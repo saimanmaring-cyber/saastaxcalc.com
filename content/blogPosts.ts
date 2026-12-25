@@ -530,6 +530,12 @@ id: "seven-states-that-trip-up-founders",
           "To send a tax-free or apportioned invoice to a California customer, retain the right valid document within the applicable deadline: a signed CDTFA-230 (California Resale Certificate) for resellers, a signed Use Tax Direct Payment Exemption Certificate for $5M+ direct-pay buyers, or an MPU certificate with supporting records under Emergency Reg. 1600.2.",
           "Split prewritten SaaS SKUs from qualifying custom computer software and statutory digital infrastructure (IaaS/PaaS) on both order forms and invoices so exempt work isn't dragged into the taxable base. You can collect, validate, and track exemption certificates in SaaS Tax Calc's Exemption Certificate Manager (14-day free trial, from $29/mo).",
         ],
+        quickLinks: [
+          {
+            label: "Compare Anrok vs Stripe Tax filing costs for 2027",
+            href: "/blog/anrok-vs-stripe-tax/",
+          },
+        ],
       },
       {
         id: "36-day-checklist",
@@ -933,6 +939,414 @@ id: "seven-states-that-trip-up-founders",
       {
         label: "Stripe Support — Tax Exemption Certificate Management",
         url: "https://support.stripe.com/questions/tax-exemption-certificate-management",
+      },
+    ],
+  },
+  {
+    slug: "anrok-vs-stripe-tax",
+    title: "Anrok vs Stripe Tax (2027): Real All-In Cost at $1M, $2M, and $3M ARR",
+    metaTitle: "Anrok vs Stripe Tax (2027): Real Cost at $1M-$3M ARR",
+    description:
+      "Compare Anrok vs Stripe Tax pricing, filing caps, and exemption certificates for 2027. Real cost math at $1M, $2M, and $3M ARR plus CA SB 122 & CO rules.",
+    category: "Billing & Compliance",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    publicationStatus: "published",
+    breadcrumbLabel: "Anrok vs Stripe Tax (2027)",
+    panelTitle: "Anrok vs Stripe Tax (2027) Cost Breakdown",
+    faqHeading: "Frequently Asked Questions",
+    readTime: "9 min read",
+    heroStats: [
+      { label: "Anrok Starter", value: "$100 / market / mo" },
+      { label: "Stripe Complete", value: "4 or 12 filings / yr" },
+      { label: "CA & CO Effective", value: "Jan 1, 2027" },
+    ],
+    quickSummary: [
+      "Stripe Tax costs less when you only need tax calculation in 1 to 3 states or send a small number of high-value invoices through a custom API.",
+      "Anrok Starter ($100 per registered market per month) costs more up front, but bundles automated filing, remittance, and exemption certificate storage in one price.",
+      "California SB 122 and Colorado HB 26-1223 start January 1, 2027. They push many $1M to $3M ARR SaaS teams past Stripe Tax Complete's 4- or 12-return annual limits, where Anrok or a separate certificate tool starts to pay off.",
+    ],
+    sections: [
+      {
+        id: "who-should-pick-which",
+        heading: "Which tool fits a $1M to $3M ARR SaaS company?",
+        paragraphs: [
+          "Two numbers decide this comparison: how many states you file in, and how many invoices you send each year.",
+          "Sticker prices rarely match the final bill. A calculation fee that looks cheap at checkout can grow fast once filing fees, extra tax returns, and manual certificate chasing add up.",
+          "Disclosure: SaaSTaxCalc.com publishes this guide. We sell standalone exemption certificate software ($29 to $149/mo) that works alongside Stripe Tax with no auto-sync. Every vendor rate and state rule below comes from official documentation checked December 25, 2026.",
+        ],
+        bullets: [
+          "Best for early-stage SaaS on Stripe Billing (1 to 3 registered states): Stripe Tax Basic or Stripe Tax Complete ($90/mo). You can turn it on inside Stripe with no new billing tool.",
+          "Best for multi-state B2B SaaS (5 to 15+ registered states) that wants hands-off filing: Anrok Starter ($100 per market per month). One flat fee per jurisdiction covers calculation, filing, remittance, and certificate management.",
+          "Best for Stripe Tax users who only need organized B2B exemption certificates: Stripe Tax plus SaaSTaxCalc.com ECM ($29 to $149/mo). You keep low Stripe calculation costs and store forms like CDTFA-230, DR-13, 01-339, ST-120, and DR 5002 in one portal (no auto-sync with Stripe Tax).",
+        ],
+        quickLinks: [
+          {
+            label: "Run the free 2027 CA SaaS Sales Tax Calculator",
+            href: "/california-saas-sales-tax-calculator/",
+          },
+          {
+            label: "See SaaSTaxCalc.com pricing ($29-$149/mo)",
+            href: "/pricing/",
+          },
+        ],
+      },
+      {
+        id: "side-by-side-comparison",
+        heading: "Anrok vs Stripe Tax: How do they compare side by side?",
+        paragraphs: [
+          "These features reflect published Stripe and Anrok documentation verified on December 25, 2026.",
+        ],
+        table: {
+          headers: ["Feature", "Stripe Tax Basic", "Stripe Tax Complete", "Anrok Starter"],
+          rows: [
+            [
+              "Pricing model",
+              "0.5% no-code or $0.50/tx API (registered states only)",
+              "Annual plan billed monthly ($90/mo and $430/mo tiers verified)",
+              "$100 per registered market per month",
+            ],
+            [
+              "Free monitoring tier",
+              "Nexus threshold monitoring inside Stripe",
+              "Nexus threshold monitoring inside Stripe",
+              "Free plan (25,000 past tx, 1,000 new/mo, import-only)",
+            ],
+            [
+              "Real-time tax calculation",
+              "Yes",
+              "Yes",
+              "Yes",
+            ],
+            [
+              "Automated US state filings",
+              "No (manual export or paid partner)",
+              "Yes via TaxJar (4 filings/yr on $90/mo; 12/yr on $430/mo)",
+              "Yes, included per registered market",
+            ],
+            [
+              "Automated international filings",
+              "No",
+              "Yes via Taxually in supported regions",
+              "Yes, counted as registered markets (such as EU OSS)",
+            ],
+            [
+              "Billing systems supported",
+              "Stripe natively; other processors via API",
+              "Stripe natively; other processors via API",
+              "Stripe, Chargebee, Recurly, QuickBooks, Xero, NetSuite, and more",
+            ],
+            [
+              "B2B exemption certificates",
+              "Global/state exempt flags only by default (Tax Certificates API in private preview; partner apps like EXEMPTAX)",
+              "Same as Tax Basic",
+              "Built-in collection, validation, and tracking",
+            ],
+            [
+              "US bank account for filing",
+              "Not applicable",
+              "Yes (required by TaxJar for US remittance)",
+              "Handled during onboarding",
+            ],
+          ],
+        },
+        callout: {
+          label: "Watch Stripe's filing count",
+          tone: "warning",
+          text: "On Stripe Tax Complete, one filing credit covers one return for one filing period. A single state on a monthly schedule uses all 12 annual credits on the $430/mo tier.",
+        },
+      },
+      {
+        id: "pricing-models",
+        heading: "How does Anrok pricing work compared with Stripe Tax?",
+        paragraphs: [
+          "Anrok bills by registered market. Stripe Tax bills by transaction volume, revenue percentage, or annual filing-credit tiers. Knowing which lever grows faster for your company helps prevent surprise bills in Q4.",
+        ],
+        examples: [
+          {
+            title: "Anrok Starter ($100/market/mo)",
+            lines: [
+              "One market equals one registered filing jurisdiction (for example, one US state, Canada GST/HST, or EU OSS).",
+              "Covers monitoring, calculation, filing, remittance, physical nexus tracking, and certificate management.",
+              "Unusually high transaction volume can trigger extra third-party data fees or a quoted Custom plan.",
+              "Free monitoring plan imports 25,000 historical transactions and 1,000 new/mo (no calculation or filing).",
+            ],
+            result: "$1,200/yr per registered market",
+          },
+          {
+            title: "Stripe Tax Basic (pay-as-you-go)",
+            lines: [
+              "No-code billing: 0.5% per transaction in jurisdictions where you are registered to collect tax.",
+              "Custom API: $0.50 per transaction in registered jurisdictions (includes 10 calculation calls; $0.05 each extra).",
+              "Works inside Stripe Checkout, Billing, Invoicing, and Payment Links.",
+              "Automated filings are not included; export data manually or hire a CPA/partner.",
+            ],
+            result: "Calculation only (0 filings included)",
+          },
+          {
+            title: "Stripe Tax Complete (verified tiers)",
+            lines: [
+              "$90/mo billed annually: 200 tx/mo ($0.50 overage), 2,000 calc calls/mo ($0.05 extra), 2 registrations/yr, 4 filings/yr.",
+              "$430/mo billed annually: 1,000 tx/mo, 10,000 calc calls/mo, 4 registrations/yr, 12 filings/yr.",
+              "US filing runs through TaxJar across 46 jurisdictions (45 states plus Washington, D.C.) and requires a US bank account.",
+              "International filing runs through Taxually in supported countries. Higher tiers exist; confirm quotes directly on stripe.com/tax/pricing.",
+            ],
+            result: "Starts at $1,080/yr or $5,160/yr",
+          },
+        ],
+      },
+      {
+        id: "arr-cost-math",
+        heading: "What does a $1M, $2M, or $3M ARR SaaS company pay per year?",
+        paragraphs: [
+          "The table below uses published vendor rates only. Because every company has a different mix of taxable states, Stripe Tax Basic (0.5% no-code) shows a range from 50% to 100% of ARR in registered states.",
+          "Assumptions used for illustration (not vendor quotes): quarterly states file 4 returns a year, and monthly states file 12 returns a year. Any filing shortfall means buying a higher Stripe Tax Complete tier, extra filing credits, or separate CPA help.",
+        ],
+        table: {
+          headers: [
+            "Scenario (illustrative)",
+            "Annual filings",
+            "Stripe Tax Basic (0.5% no-code)",
+            "Stripe Tax Complete (baseline tiers)",
+            "Anrok Starter ($100/market/mo)",
+          ],
+          rows: [
+            [
+              "$1M ARR, 5 states (all quarterly)",
+              "20 / yr",
+              "$2,500 (50% reg) to $5,000 (100% reg) + 20 filings",
+              "$90/mo ($1,080/yr): 16 filings short; $430/mo ($5,160/yr): 8 filings short",
+              "$6,000 / yr (all 20 filings + ECM included)",
+            ],
+            [
+              "$2M ARR, 8 states (6 quarterly + 2 monthly)",
+              "48 / yr",
+              "$5,000 (50% reg) to $10,000 (100% reg) + 48 filings",
+              "$430/mo ($5,160/yr): 36 filings short",
+              "$9,600 / yr (all 48 filings + ECM included)",
+            ],
+            [
+              "$3M ARR, 12 states (8 quarterly + 4 monthly)",
+              "80 / yr",
+              "$7,500 (50% reg) to $15,000 (100% reg) + 80 filings",
+              "$430/mo ($5,160/yr): 68 filings short",
+              "$14,400 / yr (all 80 filings + ECM included)",
+            ],
+          ],
+        },
+        callout: {
+          label: "Compare apples to apples",
+          tone: "tip",
+          text: "Stripe Tax Basic charges 0.5% only in states where you are registered to collect tax. Always add your filing cost for those 20 to 80 returns before comparing it against Anrok Starter.",
+        },
+      },
+      {
+        id: "invoice-count-math",
+        heading: "Why invoice count changes your Stripe Tax bill",
+        paragraphs: [
+          "Stripe's 0.5% no-code rate and $0.50 API rate produce very different bills depending on your average contract value (ACV).",
+          "Take a $2M ARR B2B SaaS company selling all revenue inside registered states:",
+        ],
+        examples: [
+          {
+            title: "Enterprise annual ($20,000 ACV, 100 invoices/yr)",
+            lines: [
+              "Stripe no-code (0.5% of $2M): $10,000/yr, with 0 filings included.",
+              "Stripe custom API ($0.50 x 100 invoices): $50/yr in base transaction fees (up to 10 calc API calls per invoice).",
+            ],
+            result: "$9,950/yr gap if you have engineering time for the API",
+          },
+          {
+            title: "Self-serve monthly ($29/mo, ~68,966 charges/yr)",
+            lines: [
+              "Stripe no-code (0.5% of $2M): $10,000/yr, with 0 filings included.",
+              "Stripe custom API ($0.50 x 68,966 charges): ~$34,483/yr before extra calc calls.",
+            ],
+            result: "No-code 0.5% beats the $0.50 API rate by ~$24,483/yr",
+          },
+        ],
+        quickLinks: [
+          {
+            label: "Take the free 2027 SaaS Tax Readiness Check",
+            href: "/readiness-check/",
+          },
+        ],
+      },
+      {
+        id: "jan-2027-state-laws",
+        heading: "Why January 1, 2027 laws shift the break-even point",
+        paragraphs: [
+          "Even if you stayed under filing caps in 2026, two new SaaS sales tax laws start January 1, 2027. Both push more B2B software companies into registration, filings, and exemption certificate tracking.",
+          "California SB 122 (Stats. 2026, Ch. 23) expands sales and use tax to qualifying digital products and remote-access prewritten SaaS starting January 1, 2027, per CDTFA guidance. Custom software, statutory digital infrastructure (IaaS/PaaS), streaming media, and digital books stay excluded. When aggregate qualifying digital-product sales to the same buyer exceed $5,000,000 in 2027, the buyer is responsible for use tax on the threshold-crossing transaction (when statutory conditions are met) and must give the seller a Use Tax Direct Payment Exemption Certificate.",
+          "Colorado HB 26-1223 expands state sales and use tax to computer software delivered by any means, including SaaS, starting January 1, 2027, per the Colorado Department of Revenue. Custom software and individually negotiated, bilaterally signed written license agreements stay exempt; standard click-through agreements do not. Home-rule cities in Colorado still run their own local rules.",
+        ],
+        callout: {
+          label: "Watch for stale vendor pages",
+          tone: "warning",
+          text: "Some tax vendor pages still describe California as non-taxable for SaaS. Check CDTFA's approved SB 122 emergency regulations and Colorado DOR notices before locking your 2027 forecast.",
+        },
+        quickLinks: [
+          {
+            label: "California SB 122 (2027) guide",
+            href: "/blog/california-sb-122-saas-sales-tax-2027/",
+          },
+          {
+            label: "CA $5M Direct-Pay checker",
+            href: "/california-sb-122-5m-direct-pay/",
+          },
+          {
+            label: "Colorado SaaS tax calculator",
+            href: "/colorado-saas-sales-tax-calculator/",
+          },
+          {
+            label: "CO negotiated license checker",
+            href: "/colorado-negotiated-license-exemption/",
+          },
+        ],
+      },
+      {
+        id: "exemption-certificates",
+        heading: "How do Stripe Tax and Anrok handle B2B exemption certificates?",
+        paragraphs: [
+          "Exempt B2B customers (resellers, nonprofits, government buyers, and out-of-state users) create spreadsheet risk fast if you do not collect valid forms before invoicing.",
+          "Stripe Tax lets you flag customers globally (none, exempt, or reverse) or by jurisdiction. By default, it does not collect or verify signed PDF certificates; Stripe offers a private-preview Tax Certificates API (attaching a PDF for storage without validating its contents) and Marketplace partner apps such as EXEMPTAX. Anrok bundles certificate collection, validation, and tracking inside its per-market fee.",
+          "If you stay on Stripe Tax, SaaSTaxCalc.com ECM is a standalone option: Starter is $29/mo (up to 100 active certificates, 2 seats), Growth is $79/mo (up to 500, 5 seats), and CPA/Firm is $149/mo (unlimited certificates and seats), each with a 14-day free trial. SaaSTaxCalc.com works alongside Stripe Tax with no auto-sync, so you still toggle each customer's exempt status in Stripe after approving their signed PDF.",
+          "Do not treat a resale certificate as a blanket B2B exemption. Resale only covers buyers purchasing your software to resell it:",
+        ],
+        table: {
+          headers: ["State & Form", "Exact Legal Scope", "Can a regular B2B end-user SaaS buyer use it?"],
+          rows: [
+            [
+              "California CDTFA-230",
+              "General Resale Certificate",
+              "No, only if reselling or relicensing software downstream",
+            ],
+            [
+              "California CDTFA-230-DPO",
+              "Digital Products Out-of-State Use Exemption (Emergency Reg. 1600.3, SB 122)",
+              "Yes, strictly if used solely outside California or in interstate/foreign commerce",
+            ],
+            [
+              "Texas 01-339",
+              "Dual form: front is Resale (11-digit TX permit); back is Exemption (e.g. 501(c)(3), govt)",
+              "Resale: No. Qualifying entity exemption on the back: Yes",
+            ],
+            [
+              "New York ST-120",
+              "Resale Certificate only (nonprofits use ST-119.1; exempt uses use ST-121)",
+              "No, only for resale",
+            ],
+            [
+              "Colorado DR 5002",
+              "Wholesale or Entity Sales Tax Exemption",
+              "Resale: No. Qualifying entities (such as 501(c)(3) or govt): Yes",
+            ],
+            [
+              "Florida DR-13",
+              "Annual Resale Certificate (expires Dec 31 each year)",
+              "Cloud SaaS is generally exempt in FL; DR-13 covers resale or re-rental of taxable items",
+            ],
+          ],
+        },
+        quickLinks: [
+          {
+            label: "Florida 2027 DR-13 renewal guide",
+            href: "/blog/florida-dr-13-annual-resale-certificate-2027/",
+          },
+          {
+            label: "Best SaaS sales tax software (2027)",
+            href: "/best-saas-sales-tax-software/",
+          },
+        ],
+      },
+      {
+        id: "final-decision-checklist",
+        heading: "Which setup wins at each stage?",
+        paragraphs: [
+          "Match your tax tool to your billing stack and registered state count rather than buying the biggest brand name.",
+        ],
+        bullets: [
+          "Stay on Stripe Tax Basic if you bill strictly in Stripe, file in fewer than 3 US states, and your accountant already handles quarterly returns.",
+          "Pick Stripe Tax Complete ($90/mo) if you have 1 to 2 registered states, stay under 200 transactions a month, and want TaxJar or Taxually filing inside Stripe.",
+          "Pick Anrok Starter ($100 per market per month) if you file in 5 to 15+ states or international VAT markets, bill across multiple tools (Stripe plus Chargebee or NetSuite), and want calculation, filing, remittance, and certificates on one bill.",
+          "Pair Stripe Tax with SaaSTaxCalc.com ECM ($29 to $149/mo) if you want low-cost certificate collection and Audit ZIP exports without paying enterprise ECM fees or replacing Stripe Tax. Remember there is no auto-sync with Stripe Tax. If you have a certificate backlog before CA and CO rules start, we also offer a $299 one-time Audit-Risk Scan and a $399/mo Managed Certificate Service.",
+        ],
+        quickLinks: [
+          {
+            label: "Compare against Avalara CertCapture",
+            href: "/avalara-certcapture-alternative/",
+          },
+          {
+            label: "Start a 14-day free trial ($0 today)",
+            href: "/pricing/",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Anrok the right fit for a SaaS company doing $2M in annual revenue?",
+        a: "Usually yes if you are registered in 5 or more states (or selling globally) and want automated filing plus exemption certificates in one place. At 8 registered states, Anrok Starter costs $9,600/year ($800/month), compared with Stripe Tax Basic's $5,000 to $10,000/year calculation fee plus separate filing costs for 48 returns. If you only file in 1 to 3 states and bill solely through Stripe, Stripe Tax Complete or Basic plus a CPA is normally cheaper.",
+      },
+      {
+        q: "What does a $3M ARR SaaS company pay per year for sales tax software?",
+        a: "In an illustrative 12-state setup (8 quarterly and 4 monthly, totaling 80 filings a year), Anrok Starter runs $14,400/year assuming you stay within standard Starter transaction limits. Stripe Tax Basic (0.5% no-code) runs $7,500 to $15,000/year for calculation alone at 50% to 100% registered revenue, before filing fees for 80 returns. Confirm custom high-volume quotes directly with both vendors.",
+      },
+      {
+        q: "Does Stripe Tax automatically file sales tax returns in the US?",
+        a: "Not on Stripe Tax Basic. Automated US filing requires Stripe Tax Complete, which uses TaxJar to file in 46 US jurisdictions (45 states with a state sales tax plus Washington, D.C.) and requires a US bank account for remittance. The $90/mo entry tier includes 4 filings per year.",
+      },
+      {
+        q: "Does Stripe Tax store and verify B2B exemption certificates?",
+        a: "Not by default. Stripe Tax tracks exempt flags, and its private-preview Tax Certificates API links PDFs for storage without validating their contents. You can also use a Marketplace partner app such as EXEMPTAX, or run a standalone tool like SaaSTaxCalc.com alongside Stripe Tax with no auto-sync.",
+      },
+      {
+        q: "Can Anrok and Stripe Tax run at the same time?",
+        a: "No, do not double-calculate tax on the same transactions. Both tools act as your tax calculation engine inside Stripe. If you switch to Anrok, turn off duplicate Stripe Tax calculations. By contrast, a standalone exemption certificate manager like SaaSTaxCalc.com runs alongside Stripe Tax with no auto-sync.",
+      },
+    ],
+    disclaimer:
+      "This guide is for educational comparison only and is not tax or legal advice. Sales tax nexus and filing frequency depend on your actual sales footprint, employee locations, and contracts; confirm your obligations with a licensed CPA or state tax agency. Published vendor prices can change without notice. Anrok pricing was checked via search-indexed official anrok.com/pricing text (direct automated fetch was blocked by Cloudflare); verify current Starter transaction limits directly with Anrok before signing.",
+    sources: [
+      {
+        label: "Stripe Tax Pricing (Basic & Complete)",
+        url: "https://stripe.com/tax/pricing",
+      },
+      {
+        label: "Stripe Docs — Filing & TaxJar Requirements",
+        url: "https://docs.stripe.com/tax/filing",
+      },
+      {
+        label: "Stripe Docs — Tax Exemptions",
+        url: "https://docs.stripe.com/tax/exemptions",
+      },
+      {
+        label: "Anrok Pricing (Free, Starter, Custom)",
+        url: "https://anrok.com/pricing",
+      },
+      {
+        label: "CDTFA — Approved Digital Product Regulations (SB 122)",
+        url: "https://cdtfa.ca.gov/taxes-and-fees/digital-products-emergency.htm",
+      },
+      {
+        label: "CDTFA — Emergency Reg. 1600.1 ($5M Direct-Pay)",
+        url: "https://cdtfa.ca.gov/taxes-and-fees/Reg1600-1-Final-Emerg-Text.pdf",
+      },
+      {
+        label: "Colorado DOR — Computer Software (HB 26-1223)",
+        url: "https://tax.colorado.gov/sales-use-tax-topics-computer-software",
+      },
+      {
+        label: "Texas Comptroller — Data Processing & Rule 3.330",
+        url: "https://comptroller.texas.gov/taxes/publications/96-259.php",
+      },
+      {
+        label: "Florida DOR — Annual Resale Certificate (DR-13)",
+        url: "https://floridarevenue.com/taxes/taxesfees/pages/annual_resale_certificate_sut.aspx",
+      },
+      {
+        label: "SaaSTaxCalc.com Pricing",
+        url: "https://saastaxcalc.com/pricing/",
       },
     ],
   },

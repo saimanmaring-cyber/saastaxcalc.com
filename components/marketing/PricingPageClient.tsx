@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { PRICING_FAQS } from "@/lib/ecm/ecmPricingFaqs";
 import {
   ArrowDown,
@@ -576,7 +577,13 @@ export function PricingPageClient() {
         <section id="faq" className="stc-pr-faq" aria-label="Frequently asked questions">
           <div className="stc-pr-faq-intro">
             <h2>Frequently asked questions</h2>
-            <p>Quick answers to common pricing and trial questions.</p>
+            <p>
+              Quick answers to common pricing and trial questions. Comparing full
+              tax engines?{" "}
+              <Link href="/blog/anrok-vs-stripe-tax/" style={{ textDecoration: "underline" }}>
+                See how standalone ECM pairs with Stripe Tax vs Anrok.
+              </Link>
+            </p>
           </div>
           <div className="stc-pr-faq-list">
             {PRICING_FAQS.map((item, idx) => {
