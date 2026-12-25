@@ -360,14 +360,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px 20px;
+  gap: 8px 14px;
   margin: auto 0;
 }
 
 .ecm-ov-donut-wrap {
   position: relative;
-  width: 128px;
-  height: 128px;
+  width: 102px;
+  height: 102px;
   flex-shrink: 0;
 }
 
@@ -388,15 +388,15 @@
 }
 
 .ecm-ov-donut-pct {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.05;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
 
 .ecm-ov-donut-sub {
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 500;
   color: #c7d7cc;
   margin-top: 2px;
@@ -405,9 +405,10 @@
 .ecm-ov-health-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  flex: 1 1 178px;
+  gap: 2px;
+  flex: 1 1 168px;
   min-width: 0;
+  max-width: 224px;
   width: 100%;
 }
 
@@ -415,12 +416,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 6px 6px;
-  border-radius: 8px;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 6px;
   border: none;
   background: transparent;
-  font-size: 12.5px;
+  font-size: 12px;
+  line-height: 1.25;
   color: #f4f7f4;
   cursor: pointer;
   width: 100%;
@@ -441,15 +443,15 @@
 .ecm-ov-health-left {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   font-weight: 550;
   min-width: 0;
   white-space: nowrap;
 }
 
 .ecm-ov-swatch {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   flex-shrink: 0;
 }
@@ -461,7 +463,7 @@
 
 .ecm-ov-health-right {
   font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #ffffff;
   white-space: nowrap;
@@ -471,7 +473,7 @@
 .ecm-ov-health-card .ecm-ov-pct {
   color: #c7d7cc;
   font-weight: 500;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 /* State Nexus Map Card */
