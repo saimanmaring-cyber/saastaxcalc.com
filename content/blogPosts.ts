@@ -83,7 +83,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "State-by-State SaaS Tax",
     publishedAt: "2026-11-19",
     updatedAt: "2026-12-14",
-    publicationStatus: "draft",
+    publicationStatus: "published",
     readTime: "12 min read",
     quickSummary: [
       "Many states tax some SaaS. California and Colorado expand state taxation of qualifying software on January 1, 2027; exclusions and local rules still matter.",

@@ -123,6 +123,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/stripe-tax-exemption-certificates",
+        destination: "/best-saas-sales-tax-software/",
+        statusCode: 301,
+      },
+      {
+        source: "/stripe-tax-exemption-certificates/",
+        destination: "/best-saas-sales-tax-software/",
+        statusCode: 301,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host" as const, value: "www.saastaxcalc.com" }],
         destination: "https://saastaxcalc.com/:path*",
