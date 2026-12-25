@@ -27,6 +27,7 @@ const contents: PolicyNavItem[] = [
 export default function TermsOfServicePage() {
   return (
     <PolicyPageLayout
+      canonicalPath="/terms/"
       title="Terms of Service"
       description="These terms explain what SaaSTaxCalc provides, what workspace owners are responsible for, and how trial and paid access work. Please read them before using the tools or creating an ECM account."
       effectiveDate="December 14, 2026"

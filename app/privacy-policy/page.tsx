@@ -29,6 +29,7 @@ const contents: PolicyNavItem[] = [
 export default function PrivacyPolicyPage() {
   return (
     <PolicyPageLayout
+      canonicalPath="/privacy-policy/"
       title="Privacy Policy"
       description="A practical explanation of the information SaaSTaxCalc handles, where it goes, and the choices available to you when you use our calculators, forms, and certificate workspace."
       effectiveDate="December 14, 2026"

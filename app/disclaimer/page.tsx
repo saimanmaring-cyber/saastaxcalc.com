@@ -27,6 +27,7 @@ const contents: PolicyNavItem[] = [
 export default function DisclaimerPage() {
   return (
     <PolicyPageLayout
+      canonicalPath="/disclaimer/"
       title="Tax, Legal & Affiliate Disclaimer"
       description="How to read our tax tools, state-law guides, and software comparisons—and what to verify before making a tax or legal decision."
       effectiveDate="December 14, 2026"

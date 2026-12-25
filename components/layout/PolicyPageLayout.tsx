@@ -1,6 +1,13 @@
 import Link from "next/link";
 import BrandPageShell from "@/components/layout/BrandPageShell";
 import "@/components/layout/PolicyPages.css";
+import {
+  breadcrumbNode,
+  jsonLdScript,
+  organizationNode,
+  webPageNode,
+  webSiteNode,
+} from "@/lib/shared/seo";
 
 export interface PolicyNavItem {
   id: string;
@@ -9,6 +16,7 @@ export interface PolicyNavItem {
 
 export function PolicyPageLayout({
   eyebrow = "SAASTAXCALC / POLICIES",
+  canonicalPath,
   title,
   description,
   effectiveDate,
@@ -17,6 +25,7 @@ export function PolicyPageLayout({
   children,
 }: {
   eyebrow?: string;
+  canonicalPath?: string;
   title: string;
   description: string;
   effectiveDate?: string;
@@ -24,8 +33,26 @@ export function PolicyPageLayout({
   contents: PolicyNavItem[];
   children: React.ReactNode;
 }) {
+  const jsonLd = canonicalPath
+    ? jsonLdScript([
+        organizationNode,
+        webSiteNode,
+        webPageNode({ path: canonicalPath, title, description }),
+        breadcrumbNode([
+          { name: "Home", path: "/" },
+          { name: title, path: canonicalPath },
+        ]),
+      ])
+    : null;
+
   return (
     <BrandPageShell wide eyebrow={eyebrow}>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd }}
+        />
+      )}
       <header className="policy-hero">
         <div className="policy-hero-copy">
           <p className="policy-overline">Clear terms for the tools you use</p>

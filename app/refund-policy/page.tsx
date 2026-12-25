@@ -25,6 +25,7 @@ const contents: PolicyNavItem[] = [
 export default function RefundPolicyPage() {
   return (
     <PolicyPageLayout
+      canonicalPath="/refund-policy/"
       title="Refund & Cancellation Policy"
       description="The trial is free to start. Paid billing begins only after you choose a plan in checkout. Here is how renewal, cancellation, and refund requests work once a subscription is active."
       effectiveDate="December 14, 2026"

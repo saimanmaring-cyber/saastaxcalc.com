@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BrandPageShell from "@/components/layout/BrandPageShell";
 import { getPublishedBlogPosts } from "@/content/blogPosts";
+import {
+  SITE_URL,
+  breadcrumbNode,
+  jsonLdScript,
+  organizationNode,
+  webPageNode,
+  webSiteNode,
+} from "@/lib/shared/seo";
 
 export const metadata: Metadata = {
   title: "SaaS Sales Tax Blog (2027) — State Guides, Nexus Updates & Compliance",
@@ -15,8 +23,39 @@ export const metadata: Metadata = {
 export default function BlogIndexPage() {
   const posts = getPublishedBlogPosts().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
+  const blogJsonLd = jsonLdScript([
+    organizationNode,
+    webSiteNode,
+    {
+      ...webPageNode({
+        path: "/blog/",
+        title: "SaaS Sales Tax Blog & Research",
+        description:
+          "State-by-state SaaS taxability guides, rate updates, and exemption certificate rules for US software teams.",
+      }),
+      "@type": "CollectionPage",
+    },
+    breadcrumbNode([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+    ]),
+    {
+      "@type": "ItemList",
+      itemListElement: posts.map((post, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${SITE_URL}/blog/${post.slug}/`,
+        name: post.title,
+      })),
+    },
+  ]);
+
   return (
     <BrandPageShell hideKicker compactMain>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: blogJsonLd }}
+      />
       <div className="st-blog-page">
         <nav className="st-blog-crumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>

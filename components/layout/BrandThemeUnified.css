@@ -1,166 +1,167 @@
 /* ==========================================================================
    SaaSTaxCalc — Unified Site-Wide Editorial Brand Theme
-   Matches Homepage Palette Across Every Subpage:
-   - Canvas: Pure White (#ffffff)
-   - Soft Surfaces: Light Neutral Grey (#f5f5f5)
-   - Primary Ink & Buttons: Crisp Charcoal (#161e18 / #0d120e)
-   - Brand Highlight Accent: Golden Yellow (#d9b45c / #f0e6c8)
-   - Borders & Dividers: Clean Neutral (#e8e9e7 / #daddd9)
-   - Typography: Inter / Geometric Sans-Serif
+   Aligned with Official Brand Palette & Self-Hosted Typography:
+   - Canvas: Light Sage-Cream (#f8f9f4)
+   - Soft Surfaces: Warm Sage Tint (#f1f4eb) & Crisp Card White (#ffffff)
+   - Primary Forest Green & Buttons: Deep Forest (#193b26 / hover #234d33)
+   - Primary Ink: Deep Pine (#122118) | Muted Ink: Slate Sage (#46554b)
+   - Brand Highlight Accent: Warm Golden Yellow (#f0c43c / tint #fbf3d5)
+   - Borders & Dividers: Soft Sage Neutral (#dce2d5 / #cfd8c6)
+   - Typography: Self-hosted Source Serif 4 (--font-source-serif) + Native UI Sans
    ========================================================================== */
 
 :root {
-  --page-bg: #ffffff;
-  --navy: #161e18;
-  --navy-dark: #0d120e;
-  --navy-border: #daddd9;
-  --sub-border: #e8e9e7;
-  --ink: #0d120e;
-  --ink-muted: #545c52;
-  --link: #0d120e;
-  --link-hover: #3a4e3f;
-  --blue-btn-top: #161e18;
-  --blue-btn-bot: #161e18;
-  --blue-tint-top: #f0e6c8;
-  --blue-tint-bot: #f0e6c8;
-  --blue-tint-border: #d9b45c;
-  --total-row-bg: #fef3c7;
-  --font-serif: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --page-bg: #f8f9f4;
+  --navy: #193b26;
+  --navy-dark: #122118;
+  --navy-border: #cfd8c6;
+  --sub-border: #dce2d5;
+  --ink: #122118;
+  --ink-muted: #46554b;
+  --link: #193b26;
+  --link-hover: #234d33;
+  --blue-btn-top: #193b26;
+  --blue-btn-bot: #193b26;
+  --blue-tint-top: #fbf3d5;
+  --blue-tint-bot: #fbf3d5;
+  --blue-tint-border: #f0c43c;
+  --total-row-bg: #fbf3d5;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Clean pure white canvas & crisp sans-serif site-wide */
+/* Unified light sage-cream canvas & crisp readable typography site-wide */
 html,
 body {
-  background-color: #ffffff !important;
-  background-image: none !important;
-  color: #0d120e;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f8f9f4;
+  background-image: none;
+  color: #122118;
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
 }
 
 /* ---------- Shared Classic Header & Subnav (Calculators, Blog, Guides, Legal) ---------- */
 .site-header {
-  background: #ffffff !important;
-  color: #0d120e !important;
-  border-bottom: 1px solid #e8e9e7 !important;
-  padding: 12px 0 !important;
+  background: #f8f9f4;
+  color: #122118;
+  border-bottom: 1px solid #dce2d5;
+  padding: 12px 0;
 }
 
 .brand-name {
-  font-family: inherit !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.035em !important;
-  color: #0d120e !important;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #122118;
 }
 
 .brand-name:hover {
-  color: #3a4e3f !important;
+  color: #193b26;
 }
 
 .brand-sep {
-  color: #a3aaa1 !important;
+  color: #9ba798;
 }
 
 .brand-tag {
-  font-family: inherit !important;
-  color: #545c52 !important;
+  font-family: var(--font-ui);
+  color: #46554b;
 }
 
 .top-utility-links {
-  color: #a3aaa1 !important;
+  color: #9ba798;
 }
 
 .top-utility-links a,
 .top-utility-links button {
-  color: #101611 !important;
-  font-family: inherit !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
+  color: #193b26;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .top-utility-links a:hover,
 .top-utility-links button:hover {
-  color: #000000 !important;
-  text-decoration: underline !important;
+  color: #122118;
+  text-decoration: underline;
 }
 
 .nav-strip-wrap {
-  background: #f5f5f5 !important;
-  border-bottom: 1px solid #e8e9e7 !important;
-  padding: 6px 0 !important;
+  background: #f1f4eb;
+  border-bottom: 1px solid #dce2d5;
+  padding: 6px 0;
 }
 
 .nav-btn {
-  font-family: inherit !important;
-  color: #1f2921 !important;
-  border-radius: 6px !important;
-  padding: 4px 12px !important;
+  font-family: var(--font-ui);
+  color: #122118;
+  border-radius: 6px;
+  padding: 4px 12px;
 }
 
 .nav-btn:hover {
-  background: #e8e9e7 !important;
-  color: #0d120e !important;
+  background: #e3e9db;
+  color: #122118;
 }
 
 .nav-btn.active {
-  background: #161e18 !important;
-  border-color: #161e18 !important;
-  color: #ffffff !important;
+  background: #193b26;
+  border-color: #193b26;
+  color: #ffffff;
 }
 
 .st-top-promo-bar {
-  background: #f5f5f5 !important;
-  border-bottom: 1px solid #e8e9e7 !important;
-  color: #0d120e !important;
+  background: #f1f4eb;
+  border-bottom: 1px solid #dce2d5;
+  color: #122118;
 }
 
 .st-top-promo-text {
-  color: #1f2921 !important;
+  color: #122118;
 }
 
 .st-top-promo-btn {
-  background: #161e18 !important;
-  color: #ffffff !important;
+  background: #193b26;
+  color: #ffffff;
 }
 
 .st-top-promo-btn:hover {
-  background: #28362b !important;
+  background: #234d33;
 }
 
 /* Mobile Header */
 .mob-app-header,
 .mob-drawer-head {
-  background: #161e18 !important;
-  border-bottom-color: #28362b !important;
+  background: #193b26;
+  border-bottom-color: #234d33;
 }
 
 .mob-app-login-btn,
 .mob-btn-calc,
 .mob-state-seg button.active,
 .mob-state-seg button[aria-pressed="true"] {
-  background: #161e18 !important;
-  color: #ffffff !important;
+  background: #193b26;
+  color: #ffffff;
 }
 
 .mob-result-box {
-  background: #f0e6c8 !important;
-  border-color: #d9b45c !important;
+  background: #fbf3d5;
+  border-color: #f0c43c;
 }
 
 .mob-result-rate-pill,
 .mob-step-badge {
-  background: #161e18 !important;
-  color: #ffffff !important;
+  background: #193b26;
+  color: #ffffff;
 }
 
 .mob-update-pill {
-  background: #f0e6c8 !important;
-  border-color: #d9b45c !important;
+  background: #fbf3d5;
+  border-color: #f0c43c;
 }
 
 .mob-update-text {
-  color: #0d120e !important;
+  color: #122118;
 }
 
 /* ---------- Panels, Calculators, Buttons & Tax Highlights ---------- */
@@ -178,34 +179,34 @@ body {
 .rc-fan-question,
 .rc-v2-headline,
 .rc-v2-title {
-  font-family: inherit !important;
-  color: #0d120e !important;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  color: #122118;
+  letter-spacing: -0.025em;
 }
 
 .panel {
-  background: #ffffff !important;
-  border: 1px solid #e8e9e7 !important;
-  border-radius: 12px !important;
-  padding: 0 !important;
+  background: #ffffff;
+  border: 1px solid #dce2d5;
+  border-radius: 12px;
+  padding: 0;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(13, 18, 14, 0.04) !important;
+  box-shadow: 0 2px 10px rgba(18, 33, 24, 0.04);
 }
 
 .panel-header {
-  background: #161e18 !important;
-  color: #ffffff !important;
-  border-radius: 0 !important;
-  padding: 10px 14px !important;
+  background: #193b26;
+  color: #ffffff;
+  border-radius: 0;
+  padding: 10px 14px;
 }
 
 .panel-title {
-  font-family: inherit !important;
-  font-weight: 700 !important;
+  font-family: var(--font-serif);
+  font-weight: 700;
 }
 
 .panel-meta {
-  color: #d5d8d4 !important;
+  color: #d7e2d9;
 }
 
 .btn-primary,
@@ -217,13 +218,13 @@ body {
 .rc-fan-circle-btn,
 .rc-submit-btn,
 .stc-pr-card-cta--solid {
-  background: #161e18 !important;
-  border-color: #161e18 !important;
-  color: #ffffff !important;
-  border-radius: 7px !important;
-  box-shadow: none !important;
-  font-family: inherit !important;
-  font-weight: 600 !important;
+  background: #193b26;
+  border-color: #193b26;
+  color: #ffffff;
+  border-radius: 7px;
+  box-shadow: none;
+  font-family: var(--font-ui);
+  font-weight: 600;
 }
 
 .btn-primary:hover,
@@ -235,8 +236,8 @@ body {
 .rc-fan-circle-btn:hover,
 .rc-submit-btn:hover,
 .stc-pr-card-cta--solid:hover {
-  background: #28362b !important;
-  filter: none !important;
+  background: #234d33;
+  filter: none;
 }
 
 .btn-secondary,
@@ -245,12 +246,12 @@ body {
 .ecmlp-btn-2d-outline,
 .home-ecm-btn-outline,
 .stc-pr-card-cta--outline {
-  background: #ffffff !important;
-  border: 1px solid #a3aaa1 !important;
-  color: #0d120e !important;
-  border-radius: 7px !important;
-  font-family: inherit !important;
-  font-weight: 600 !important;
+  background: #ffffff;
+  border: 1px solid #9ba798;
+  color: #122118;
+  border-radius: 7px;
+  font-family: var(--font-ui);
+  font-weight: 600;
 }
 
 .btn-secondary:hover,
@@ -259,53 +260,53 @@ body {
 .ecmlp-btn-2d-outline:hover,
 .home-ecm-btn-outline:hover,
 .stc-pr-card-cta--outline:hover {
-  border-color: #161e18 !important;
-  background: #f5f5f5 !important;
+  border-color: #193b26;
+  background: #f1f4eb;
 }
 
 .tax-highlight {
-  background: #f0e6c8 !important;
-  border: 1px solid #d9b45c !important;
-  border-radius: 8px !important;
-  padding: 10px 14px !important;
+  background: #fbf3d5;
+  border: 1px solid #f0c43c;
+  border-radius: 8px;
+  padding: 10px 14px;
 }
 
 .tax-label,
 .tax-amount,
 .tax-pct {
-  font-family: inherit !important;
-  color: #0d120e !important;
+  font-family: var(--font-ui);
+  color: #122118;
 }
 
 .sub-box {
-  border-color: #e8e9e7 !important;
-  border-radius: 8px !important;
+  border-color: #dce2d5;
+  border-radius: 8px;
 }
 
 .sub-box-head {
-  background: #f5f5f5 !important;
-  border-bottom-color: #e8e9e7 !important;
-  font-family: inherit !important;
-  color: #0d120e !important;
+  background: #f1f4eb;
+  border-bottom-color: #dce2d5;
+  font-family: var(--font-ui);
+  color: #122118;
 }
 
 .rate-table tr.total-row td {
-  background: #f0e6c8 !important;
-  color: #0d120e !important;
+  background: #fbf3d5;
+  color: #122118;
 }
 
 .field-input,
 .field-select {
-  background: #ffffff !important;
-  border: 1px solid #d5d8d4 !important;
-  border-radius: 6px !important;
-  font-family: inherit !important;
+  background: #ffffff;
+  border: 1px solid #cfd8c6;
+  border-radius: 6px;
+  font-family: var(--font-ui);
 }
 
 .field-input:focus,
 .field-select:focus {
-  border-color: #161e18 !important;
-  box-shadow: 0 0 0 2px rgba(22, 30, 24, 0.12) !important;
+  border-color: #193b26;
+  box-shadow: 0 0 0 2px rgba(25, 59, 38, 0.22);
 }
 
 /* ---------- Exemptions Landing (/exemptions/) & Pricing (/pricing/) ---------- */
@@ -314,57 +315,58 @@ body {
 .rc-standalone-page,
 .ecm-try-page-wrap,
 .ecm-try-below {
-  background: #ffffff !important;
-  color: #0d120e !important;
+  background: #f8f9f4;
+  color: #122118;
 }
 
 .ecmlp-nav {
-  background: #ffffff !important;
-  color: #0d120e !important;
-  border-bottom: 1px solid #e8e9e7 !important;
+  background: #f8f9f4;
+  color: #122118;
+  border-bottom: 1px solid #dce2d5;
 }
 
 .ecmlp-brand,
 .ecmlp-nav a.ecmlp-brand,
 .ecmlp-brand-name,
 .ecmlp-nav a.ecmlp-brand-name {
-  color: #0d120e !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  color: #122118;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .ecmlp-brand-tag {
-  color: #545c52 !important;
+  color: #46554b;
 }
 
 .ecmlp-links a {
-  color: #1f2921 !important;
-  font-weight: 500 !important;
+  color: #193b26;
+  font-weight: 600;
 }
 
 .ecmlp-links a:hover {
-  color: #0d120e !important;
+  color: #122118;
 }
 
 .ecmlp-hamburger {
-  background: #ffffff !important;
-  border-color: #d5d8d4 !important;
-  color: #0d120e !important;
+  background: #ffffff;
+  border-color: #cfd8c6;
+  color: #122118;
 }
 
 .ecmlp-mobile-drawer {
-  background: #f5f5f5 !important;
-  border-top-color: #e8e9e7 !important;
+  background: #f1f4eb;
+  border-top-color: #dce2d5;
 }
 
 .ecmlp-mobile-drawer a {
-  color: #0d120e !important;
+  color: #122118;
 }
 
 .ecmlp-section-tinted {
-  background: #f5f5f5 !important;
-  border-top: 1px solid #e8e9e7 !important;
-  border-bottom: 1px solid #e8e9e7 !important;
+  background: #f1f4eb;
+  border-top: 1px solid #dce2d5;
+  border-bottom: 1px solid #dce2d5;
 }
 
 .ecmlp-ov-header,
@@ -373,23 +375,23 @@ body {
 .rc-v2-ba-banner,
 .stc-pr-bottom-cta,
 .ecm-try-below-cta {
-  background: #161e18 !important;
-  color: #ffffff !important;
+  background: #193b26;
+  color: #ffffff;
 }
 
 .stc-pr-bottom-btn,
 .ecm-try-below-btn-primary {
-  background: #d9b45c !important;
-  color: #0d120e !important;
+  background: #f0c43c;
+  color: #122118;
 }
 
 .stc-pr-pill,
 .ecmlp-faq-pill,
 .ecm-hero-pill,
 .blog-section-num {
-  background: #f0e6c8 !important;
-  border-color: #d9b45c !important;
-  color: #0d120e !important;
+  background: #fbf3d5;
+  border-color: #f0c43c;
+  color: #122118;
 }
 
 .stc-pr-toggle-btn--active,
@@ -400,15 +402,15 @@ body {
 .avc-pop-tag,
 .ecmlp-step-num,
 .avc-step-num {
-  background: #161e18 !important;
-  color: #ffffff !important;
+  background: #193b26;
+  color: #ffffff;
 }
 
 .stc-pr-card--popular,
 .ecmlp-price-card.popular,
 .avc-price-card.highlight {
-  border: 2px solid #161e18 !important;
-  box-shadow: 0 10px 26px rgba(13, 18, 14, 0.08) !important;
+  border: 2px solid #193b26;
+  box-shadow: 0 10px 26px rgba(18, 33, 24, 0.08);
 }
 
 .stc-pr-card,
@@ -436,14 +438,14 @@ body {
 .rc-v2-downloads-box,
 .rc-v2-prep,
 .ecm-try-below-panel {
-  background: #f5f5f5 !important;
-  border-color: #e8e9e7 !important;
+  background: #f1f4eb;
+  border-color: #dce2d5;
 }
 
 .stc-pr-col-growth,
 .avc-col-st {
-  background: #fef9c3 !important;
-  color: #0d120e !important;
+  background: #fbf3d5;
+  color: #122118;
 }
 
 /* ---------- Tables & Footers ---------- */
@@ -451,41 +453,41 @@ body {
 .avc-table th,
 .about-ed-table th,
 .stc-pr-table th {
-  background: #f5f5f5 !important;
-  color: #0d120e !important;
-  border-bottom-color: #daddd9 !important;
+  background: #f1f4eb;
+  color: #122118;
+  border-bottom-color: #cfd8c6;
 }
 
 .site-footer,
 .ecmlp-footer,
 .stc-pr-footer,
 .ecm-footer {
-  background: #f5f5f5 !important;
-  border-top: 1px solid #e8e9e7 !important;
-  color: #545c52 !important;
+  background: #f1f4eb;
+  border-top: 1px solid #dce2d5;
+  color: #46554b;
 }
 
 .footer-links a,
 .ecmlp-footer-links a,
 .stc-pr-footer-links a,
 .ecm-footer-links a {
-  color: #1f2921 !important;
+  color: #193b26;
 }
 
 .footer-links a:hover,
 .ecmlp-footer-links a:hover,
 .stc-pr-footer-links a:hover,
 .ecm-footer-links a:hover {
-  color: #0d120e !important;
+  color: #122118;
 }
 
 /* ---------- Keep Logged-In ECM Dashboard Shell Clean & Readable ---------- */
 .ecm-shell {
-  background: #ffffff !important;
-  color: #0d120e !important;
+  background: #f8f9f4;
+  color: #122118;
 }
 
 .ecm-topbar {
-  background: #161e18 !important;
-  border-bottom-color: #28362b !important;
+  background: #193b26;
+  border-bottom-color: #234d33;
 }

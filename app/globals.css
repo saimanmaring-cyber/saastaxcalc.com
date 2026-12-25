@@ -71,6 +71,11 @@ a:hover {
   color: var(--link-hover);
 }
 
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 2px;
+}
+
 .st-container {
   max-width: 980px;
   margin: 0 auto;
@@ -399,10 +404,17 @@ select::placeholder {
 
 .field-input:focus,
 .field-select:focus {
-  outline: none;
   border-color: var(--navy);
   background: #FFFFFF;
-  box-shadow: 0 0 0 2px rgba(44, 92, 67, 0.16);
+  box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.24);
+}
+
+.field-input:focus-visible,
+.field-select:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
+  border-color: #193b26;
+  box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.28);
 }
 
 .btn-row {
@@ -630,7 +642,11 @@ select::placeholder {
   background: #294c3a;
   color: #FFFFFF;
   border-color: #294c3a;
-  outline: none;
+}
+
+.info-dot:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 2px;
 }
 
 .info-bubble {
@@ -892,7 +908,6 @@ details.faq-item[open] > summary.faq-q .faq-icon {
     font-family: var(--font-source-serif), Georgia, serif;
     font-size: 12.5px;
     font-weight: 600;
-    outline: none;
     -webkit-appearance: none;
     appearance: none;
   }
@@ -908,8 +923,16 @@ details.faq-item[open] > summary.faq-q .faq-icon {
 
   .mob-select:focus,
   .mob-input:focus {
-    border-color: #2c5c43;
-    box-shadow: 0 0 0 2px rgba(44, 92, 67, 0.12);
+    border-color: #193b26;
+    box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.24);
+  }
+
+  .mob-select:focus-visible,
+  .mob-input:focus-visible {
+    outline: 2px solid #193b26;
+    outline-offset: 1px;
+    border-color: #193b26;
+    box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.28);
   }
 
   .mob-select-chevron {
@@ -1908,7 +1931,12 @@ details.faq-item[open] > summary.faq-q .faq-icon {
   font-family: inherit;
   padding-right: 16px;
   cursor: pointer;
-  outline: none;
+}
+
+.ecmlp-ov-range-wrap select:focus-visible {
+  outline: 2px solid #f0c43c;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .ecmlp-ov-range-wrap select option {

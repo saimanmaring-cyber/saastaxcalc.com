@@ -101,7 +101,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: "#fafbf7",
+  themeColor: "#f8f9f4",
 };
 
 const publicAnalyticsPaths = [
@@ -109,7 +109,7 @@ const publicAnalyticsPaths = [
   "/blog/", "/california-saas-sales-tax-calculator/", "/california-sb-122-5m-direct-pay/",
   "/colorado-negotiated-license-exemption/", "/colorado-saas-sales-tax-calculator/",
   "/contact/", "/disclaimer/", "/exemptions/", "/exemptions/signup/", "/signup/", "/learn/",
-  "/pricing/", "/privacy-policy/", "/readiness-check/", "/refund-policy/", "/security/",
+  "/managed-intake/", "/pricing/", "/privacy-policy/", "/readiness-check/", "/refund-policy/", "/security/",
   "/terms/", "/try/",
   ...BLOG_POSTS.map(({ slug }) => `/blog/${slug}/`),
   ...LEARNING_GUIDES.map(({ slug }) => `/learn/${slug}/`),

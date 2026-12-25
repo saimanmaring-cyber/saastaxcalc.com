@@ -41,6 +41,7 @@ const contents: PolicyNavItem[] = [
 export default function SecurityPage() {
   return (
     <PolicyPageLayout
+      canonicalPath="/security/"
       title="Security & Data Retention"
       description="A plain-language account of the safeguards built into the ECM service, how certificate files are accessed, and what happens when a workspace is closed."
       effectiveDate=""

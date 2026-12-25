@@ -9,6 +9,15 @@ import {
   LEARNING_GUIDES,
   OPERATIONAL_FAQS,
 } from "@/content/learningCenter";
+import {
+  SITE_URL,
+  breadcrumbNode,
+  faqNode,
+  jsonLdScript,
+  organizationNode,
+  webPageNode,
+  webSiteNode,
+} from "@/lib/shared/seo";
 import "@/components/marketing/LearnCenterStyles.css";
 
 interface PageProps {
@@ -55,9 +64,41 @@ export default async function LearnGuidePage({ params }: PageProps) {
       : null;
 
   const relatedFaqs = OPERATIONAL_FAQS.filter((f) => guide.relatedFaqIds.includes(f.id));
+  const guidePath = `/learn/${guide.slug}/`;
+  const guideJsonLd = jsonLdScript([
+    organizationNode,
+    webSiteNode,
+    webPageNode({
+      path: guidePath,
+      title: guide.title,
+      description: guide.summary,
+      dateModified: guide.updatedAt,
+    }),
+    breadcrumbNode([
+      { name: "Home", path: "/" },
+      { name: "Learning Center", path: "/learn/" },
+      { name: guide.shortTitle, path: guidePath },
+    ]),
+    {
+      "@type": "TechArticle",
+      headline: guide.title,
+      description: guide.summary,
+      dateModified: guide.updatedAt,
+      mainEntityOfPage: { "@id": `${SITE_URL}${guidePath}#webpage` },
+      author: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    ...(relatedFaqs.length > 0
+      ? [faqNode(relatedFaqs.map((faq) => ({ q: faq.question, a: faq.answer })))]
+      : []),
+  ]);
 
   return (
     <BrandPageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: guideJsonLd }}
+      />
       <div className="lc-wrap">
         <nav className="lc-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>

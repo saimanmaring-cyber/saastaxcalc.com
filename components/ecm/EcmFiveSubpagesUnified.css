@@ -208,8 +208,14 @@
 
 .ecm2-fl-search-box input:focus,
 .ecm2-fl-select:focus {
-  border-color: #2c5e3f !important;
-  box-shadow: 0 0 0 3px rgba(44, 94, 63, 0.12) !important;
+  border-color: #193b26 !important;
+  box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.26) !important;
+}
+
+.ecm2-fl-search-box input:focus-visible,
+.ecm2-fl-select:focus-visible {
+  outline: 2px solid #193b26 !important;
+  outline-offset: 1px !important;
 }
 
 .ecm2-fl-table-wrap {
@@ -880,9 +886,14 @@
 
 .ecm2-rep-digest-field select:focus,
 .ecm2-rep-digest-field input:focus {
-  outline: none;
-  border-color: #2c5e3f;
-  box-shadow: 0 0 0 3px rgba(44, 94, 63, 0.12);
+  border-color: #193b26;
+  box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.26);
+}
+
+.ecm2-rep-digest-field select:focus-visible,
+.ecm2-rep-digest-field input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 /* ============================================================================
@@ -1856,9 +1867,13 @@
 }
 
 .ecm2-cv-search-box input:focus {
-  outline: none !important;
-  border-color: #2c5e3f !important;
-  box-shadow: 0 0 0 3px rgba(44, 94, 63, 0.12) !important;
+  border-color: #193b26 !important;
+  box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.26) !important;
+}
+
+.ecm2-cv-search-box input:focus-visible {
+  outline: 2px solid #193b26 !important;
+  outline-offset: 1px !important;
 }
 
 .ecm2-cv-toolbar-btns {
@@ -2980,10 +2995,14 @@
   transition: background-color 0.14s ease;
 }
 
-.ecm2-rep-row-clickable:hover,
+.ecm2-rep-row-clickable:hover {
+  background-color: #f4f6ee !important;
+}
+
 .ecm2-rep-row-clickable:focus-visible {
   background-color: #f4f6ee !important;
-  outline: none;
+  outline: 2px solid #193b26 !important;
+  outline-offset: -2px;
 }
 
 @keyframes ecm2RepPulse {
