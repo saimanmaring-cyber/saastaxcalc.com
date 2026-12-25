@@ -4,25 +4,38 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowRight,
+  CalendarClock,
   CheckCircle2,
-  Clock,
+  ChevronDown,
   ExternalLink,
+  FileSearch,
+  FolderArchive,
+  Lock,
+  Mail,
+  MapPin,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 import "./ManagedIntake.css";
 
 type ServiceKey = "scan" | "managed";
 
+interface DeliverableItem {
+  icon: typeof FileSearch;
+  text: string;
+}
+
 interface ServiceDef {
   key: ServiceKey;
   topic: string;
-  badge: string;
   name: string;
   price: string;
   cadence: string;
   summary: string;
-  deliverables: string[];
+  deliverables: DeliverableItem[];
+  nextSteps: string[];
   turnaround: string;
   checkoutUrl: string;
   ctaLabel: string;
@@ -32,74 +45,109 @@ const SERVICES: Record<ServiceKey, ServiceDef> = {
   scan: {
     key: "scan",
     topic: "Managed Service: Audit-Risk Scan ($299 one-time)",
-    badge: "One-Time Review",
     name: "Audit-Risk Scan",
     price: "$299",
     cadence: "one-time",
     summary:
-      "Send your exempt customer list and existing certificate files through a private upload link. We identify missing forms, expired permits, and state mismatches.",
+      "We review your exempt customer list and existing certificate files, then send back a plain-English report showing what's missing, expired, or mismatched.",
     deliverables: [
-      "Line-by-line review of missing, expired, and incomplete certificates",
-      "State-by-state mismatch check (including 2027 CA SB 122 & CO HB 26-1223)",
-      "Prioritized cleanup checklist sorted by audit risk",
-      "Clear gap report delivered to your inbox and ready for your CPA",
+      {
+        icon: FileSearch,
+        text: "Line-by-line review for missing, expired, or incomplete certificates",
+      },
+      {
+        icon: MapPin,
+        text: "State mismatch check, including 2027 CA SB 122 and CO HB 26-1223 rules",
+      },
+      {
+        icon: ShieldCheck,
+        text: "Cleanup checklist ordered by which gaps carry the highest risk",
+      },
+      {
+        icon: FolderArchive,
+        text: "Summary report you can share directly with your CPA",
+      },
     ],
-    turnaround: "Scope confirmed within 1 business day.",
+    nextSteps: [
+      "Send your rough customer count and states here.",
+      "We confirm your scope within 1 business day and email a private upload link.",
+      "You get your gap report and prioritized cleanup list.",
+    ],
+    turnaround: "We reply within 1 business day.",
     checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NuqNcFnxb7lyyVYsZZqv",
     ctaLabel: "Request Audit-Risk Scan",
   },
   managed: {
     key: "managed",
     topic: "Managed Service: Managed Certificate Service ($399/mo)",
-    badge: "Ongoing Service",
     name: "Managed Certificate Service",
     price: "$399",
-    cadence: "/ month",
+    cadence: "per month",
     summary:
-      "Hands-off collection, buyer follow-ups, completeness reviews, renewal tracking, and state-sorted audit folders — plus read-only workspace access for your team and CPA.",
+      "We run certificate collection, buyer follow-ups, completeness checks, and renewal tracking for you, keeping your state folders organized for review.",
     deliverables: [
-      "Private zero-login buyer upload links and polite follow-up outreach",
-      "Manual completeness review on flagged or handwritten certificates",
-      "Automated 60 / 30 / 7-day renewal tracking across all 50 US states",
-      "State-sorted certificate folders and audit defense ZIP exports",
-      "Read-only workspace access for your finance team and CPA",
+      {
+        icon: Mail,
+        text: "Direct upload links sent to your buyers with polite follow-ups",
+      },
+      {
+        icon: FileSearch,
+        text: "Human review for flagged, handwritten, or incomplete forms",
+      },
+      {
+        icon: CalendarClock,
+        text: "Renewal reminders at 60, 30, and 7 days across all 50 US states",
+      },
+      {
+        icon: FolderArchive,
+        text: "State-sorted certificate folders and downloadable review ZIPs",
+      },
+      {
+        icon: Users,
+        text: "Read-only workspace access for your finance team and CPA",
+      },
     ],
-    turnaround: "Kickoff reply within 1 business day.",
+    nextSteps: [
+      "Share your rough volume and states on this form.",
+      "We reply within 1 business day with a clear scope and private upload link.",
+      "We start chasing missing forms and organizing your state folders.",
+    ],
+    turnaround: "We reply within 1 business day.",
     checkoutUrl: "https://checkout.dodopayments.com/buy/pdt_0NuqNcII40JALvRJwdoFp",
-    ctaLabel: "Request Managed Cleanup",
+    ctaLabel: "Request managed cleanup",
   },
 };
 
 const CUSTOMER_RANGES = [
   "Under 25 exempt customers",
-  "25 – 100 exempt customers",
-  "100 – 250 exempt customers",
-  "250+ exempt customers",
+  "25 to 100 exempt customers",
+  "100 to 250 exempt customers",
+  "More than 250 exempt customers",
 ];
 
 const STATE_RANGES = [
-  "1 – 3 states (e.g. CA / CO)",
-  "4 – 10 states",
-  "11 – 25 states",
-  "All 50 US states / unsure",
+  "1 to 3 states (for example, CA or CO)",
+  "4 to 10 states",
+  "11 to 25 states",
+  "All 50 states or unsure",
 ];
 
 const FAQS = [
   {
-    q: "Should I upload customer certificate PDFs on this form?",
-    a: "No. Never send sensitive tax documents through a public form. Once we confirm your scope, we send a private encrypted upload link directly to your workspace.",
+    q: "Should I upload certificate PDFs on this page?",
+    a: "No. Please don't send tax documents through a public form. Once we confirm your scope, we send you a private, encrypted upload link.",
   },
   {
-    q: "Do I have to pay right away to request a scan or managed cleanup?",
-    a: "No. Requesting scope is free and requires no credit card. After you submit, you can either wait for our 1-business-day confirmation or lock in your slot immediately via Dodo Payments.",
+    q: "Do I have to pay today to request a quote?",
+    a: "No. Sending this form is free and doesn't require a card. After you submit, you can wait for our reply or pay right away through Dodo Payments if your volume fits a standard plan.",
   },
   {
     q: "What if we have more than 250 exempt customers?",
-    a: "Let us know your approximate count above. We'll review your volume and send a fair flat quote before any billing starts.",
+    a: "Pick the largest range on the form and add a rough number in the notes box. We'll send a flat quote before any billing starts.",
   },
   {
-    q: "How does this relate to the 14-day self-serve free trial?",
-    a: "If you prefer to manage certificates yourself, you can still start a 14-day free trial with no credit card required from the pricing page.",
+    q: "Can we manage certificates ourselves instead?",
+    a: "Yes. If you'd rather handle collection in-house, start a 14-day free self-serve trial from our pricing page.",
   },
 ];
 
@@ -142,11 +190,11 @@ export default function ManagedIntakeClient() {
     const trimmedCompany = company.trim();
 
     if (!trimmedName || !trimmedEmail || !trimmedCompany) {
-      setError("Please fill in your name, work email, and company name.");
+      setError("Enter your name, work email, and company name to continue.");
       return;
     }
     if (!EMAIL_RE.test(trimmedEmail)) {
-      setError("Please enter a valid work email address.");
+      setError("That email address doesn't look right. Check it and try again.");
       return;
     }
 
@@ -183,10 +231,10 @@ export default function ManagedIntakeClient() {
       }
       setError(
         data.error ||
-          "We could not submit your request right now. Please try again or email support@saastaxcalc.com."
+          "We couldn't send your request right now. Try again or email support@saastaxcalc.com."
       );
     } catch {
-      setError("Network error while sending your request. Please try again.");
+      setError("Couldn't reach the server. Check your connection and try again.");
     } finally {
       setSubmitting(false);
     }
@@ -197,73 +245,43 @@ export default function ManagedIntakeClient() {
       <div className="mi-wrap">
         <nav aria-label="Breadcrumb" className="mi-breadcrumb">
           <Link href="/">Home</Link>
-          <span aria-hidden="true">›</span>
+          <span aria-hidden="true">/</span>
           <Link href="/pricing/">Pricing</Link>
-          <span aria-hidden="true">›</span>
+          <span aria-hidden="true">/</span>
           <span aria-current="page">Managed Services</span>
         </nav>
 
         <header className="mi-header">
-          <span className="mi-eyebrow">
-            <ShieldCheck size={14} strokeWidth={2.2} />
-            Done-For-You Compliance Intake
-          </span>
-          <h1>Get your exemption certificates reviewed and handled for you</h1>
+          <h1>Hand off your exemption certificate backlog</h1>
           <p className="mi-lede">
-            Choose a one-time audit-risk scan or ongoing managed service. Tell us
-            your rough customer count and states — we reply within 1 business day
-            with a confirmed scope and private upload link.
+            Pick a one-time review or ongoing monthly help. Share your rough customer
+            count and states below, and we'll reply within one business day with a
+            confirmed scope and private upload link.
           </p>
         </header>
 
-        <div className="mi-switcher" role="tablist" aria-label="Select managed service">
-          {(["scan", "managed"] as ServiceKey[]).map((key) => {
-            const item = SERVICES[key];
-            const isActive = selected === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`mi-tab${isActive ? " is-active" : ""}`}
-                onClick={() => {
-                  setSelected(key);
-                  setSubmittedTicket(null);
-                  setError(null);
-                }}
-              >
-                <span className="mi-tab-title">{item.name}</span>
-                <span className="mi-tab-price">
-                  {item.price} {item.cadence}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
         <div className="mi-grid">
-          {/* Left column: Form or Confirmation */}
+          {/* Left column: Integrated picker + Intake form */}
           <div className="mi-card">
             {submittedTicket ? (
               <div>
                 <div className="mi-success-icon" aria-hidden="true">
-                  <CheckCircle2 size={26} strokeWidth={2.2} />
+                  <CheckCircle2 size={24} strokeWidth={2.2} />
                 </div>
-                <h2 className="mi-card-title">Request received for {service.name}</h2>
-                <div className="mi-ticket-pill">Reference: {submittedTicket}</div>
-                <p className="mi-card-sub" style={{ marginBottom: 14 }}>
-                  We sent a confirmation email to <strong>{email}</strong>. Our team
-                  will review your scope and reply within 1 business day with your
-                  private, encrypted upload link.
+                <h2 className="mi-card-title">We received your request</h2>
+                <div className="mi-ticket-pill">Reference {submittedTicket}</div>
+                <p className="mi-card-sub">
+                  A confirmation email is on its way to <strong>{email}</strong>. We'll
+                  review your details for the {service.name} and reply within one
+                  business day with your private upload link.
                 </p>
 
                 <div className="mi-pay-box">
-                  <h3>Want to lock in your slot right now?</h3>
+                  <h3>Ready to start right away?</h3>
                   <p>
-                    If your volume matches a standard scope, you can complete payment
-                    securely via Dodo Payments now. Otherwise, simply wait for our
-                    reply first — no payment is required until we confirm.
+                    If your volume fits a standard plan, you can pay through Dodo
+                    Payments now. Otherwise, wait for our reply first—nothing is billed
+                    until we confirm your scope.
                   </p>
                   <a
                     href={service.checkoutUrl}
@@ -278,23 +296,60 @@ export default function ManagedIntakeClient() {
                   </a>
                 </div>
 
-                <div style={{ marginTop: 14 }}>
+                <div style={{ marginTop: 16 }}>
                   <Link href="/pricing/" className="mi-btn-outline">
-                    Back to Pricing
+                    Back to pricing
                   </Link>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
-                <h2 className="mi-card-title">{service.ctaLabel}</h2>
-                <p className="mi-card-sub">
-                  No credit card required to request scope. Do not attach PDFs here —
-                  we send a private encrypted link after kickoff.
-                </p>
+                <span className="mi-picker-label">Choose a service</span>
+                <div
+                  className="mi-switcher"
+                  role="tablist"
+                  aria-label="Select managed service"
+                >
+                  {(["scan", "managed"] as ServiceKey[]).map((key) => {
+                    const item = SERVICES[key];
+                    const isActive = selected === key;
+                    const TabIcon = key === "scan" ? FileSearch : CalendarClock;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`mi-tab${isActive ? " is-active" : ""}`}
+                        onClick={() => {
+                          setSelected(key);
+                          setSubmittedTicket(null);
+                          setError(null);
+                        }}
+                      >
+                        <span className="mi-tab-top">
+                          <TabIcon size={15} strokeWidth={2.1} className="mi-tab-icon" />
+                          <span>{key === "scan" ? "Audit-Risk Scan" : "Managed Service"}</span>
+                        </span>
+                        <span className="mi-tab-price">
+                          {item.price} {item.cadence}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mi-card-head">
+                  <h2 className="mi-card-title">Tell us about your scope</h2>
+                  <p className="mi-card-sub">
+                    No card required. Please skip attaching PDFs here; we send a private
+                    link after you submit.
+                  </p>
+                </div>
 
                 <div className="mi-form-grid">
                   <div className="mi-field">
-                    <label htmlFor="mi-name">Full name *</label>
+                    <label htmlFor="mi-name">Full name</label>
                     <input
                       id="mi-name"
                       name="name"
@@ -308,7 +363,7 @@ export default function ManagedIntakeClient() {
                   </div>
 
                   <div className="mi-field">
-                    <label htmlFor="mi-email">Work email *</label>
+                    <label htmlFor="mi-email">Work email</label>
                     <input
                       id="mi-email"
                       name="email"
@@ -322,13 +377,13 @@ export default function ManagedIntakeClient() {
                   </div>
 
                   <div className="mi-field is-full">
-                    <label htmlFor="mi-company">Company name *</label>
+                    <label htmlFor="mi-company">Company name</label>
                     <input
                       id="mi-company"
                       name="company"
                       type="text"
                       autoComplete="organization"
-                      placeholder="Acme Cloud SaaS Inc."
+                      placeholder="Your company name"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       required
@@ -336,7 +391,7 @@ export default function ManagedIntakeClient() {
                   </div>
 
                   <div className="mi-field">
-                    <label htmlFor="mi-customers">Approx. exempt customers</label>
+                    <label htmlFor="mi-customers">Exempt customers</label>
                     <select
                       id="mi-customers"
                       name="customerCount"
@@ -352,7 +407,7 @@ export default function ManagedIntakeClient() {
                   </div>
 
                   <div className="mi-field">
-                    <label htmlFor="mi-states">Tracked US states</label>
+                    <label htmlFor="mi-states">US states tracked</label>
                     <select
                       id="mi-states"
                       name="stateCount"
@@ -368,11 +423,13 @@ export default function ManagedIntakeClient() {
                   </div>
 
                   <div className="mi-field is-full">
-                    <label htmlFor="mi-notes">Timeline or notes (optional)</label>
+                    <label htmlFor="mi-notes">
+                      Timeline or notes <span className="mi-field-hint">(optional)</span>
+                    </label>
                     <textarea
                       id="mi-notes"
                       name="notes"
-                      placeholder="e.g., Preparing for Jan 1, 2027 CA/CO changes, upcoming audit, or moving off spreadsheets."
+                      placeholder="Preparing for January 1 California or Colorado rules, an upcoming review, or cleaning up old spreadsheets."
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                     />
@@ -395,19 +452,18 @@ export default function ManagedIntakeClient() {
 
                 {error ? (
                   <div className="mi-error" role="alert">
-                    {error}
+                    <AlertCircle size={17} strokeWidth={2.1} style={{ flexShrink: 0, marginTop: 1 }} />
+                    <span>{error}</span>
                   </div>
                 ) : null}
 
                 <div className="mi-submit-row">
                   <button type="submit" className="mi-btn-primary" disabled={submitting}>
-                    <span>
-                      {submitting ? "Sending request..." : service.ctaLabel}
-                    </span>
+                    <span>{submitting ? "Sending request..." : service.ctaLabel}</span>
                     <ArrowRight size={16} strokeWidth={2.2} />
                   </button>
                   <p className="mi-note">
-                    {service.turnaround} Prefer email? Reach{" "}
+                    {service.turnaround} Prefer email? Write to{" "}
                     <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a>.
                   </p>
                 </div>
@@ -415,45 +471,63 @@ export default function ManagedIntakeClient() {
             )}
           </div>
 
-          {/* Right column: Selected Service Summary */}
-          <aside className="mi-summary" aria-label={`${service.name} deliverables`}>
-            <span className="mi-summary-badge">{service.badge}</span>
-            <h2>{service.name}</h2>
-            <div className="mi-summary-price">
-              {service.price} <span>{service.cadence}</span>
+          {/* Right column: Calm sage-cream scope brief */}
+          <aside className="mi-summary" aria-label={`${service.name} details`}>
+            <div className="mi-summary-top">
+              <h2>{service.name}</h2>
+              <div className="mi-summary-price">
+                <span className="mi-summary-amount">{service.price}</span>
+                <span className="mi-summary-cadence">{service.cadence}</span>
+              </div>
             </div>
+
             <p className="mi-summary-desc">{service.summary}</p>
 
+            <p className="mi-section-label">What's included</p>
             <ul className="mi-checklist">
-              {service.deliverables.map((item) => (
-                <li key={item}>
-                  <CheckCircle2 size={17} strokeWidth={2.2} className="mi-check-icon" />
-                  <span>{item}</span>
+              {service.deliverables.map(({ icon: Icon, text }) => (
+                <li key={text}>
+                  <Icon size={16} strokeWidth={2} className="mi-list-icon" />
+                  <span>{text}</span>
                 </li>
               ))}
             </ul>
 
-            <hr className="mi-divider" />
+            <div className="mi-steps">
+              <p className="mi-section-label">What happens next</p>
+              <ol className="mi-step-list">
+                {service.nextSteps.map((step, i) => (
+                  <li key={step}>
+                    <span className="mi-step-num" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
             <div className="mi-security-box">
-              <Clock size={16} strokeWidth={2} style={{ flexShrink: 0, marginTop: 2, color: "#f6d56b" }} />
+              <Lock size={15} strokeWidth={2.1} className="mi-security-icon" />
               <span>
-                <strong>Confidential handling:</strong> We never ask you to paste
-                tax IDs or upload certificate PDFs on a public form. You receive a
+                Keep tax IDs and buyer PDFs off this public form. You'll receive a
                 private encrypted upload link after kickoff.
               </span>
             </div>
           </aside>
         </div>
 
-        <section className="mi-faq" aria-label="Frequently asked questions">
+        <section className="mi-faq" aria-label="Common questions">
           <h2>Common questions</h2>
           <div className="mi-faq-list">
             {FAQS.map((faq) => (
-              <div key={faq.q} className="mi-faq-item">
-                <h3>{faq.q}</h3>
-                <p>{faq.a}</p>
-              </div>
+              <details key={faq.q} className="mi-faq-item">
+                <summary className="mi-faq-summary">
+                  <span>{faq.q}</span>
+                  <ChevronDown size={17} strokeWidth={2} className="mi-faq-chevron" />
+                </summary>
+                <p className="mi-faq-answer">{faq.a}</p>
+              </details>
             ))}
           </div>
         </section>
