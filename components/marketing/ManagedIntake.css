@@ -36,7 +36,7 @@
 }
 
 .mi-header h1 {
-  font-family: var(--font-source-serif-4), Georgia, "Times New Roman", serif;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
   font-size: clamp(30px, 4.2vw, 44px);
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -151,7 +151,7 @@
 }
 
 .mi-card-title {
-  font-family: var(--font-source-serif-4), Georgia, "Times New Roman", serif;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
   font-size: 22px;
   font-weight: 600;
   color: #15241b;
@@ -213,10 +213,18 @@
 .mi-field input:focus,
 .mi-field select:focus,
 .mi-field textarea:focus {
-  outline: none;
-  border-color: #1c3e29;
+  border-color: #193b26;
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(28, 62, 41, 0.11);
+  box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.24);
+}
+
+.mi-field input:focus-visible,
+.mi-field select:focus-visible,
+.mi-field textarea:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
+  border-color: #193b26;
+  box-shadow: 0 0 0 3px rgba(25, 59, 38, 0.28);
 }
 
 .mi-field textarea {
@@ -362,7 +370,7 @@
 }
 
 .mi-summary-top h2 {
-  font-family: var(--font-source-serif-4), Georgia, "Times New Roman", serif;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
   font-size: 21px;
   font-weight: 600;
   color: #15241b;
@@ -541,7 +549,7 @@
 }
 
 .mi-faq h2 {
-  font-family: var(--font-source-serif-4), Georgia, "Times New Roman", serif;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
   font-size: 24px;
   font-weight: 600;
   color: #15241b;
