@@ -422,7 +422,7 @@ export function PricingPageClient() {
                 </p>
               </div>
               <a
-                href="/contact/"
+                href="/managed-intake/?service=scan"
                 className="stc-pr-card-cta stc-pr-card-cta--outline"
                 style={{ textAlign: "center", justifyContent: "center" }}
               >
@@ -457,7 +457,7 @@ export function PricingPageClient() {
                 </p>
               </div>
               <a
-                href="/contact/"
+                href="/managed-intake/?service=managed"
                 className="stc-pr-card-cta stc-pr-card-cta--solid"
                 style={{ textAlign: "center", justifyContent: "center" }}
               >
