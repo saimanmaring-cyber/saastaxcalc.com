@@ -1299,7 +1299,7 @@ export function EcmTryLiveScanOverlay({
     },
     {
       label: "Good-Faith Audit Score Calculated",
-      detail: "98 / 100 · Audit-Ready",
+      detail: "98 / 100 · Ready for Review",
       score: 98,
     },
   ];
@@ -1385,7 +1385,7 @@ export function EcmTryLiveScanOverlay({
             }}
           >
             <Sparkles size={12} />
-            <span>{allDone ? "Verified · Audit-Ready" : "Live AI Verification"}</span>
+            <span>{allDone ? "Checked · Ready for Review" : "Live AI Verification"}</span>
           </span>
           <span
             style={{

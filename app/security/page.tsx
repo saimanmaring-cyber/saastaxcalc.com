@@ -54,7 +54,7 @@ export default function SecurityPage() {
       <section id="scope">
         <h2>Scope and shared responsibility</h2>
         <p>
-          SaaSTaxCalc Inc. operates a public tax-information site and the Exemption Certificate Manager (ECM). The ECM can contain business contact details, state tax identifiers, exemption forms, signatures, and audit activity. We design the service to restrict access to workspace users with permission, but security depends on both our controls and the customer’s choices.
+          SaaSTaxCalc operates a public tax-information site and the Exemption Certificate Manager (ECM). The ECM can contain business contact details, state tax identifiers, exemption forms, signatures, and audit activity. We design the service to restrict access to workspace users with permission, but security depends on both our controls and the customer’s choices.
         </p>
         <p>
           SaaSTaxCalc manages the application, cloud configuration, authentication flow, and provider relationships used to deliver ECM. A workspace owner manages its team, chooses who can view or review records, protects account credentials, checks recipient addresses, and decides what information to upload. Customers should not share an owner login, put unrelated sensitive information into notes, or leave former employees in a workspace.
@@ -226,7 +226,7 @@ export default function SecurityPage() {
       <section id="contact">
         <h2>Contact</h2>
         <p>
-          For a security questionnaire, vulnerability report, retention question, or DPA request, email SaaSTaxCalc Inc. at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a> or use the <Link href="/contact/">Contact page</Link>. Please include enough context to route your request, but do not send credentials or unnecessary customer tax records.
+          For a security questionnaire, vulnerability report, retention question, or DPA request, email SaaSTaxCalc at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a> or use the <Link href="/contact/">Contact page</Link>. Please include enough context to route your request, but do not send credentials or unnecessary customer tax records.
         </p>
         <p className="policy-endnote">
           Read our <Link href="/privacy-policy/">Privacy Policy</Link>, <Link href="/terms/">Terms of Service</Link>, <Link href="/refund-policy/">Refund &amp; Cancellation Policy</Link>, and <Link href="/disclaimer/">Tax Disclaimer</Link>.

@@ -5,7 +5,7 @@ import { PolicyPageLayout, type PolicyNavItem } from "@/components/layout/Policy
 export const metadata: Metadata = {
   title: "Privacy Policy — SaaSTaxCalc.com",
   description:
-    "How SaaSTaxCalc Inc. handles information across its public calculators, Exemption Certificate Manager, support, email, analytics, and optional AI features.",
+    "How SaaSTaxCalc handles information across its public calculators, Exemption Certificate Manager, support, email, analytics, and optional AI features.",
   alternates: { canonical: "/privacy-policy/" },
 };
 
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
       <section id="who-we-are">
         <h2>Who we are and what this covers</h2>
         <p>
-          SaaSTaxCalc Inc. (“SaaSTaxCalc,” “we,” “us,” or “our”) operates saastaxcalc.com and the SaaSTaxCalc Exemption Certificate Manager. This Privacy Policy describes our information practices when you browse our public pages, use a tax calculator or readiness form, create or join an ECM workspace, submit a buyer certificate, contact support, subscribe to email updates, or use an optional AI-assisted feature. It applies to information we collect directly and information our service providers handle for us to run those activities.
+          SaaSTaxCalc (“SaaSTaxCalc,” “we,” “us,” or “our”) operates saastaxcalc.com and the SaaSTaxCalc Exemption Certificate Manager. This Privacy Policy describes our information practices when you browse our public pages, use a tax calculator or readiness form, create or join an ECM workspace, submit a buyer certificate, contact support, subscribe to email updates, or use an optional AI-assisted feature. It applies to information we collect directly and information our service providers handle for us to run those activities.
         </p>
         <p>
           ECM and the public calculator site serve different purposes. Calculator figures are calculated in your browser. ECM is an account-based service: workspace data is sent to our application and database so team members can retrieve it from their devices. The privacy practices for one service should not be assumed to describe the other.
@@ -223,7 +223,7 @@ export default function PrivacyPolicyPage() {
           We may update this notice when the service or its data practices change. We will change the “Updated” date above and, when a change materially affects how existing account information is used, provide additional notice where required. Continuing to use a service after an update does not waive rights that the law gives you.
         </p>
         <p>
-          For privacy questions, access or deletion requests, or DPA inquiries, contact SaaSTaxCalc Inc. at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a>. Please include “Privacy request” in the subject. Do not include passwords, full card details, or unnecessary certificate contents in your message.
+          For privacy questions, access or deletion requests, or DPA inquiries, contact SaaSTaxCalc at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a>. Please include “Privacy request” in the subject. Do not include passwords, full card details, or unnecessary certificate contents in your message.
         </p>
         <p className="policy-endnote">
           Other useful pages: <Link href="/terms/">Terms of Service</Link>, <Link href="/refund-policy/">Refund &amp; Cancellation Policy</Link>, <Link href="/disclaimer/">Tax Disclaimer</Link>, and <Link href="/security/">Security &amp; Data Retention</Link>.

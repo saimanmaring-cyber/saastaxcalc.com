@@ -507,8 +507,8 @@ export default function EcmHomePage() {
             <article className="stc-cap-card">
               <h3>California SB 122 (Effective Jan 1, 2027)</h3>
               <p>
-                Collect and track CA CDTFA-230 resale certificates, Multiple Points of Use
-                (CDTFA-230-MPU), and $5M Qualified Purchaser Direct Payment Permits (CDTFA-400-DP).
+                Collect and track CA CDTFA-230 resale certificates and $5M Qualified Purchaser Direct
+                Payment Permits (CDTFA-400-DP).
               </p>
             </article>
             <article className="stc-cap-card">
@@ -725,6 +725,75 @@ export default function EcmHomePage() {
             </Link>
           </p>
 
+          {/* Done-for-You Managed Service Option */}
+          <div
+            style={{
+              marginTop: "28px",
+              padding: "26px 28px",
+              borderRadius: "16px",
+              background: "#f6f8f3",
+              border: "1px solid #d5ddd0",
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "20px",
+            }}
+          >
+            <div style={{ flex: "1 1 320px", minWidth: 0 }}>
+              <span
+                style={{
+                  display: "inline-block",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: "#9a4a2e",
+                  background: "#f9ebe5",
+                  border: "1px solid #e6c6b8",
+                  borderRadius: "999px",
+                  padding: "3px 10px",
+                  marginBottom: "10px",
+                }}
+              >
+                DONE-FOR-YOU OPTION
+              </span>
+              <h3
+                style={{
+                  margin: "0 0 8px",
+                  fontSize: "21px",
+                  lineHeight: 1.25,
+                  color: "#1c2d23",
+                  fontWeight: 700,
+                }}
+              >
+                Want your certificate backlog cleared for you?
+              </h3>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: "14.5px",
+                  lineHeight: 1.55,
+                  color: "#46554b",
+                  maxWidth: "620px",
+                }}
+              >
+                Skip setting up software yourself. Start with a{" "}
+                <strong>$299 Audit-Risk Scan</strong> (one-time gap report on your exempt
+                customer list) or hand off chasing, checks, and renewals with our{" "}
+                <strong>$399/mo Managed Service</strong>.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+              <Link href="/contact/" className="stc-topo-pill-dark stc-cta-btn">
+                Request Managed Cleanup <ArrowRight size={14} />
+              </Link>
+              <Link href="/pricing/#managed" className="stc-topo-pill-light stc-cta-btn">
+                See Managed Details
+              </Link>
+            </div>
+          </div>
+
           {/* Security & Governance Block */}
           <div className="stc-security-block">
             <div className="stc-center-head stc-center-head--wide">
@@ -924,7 +993,7 @@ export default function EcmHomePage() {
           </div>
 
           <div className="stc-lfooter-bottom">
-            <p>© {new Date().getFullYear()} SaaSTaxCalc Inc. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} SaaSTaxCalc. All rights reserved.</p>
             <div className="stc-lfooter-legal">
               <Link href="/privacy-policy/">Privacy Policy</Link>
               <Link href="/terms/">Terms of Service</Link>

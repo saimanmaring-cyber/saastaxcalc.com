@@ -67,7 +67,7 @@ const jsonLd = {
       url: "https://saastaxcalc.com/about/",
       name: "About SaaSTaxCalc | Exemption Certificate Management Software",
       description:
-        "Learn how SaaSTaxCalc Inc. builds standalone 50-state exemption certificate management software ($29/mo) and free 2027 CA SB 122 & CO HB 26-1223 SaaS tax tools.",
+        "Learn how SaaSTaxCalc builds standalone 50-state exemption certificate management software ($29/mo) and free 2027 CA SB 122 & CO HB 26-1223 SaaS tax tools.",
       dateModified: "2026-12-14",
       mainEntity: {
         "@id": "https://saastaxcalc.com/#organization",

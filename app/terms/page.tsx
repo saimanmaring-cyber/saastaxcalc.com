@@ -40,7 +40,7 @@ export default function TermsOfServicePage() {
       <section id="agreement">
         <h2>Agreement and service scope</h2>
         <p>
-          These Terms of Service (“Terms”) are an agreement between SaaSTaxCalc Inc. (“SaaSTaxCalc,” “we,” “us,” or “our”) and the person or organization using saastaxcalc.com or our Exemption Certificate Manager (“ECM”). “You” means the person accepting these Terms and, when that person acts for a company, the company they represent. If you use the service for an organization, you confirm that you can accept these Terms for it.
+          These Terms of Service (“Terms”) are an agreement between SaaSTaxCalc (“SaaSTaxCalc,” “we,” “us,” or “our”) and the person or organization using saastaxcalc.com or our Exemption Certificate Manager (“ECM”). “You” means the person accepting these Terms and, when that person acts for a company, the company they represent. If you use the service for an organization, you confirm that you can accept these Terms for it.
         </p>
         <p>
           These Terms apply to the public website, calculators, educational pages and downloadable materials, and the authenticated ECM workspace, including customer, team, certificate, reporting, reminder, and buyer upload workflows. The <Link href="/privacy-policy/">Privacy Policy</Link> explains information handling. The <Link href="/refund-policy/">Refund &amp; Cancellation Policy</Link> explains trial, cancellation, and refund rules. If a separate signed agreement or data processing addendum applies to your organization, it controls where it expressly conflicts with these Terms for the subject it covers.
@@ -182,7 +182,7 @@ export default function TermsOfServicePage() {
           To the extent permitted by applicable law, SaaSTaxCalc will not be liable for indirect, incidental, special, exemplary, punitive, or consequential loss, loss of profit or data, business interruption, or tax, interest, or penalties resulting from a user’s tax decision or reliance on a tool. This does not exclude liability that the law does not allow us to exclude, including liability for fraud or intentional misconduct where applicable. The limits in this section apply regardless of the legal theory and even if a remedy does not fully compensate for a loss.
         </p>
         <p>
-          Because the correct scope of a monetary liability cap depends on the organization, transaction, and applicable law, these Terms do not invent a fixed dollar cap. Any cap agreed in a separate signed contract controls according to that contract.
+          To the extent permitted by applicable law, SaaSTaxCalc’s total aggregate liability arising out of or relating to the service or these Terms will not exceed the greater of (a) the total fees you actually paid to SaaSTaxCalc for the service during the twelve (12) months immediately before the event giving rise to the claim, or (b) one hundred US dollars ($100) for free tools or unpaid accounts. Any different cap agreed in a separate signed contract controls according to that contract.
         </p>
       </section>
 
@@ -202,7 +202,7 @@ export default function TermsOfServicePage() {
           If a court finds a specific term unenforceable, the remaining terms continue to apply to the extent allowed by law. A delay in enforcing a term does not waive the right to enforce it later. You may not assign your account or these Terms without our written permission, except as part of a permitted business reorganization; we may transfer these Terms as part of a sale or restructuring of the service, subject to applicable law.
         </p>
         <p>
-          For questions about these Terms, billing, or an account, contact SaaSTaxCalc Inc. at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a> or use the <Link href="/contact/">Contact page</Link>.
+          For questions about these Terms, billing, or an account, contact SaaSTaxCalc at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a> or use the <Link href="/contact/">Contact page</Link>.
         </p>
         <p className="policy-endnote">
           Related pages: <Link href="/privacy-policy/">Privacy Policy</Link>, <Link href="/refund-policy/">Refund &amp; Cancellation Policy</Link>, <Link href="/disclaimer/">Tax Disclaimer</Link>, and <Link href="/security/">Security &amp; Data Retention</Link>.

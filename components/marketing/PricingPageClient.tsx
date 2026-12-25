@@ -322,7 +322,7 @@ export function PricingPageClient() {
           </div>
           <div className="stc-pr-mobile-strip-item">
             <Shield size={18} strokeWidth={2.2} />
-            <span>Audit ready</span>
+            <span>Review ready</span>
           </div>
           <div className="stc-pr-mobile-strip-item">
             <InfinityIcon size={18} strokeWidth={2.2} />
@@ -331,6 +331,140 @@ export function PricingPageClient() {
           <div className="stc-pr-mobile-strip-item">
             <Headphones size={18} strokeWidth={2.2} />
             <span>Cancel anytime</span>
+          </div>
+        </section>
+
+        <section
+          id="managed"
+          aria-label="Done-for-you managed certificate service"
+          style={{
+            margin: "32px 0 12px",
+            padding: "28px 30px",
+            borderRadius: "18px",
+            background: "#f6f8f3",
+            border: "1px solid #d5ddd0",
+          }}
+        >
+          <div style={{ marginBottom: "18px" }}>
+            <span
+              style={{
+                display: "inline-block",
+                fontSize: "11px",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: "#9a4a2e",
+                background: "#f9ebe5",
+                border: "1px solid #e6c6b8",
+                borderRadius: "999px",
+                padding: "3px 10px",
+                marginBottom: "10px",
+              }}
+            >
+              DONE-FOR-YOU SERVICE
+            </span>
+            <h2
+              style={{
+                margin: "0 0 8px",
+                fontSize: "26px",
+                lineHeight: 1.2,
+                color: "#1c2d23",
+                fontWeight: 700,
+              }}
+            >
+              Prefer we clear your certificate backlog for you?
+            </h2>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "15px",
+                lineHeight: 1.55,
+                color: "#46554b",
+                maxWidth: "680px",
+              }}
+            >
+              Ideal for finance teams preparing for California SB 122 and Colorado HB 26-1223
+              without adding another tool to manage internally. We operate the workflow for you
+              and deliver organized, state-sorted review folders.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "16px",
+            }}
+          >
+            <article
+              style={{
+                background: "#ffffff",
+                border: "1px solid #d8e0d2",
+                borderRadius: "14px",
+                padding: "22px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "14px",
+              }}
+            >
+              <div>
+                <h3 style={{ margin: "0 0 4px", fontSize: "19px", color: "#1c2d23" }}>
+                  Audit-Risk Scan
+                </h3>
+                <div style={{ fontSize: "26px", fontWeight: 800, color: "#1c2d23", marginBottom: "8px" }}>
+                  $299 <span style={{ fontSize: "14px", fontWeight: 500, color: "#55665b" }}>one-time</span>
+                </div>
+                <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.55, color: "#46554b" }}>
+                  Send your exempt customer list and existing files. We identify missing forms,
+                  expired permits, and state mismatches, then hand back a clear gap report and
+                  prioritized cleanup checklist.
+                </p>
+              </div>
+              <a
+                href="/contact/"
+                className="stc-pr-card-cta stc-pr-card-cta--outline"
+                style={{ textAlign: "center", justifyContent: "center" }}
+              >
+                <span>Request Audit-Risk Scan</span>
+                <ArrowRight size={15} strokeWidth={2.2} />
+              </a>
+            </article>
+
+            <article
+              style={{
+                background: "#ffffff",
+                border: "1.5px solid #294c3a",
+                borderRadius: "14px",
+                padding: "22px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "14px",
+              }}
+            >
+              <div>
+                <h3 style={{ margin: "0 0 4px", fontSize: "19px", color: "#1c2d23" }}>
+                  Managed Certificate Service
+                </h3>
+                <div style={{ fontSize: "26px", fontWeight: 800, color: "#1c2d23", marginBottom: "8px" }}>
+                  $399 <span style={{ fontSize: "14px", fontWeight: 500, color: "#55665b" }}>/ month</span>
+                </div>
+                <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.55, color: "#46554b" }}>
+                  Hands-off collection, buyer follow-ups, completeness checks, renewal tracking,
+                  and state-sorted review folders—plus full read-only workspace access for your
+                  team and CPA.
+                </p>
+              </div>
+              <a
+                href="/contact/"
+                className="stc-pr-card-cta stc-pr-card-cta--solid"
+                style={{ textAlign: "center", justifyContent: "center" }}
+              >
+                <span>Book Managed Cleanup</span>
+                <ArrowRight size={15} strokeWidth={2.2} />
+              </a>
+            </article>
           </div>
         </section>
 
@@ -421,7 +555,7 @@ export function PricingPageClient() {
             <div className="stc-pr-why-item">
               <Shield size={22} strokeWidth={1.9} className="stc-pr-why-icon" />
               <div>
-                <h3 className="stc-pr-why-title">Audit ready</h3>
+                <h3 className="stc-pr-why-title">Review ready</h3>
                 <p className="stc-pr-why-desc">
                   Export ZIP, CSV &amp; state reports anytime.
                 </p>

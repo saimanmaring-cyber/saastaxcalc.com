@@ -31,7 +31,7 @@ export default function AboutPageClient() {
             </h1>
 
             <p className="ab3-hero-sub">
-              SaaSTaxCalc Inc. builds standalone exemption certificate management
+              SaaSTaxCalc builds standalone exemption certificate management
               software and free statutory tax tools for US B2B software
               companies. Starting at $29/mo with no annual lock-in—without
               replacing Stripe Tax, Chargebee, Paddle, or QuickBooks.
@@ -224,7 +224,7 @@ export default function AboutPageClient() {
                     </div>
                     <div>
                       <div className="ab3-vault-kpi-num">100%</div>
-                      <div className="ab3-vault-kpi-sub">Audit-Ready</div>
+                      <div className="ab3-vault-kpi-sub">Organized for Review</div>
                     </div>
                   </div>
 
@@ -574,7 +574,7 @@ export default function AboutPageClient() {
           <div className="ab3-facts-card">
             <div className="ab3-fact-row">
               <div className="ab3-fact-key">Legal Entity</div>
-              <div className="ab3-fact-val">SaaSTaxCalc Inc.</div>
+              <div className="ab3-fact-val">SaaSTaxCalc</div>
             </div>
             <div className="ab3-fact-row">
               <div className="ab3-fact-key">Primary Category</div>

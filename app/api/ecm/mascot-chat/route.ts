@@ -337,7 +337,7 @@ function buildDemoFallbackReply(message: string): {
   if (q.includes("zip") || q.includes("export") || q.includes("audit")) {
     return {
       reply:
-        "You can download an Audit-Ready ZIP packet sorted by state—including every PDF certificate, a master Excel workbook, and clean CSV indexes—directly from Reports & Analytics or Quick Actions.",
+        "You can download a state-sorted Review Packet ZIP—including every PDF certificate, a master Excel workbook, and clean CSV indexes—directly from Reports & Analytics or Quick Actions.",
       actions: [
         {
           label: "Open Reports & Exports",

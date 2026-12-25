@@ -1440,7 +1440,7 @@ function EcmReportsViewInner({
 
     if (reportId === "audit_zip") {
       const scopedCount = ws.customers.filter(matchesScope).length;
-      recordSavedRun(reportId, "Audit-Ready Certificate Export", "zip", scopedCount, scopeNorm);
+      recordSavedRun(reportId, "Review Packet Certificate Export", "zip", scopedCount, scopeNorm);
       onDownloadAuditZip(scopeNorm);
       return;
     }
@@ -1818,7 +1818,7 @@ function EcmReportsViewInner({
                     }}
                   >
                     <FolderArchive size={13} color="#193b25" />
-                    <span>Audit-Ready ZIP</span>
+                    <span>Review Packet ZIP</span>
                   </button>
                 </div>
               )}
@@ -2835,7 +2835,7 @@ function EcmReportsViewInner({
         <>
           <section className="ecm2-rep-panel">
             <div className="ecm2-rep-panel-head">
-              <h2>Audit-Ready Export Center</h2>
+              <h2>Export & Review Center</h2>
               <select
                 className="ecm2-rep-head-select"
                 value={exportStateScope}
@@ -2870,7 +2870,7 @@ function EcmReportsViewInner({
             <div className="ecm2-rep-export-grid">
               <div className="ecm2-rep-export-tile">
                 <FolderArchive size={20} color="#193b25" />
-                <strong>Audit-Ready ZIP Packet</strong>
+                <strong>State-Sorted Review ZIP Packet</strong>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "#465347" }}>
                   Includes all certificates, summary workbook, and state-ready CSVs.
                 </p>

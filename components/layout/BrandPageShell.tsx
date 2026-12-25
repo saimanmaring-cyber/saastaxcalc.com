@@ -174,7 +174,7 @@ export default function BrandPageShell({
             </div>
           </div>
           <div className="stc-lfooter-bottom">
-            <p>© {new Date().getFullYear()} SaaSTaxCalc Inc. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} SaaSTaxCalc. All rights reserved.</p>
             <div className="stc-lfooter-legal">
               <Link href="/privacy-policy/">Privacy Policy</Link>
               <Link href="/terms/">Terms of Service</Link>

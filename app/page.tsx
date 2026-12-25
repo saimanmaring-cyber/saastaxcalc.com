@@ -48,7 +48,7 @@ export default function HomePage() {
         "@type": "Organization",
         "@id": `${SITE_BASE}/#organization`,
         name: "SaaSTaxCalc",
-        legalName: "SaaSTaxCalc Inc.",
+        legalName: "SaaSTaxCalc",
         url: `${SITE_BASE}/`,
         logo: `${SITE_BASE}/icon-192.png`,
         description:

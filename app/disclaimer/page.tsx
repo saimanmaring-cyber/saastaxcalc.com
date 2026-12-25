@@ -40,7 +40,7 @@ export default function DisclaimerPage() {
       <section id="purpose">
         <h2>Purpose and audience</h2>
         <p>
-          SaaSTaxCalc Inc. publishes public calculators, rate information, research summaries, educational guides, readiness tools, and the Exemption Certificate Manager (“ECM”). These materials are intended to help SaaS businesses and finance teams organize questions about sales and use tax, economic nexus, digital products, and exemption records. They are not a substitute for reviewing a particular contract, product, invoice, buyer, location, or filing obligation.
+          SaaSTaxCalc publishes public calculators, rate information, research summaries, educational guides, readiness tools, and the Exemption Certificate Manager (“ECM”). These materials are intended to help SaaS businesses and finance teams organize questions about sales and use tax, economic nexus, digital products, and exemption records. They are not a substitute for reviewing a particular contract, product, invoice, buyer, location, or filing obligation.
         </p>
         <p>
           A page may summarize a law that has been enacted but is not yet effective, a proposed regulation, a published agency notice, or an administrative interpretation. We try to identify the date and source for important material, but tax law and agency guidance can change. The current official source and enacted text control over any summary on this site.

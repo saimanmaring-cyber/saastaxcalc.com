@@ -204,7 +204,7 @@ export default function RefundPolicyPage() {
           This policy is part of the <Link href="/terms/">Terms of Service</Link>. If a mandatory law gives you a refund or cancellation right that differs from this policy, that law applies. If a receipt or Dodo checkout page has a transaction-specific detail, keep it and contact us so we can resolve any conflict.
         </p>
         <p>
-          For a subscription question, cancellation request, or refund review, contact SaaSTaxCalc Inc. at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a>. We aim to respond to support messages within one to two business days, although a provider investigation may take longer.
+          For a subscription question, cancellation request, or refund review, contact SaaSTaxCalc at <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a>. We aim to respond to support messages within one to two business days, although a provider investigation may take longer.
         </p>
         <p className="policy-endnote">
           Also see the <Link href="/privacy-policy/">Privacy Policy</Link>, <Link href="/disclaimer/">Tax Disclaimer</Link>, and <Link href="/security/">Security &amp; Data Retention</Link>.

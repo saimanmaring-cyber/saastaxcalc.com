@@ -45,7 +45,7 @@ const READINESS_FAQS = [
   },
   {
     q: "What is inside the free The_US_Exemption_Certificate_Playbook.pdf?",
-    a: "The 14-page 2027 US Compliance Playbook covers 50-state statutory expiration rules (including Florida's annual Dec 31 resale deadline and Illinois/Pennsylvania renewal cycles), MTC vs. SSTGB Form F0003 acceptance, California SB 122, and Colorado HB 26-1223 - plus 6 reusable compliance worksheets (certificate inventory tracker, renewal calendar, CA SB 122 checklist, CO negotiated-license log, audit-response log, and 2027 quarterly planner). Get it free when you complete the assessment below, or download it directly at /The_US_Exemption_Certificate_Playbook.pdf.",
+    a: "The 2027 US Compliance Playbook (downloaded as a PDF field guide) covers key state expiration rules (including Florida's annual Dec 31 resale deadline and renewal cycles), MTC vs. SSTGB Form F0003 acceptance, California SB 122, and Colorado HB 26-1223, plus practical compliance checklists. Get it free when you complete the assessment below, or download it directly at /The_US_Exemption_Certificate_Playbook.pdf.",
   },
   {
     q: "How long does the 50-state audit readiness assessment take?",

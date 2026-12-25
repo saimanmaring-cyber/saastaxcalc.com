@@ -7175,7 +7175,7 @@ export default function EcmDashboardPage() {
                 showToast(
                   isUploadedCert
                     ? `Scanned uploaded ${resolvedForm} for ${result.buyerName}.`
-                    : `Verified handwritten ${resolvedForm} for ${result.buyerName} (98% audit-ready).`
+                    : `Checked handwritten ${resolvedForm} for ${result.buyerName} (98% complete — review before approving).`
                 );
               };
 

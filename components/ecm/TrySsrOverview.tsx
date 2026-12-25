@@ -84,7 +84,7 @@ export function TrySsrOverview() {
               details, verify required state fields, and approve or request a correction.
             </li>
             <li>
-              <strong>Preview audit-ready exports:</strong> See how certificates are organized by
+              <strong>Preview organized exports:</strong> See how certificates are organized by
               state alongside renewal alerts, nexus tracking, and 1-click Audit ZIP exports.
             </li>
           </ol>

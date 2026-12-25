@@ -929,7 +929,7 @@ export function EcmCustomerDetailDrawer({
                   ? "This customer is in nexus and has no valid certificate on file."
                   : "No valid exemption certificate is currently on file for this customer."
                 : liveSt === "expired"
-                ? "The certificate on file has expired. Request a renewed form to stay audit-ready."
+                ? "The certificate on file has expired. Request a renewed form to keep your records current."
                 : liveSt === "needs_fix"
                 ? "The submitted certificate has issues that need to be corrected before approval."
                 : "Send a renewal reminder before this certificate expires.";
