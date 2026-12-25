@@ -1087,7 +1087,7 @@ id: "seven-states-that-trip-up-founders",
             title: "Stripe Tax Complete (verified tiers)",
             lines: [
               "$90/mo billed annually: 200 tx/mo ($0.50 overage), 2,000 calc calls/mo ($0.05 extra), 2 registrations/yr, 4 filings/yr.",
-              "$430/mo billed annually: 1,000 tx/mo, 10,000 calc calls/mo, 4 registrations/yr, 12 filings/yr.",
+              "$430/mo billed annually: 1,000 tx/mo ($0.48 overage), 10,000 calc calls/mo ($0.05 extra), 4 registrations/yr, 12 filings/yr.",
               "US filing runs through TaxJar across 46 jurisdictions (45 states plus Washington, D.C.) and requires a US bank account.",
               "International filing runs through Taxually in supported countries. Higher tiers exist; confirm quotes directly on stripe.com/tax/pricing.",
             ],
@@ -1267,7 +1267,7 @@ id: "seven-states-that-trip-up-founders",
         ],
         bullets: [
           "Stay on Stripe Tax Basic if you bill strictly in Stripe, file in fewer than 3 US states, and your accountant already handles quarterly returns.",
-          "Pick Stripe Tax Complete ($90/mo) if you have 1 to 2 registered states, stay under 200 transactions a month, and want TaxJar or Taxually filing inside Stripe.",
+          "Pick Stripe Tax Complete ($90/mo) if you have 1 quarterly state (or up to 2 annual/semi-annual states), stay under 200 transactions a month, and want TaxJar or Taxually filing inside Stripe.",
           "Pick Anrok Starter ($100 per market per month) if you file in 5 to 15+ states or international VAT markets, bill across multiple tools (Stripe plus Chargebee or NetSuite), and want calculation, filing, remittance, and certificates on one bill.",
           "Pair Stripe Tax with SaaSTaxCalc.com ECM ($29 to $149/mo) if you want low-cost certificate collection and Audit ZIP exports without paying enterprise ECM fees or replacing Stripe Tax. Remember there is no auto-sync with Stripe Tax. If you have a certificate backlog before CA and CO rules start, we also offer a $299 one-time Audit-Risk Scan and a $399/mo Managed Certificate Service.",
         ],
@@ -1339,6 +1339,14 @@ id: "seven-states-that-trip-up-founders",
       {
         label: "Texas Comptroller — Data Processing & Rule 3.330",
         url: "https://comptroller.texas.gov/taxes/publications/96-259.php",
+      },
+      {
+        label: "Texas Comptroller — Form 01-339 (Resale & Exemption Certificate PDF)",
+        url: "https://comptroller.texas.gov/forms/01-339.pdf",
+      },
+      {
+        label: "New York DTF — Form ST-120 (Resale Certificate PDF)",
+        url: "https://www.tax.ny.gov/pdf/current_forms/st/st120_fill_in.pdf",
       },
       {
         label: "Florida DOR — Annual Resale Certificate (DR-13)",
