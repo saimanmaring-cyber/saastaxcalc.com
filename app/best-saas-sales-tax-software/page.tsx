@@ -1019,7 +1019,7 @@ export default function BestSoftwarePage() {
               <Link href="/blog/anrok-vs-stripe-tax/">
                 Anrok vs Stripe Tax cost breakdown for 2027
               </Link>{" "}
-              for side-by-side $1M, $2M, and $3M ARR math.
+              for published tiers, overage fees, and certificate workflows.
             </p>
 
             <div className="st-tool-pros-cons">

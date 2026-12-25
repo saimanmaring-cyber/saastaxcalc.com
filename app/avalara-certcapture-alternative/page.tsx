@@ -520,7 +520,7 @@ export default function AvalaraCertCaptureAlternativePage() {
             of the <Link href="/best-saas-sales-tax-software/">Best SaaS Sales Tax Software for 2027</Link>,
             check{" "}
             <Link href="/blog/anrok-vs-stripe-tax/">
-              Anrok vs Stripe Tax all-in pricing at $1M to $3M ARR
+              Anrok vs Stripe Tax pricing, overages, and filing costs
             </Link>
             , or read our{" "}
             <Link href="/blog/florida-dr-13-annual-resale-certificate-2027/">
