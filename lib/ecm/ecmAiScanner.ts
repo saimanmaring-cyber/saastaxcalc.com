@@ -264,7 +264,7 @@ function resolveAzureOpenAIConfig() {
   const endpoint = (process.env.AZURE_OPENAI_ENDPOINT || "").trim().replace(/\/+$/, "");
   const apiKey = (process.env.AZURE_OPENAI_API_KEY || "").trim();
   const deployment = (process.env.AZURE_OPENAI_DEPLOYMENT || "").trim();
-  const apiVersion = (process.env.AZURE_OPENAI_API_VERSION || "2024-10-21").trim();
+  const apiVersion = (process.env.AZURE_OPENAI_API_VERSION || "2025-04-01-preview").trim();
   if (!endpoint || !apiKey || !deployment) return { configured: false as const };
   return { configured: true as const, endpoint, apiKey, deployment, apiVersion };
 }
@@ -1219,6 +1219,8 @@ export async function scanCertificateWithAi(params: {
   // 2. Secondary: OpenAI Vision (for PNG/JPG/WebP images)
   if (openaiKey && mimeType.startsWith("image/")) {
     try {
+      const visionModel = (process.env.OPENAI_VISION_MODEL || "gpt-5-mini").trim();
+      const isReasoningOrNextGen = /^(o[134]|gpt-[56])/i.test(visionModel);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -1229,8 +1231,11 @@ export async function scanCertificateWithAi(params: {
         },
         signal: controller.signal,
         body: JSON.stringify({
-          model: "gpt-4o-mini",
-          temperature: 0.1,
+          model: visionModel,
+          ...(isReasoningOrNextGen
+            ? { max_completion_tokens: 900 }
+            : { temperature: 0.1, max_tokens: 900 }),
+          response_format: { type: "json_object" },
           messages: [
             {
               role: "user",

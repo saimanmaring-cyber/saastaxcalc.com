@@ -79,7 +79,7 @@ test('Azure OpenAI config resolution requires endpoint, key, and deployment', ()
       assert.ok(cfg);
       assert.equal(cfg.endpoint, 'https://demo.openai.azure.com');
       assert.equal(cfg.deployment, 'gpt-4o-mini');
-      assert.equal(cfg.apiVersion, '2024-10-21');
+      assert.equal(cfg.apiVersion, '2025-04-01-preview');
     }
   );
   // HTTP endpoints and malformed deployment names are rejected

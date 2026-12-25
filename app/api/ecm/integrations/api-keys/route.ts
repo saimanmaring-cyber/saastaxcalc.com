@@ -1,10 +1,10 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
-import { dispatchErpWebhook, ErpProvider, upsertErpConnection } from "@/lib/ecm/ecmErpStore";
+import { dispatchErpWebhook, ErpProvider, upsertErpConnection, validateSafeWebhookUrl } from "@/lib/ecm/ecmErpStore";
 import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
 import { generateOrgApiKey } from "@/lib/ecm/ecmQbo";
-import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
 import { getSupabaseServiceConfig, resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +33,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Admin permission required." }, { status: 403 });
   }
 
+  const rl = await checkRateLimitDistributed(`erp_api_keys:${getClientIp(req)}:${memberCtx.org.id}`, 20, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   const cfg = getSupabaseServiceConfig();
 
   if (body.action === "generate_key") {
@@ -59,11 +67,11 @@ export async function POST(req: Request) {
 
   if (body.action === "save_webhook") {
     const url = (body.webhookUrl || "").trim();
-    if (url && !/^https:\/\/.+/i.test(url)) {
-      return NextResponse.json(
-        { ok: false, error: "Webhook URL must start with https://" },
-        { status: 400 }
-      );
+    if (url) {
+      const checked = await validateSafeWebhookUrl(url);
+      if (!checked.ok) {
+        return NextResponse.json({ ok: false, error: checked.error }, { status: 400 });
+      }
     }
     const webhookSecret = url ? `whsec_${crypto.randomBytes(18).toString("hex")}` : null;
     const ok = await upsertErpConnection(memberCtx.org.id, "api_webhook", {

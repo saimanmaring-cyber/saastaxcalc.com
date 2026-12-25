@@ -64,7 +64,7 @@ async function releaseStaleWebhookLocks(
   try {
     const cutoffIso = new Date(nowMs - STALE_WEBHOOK_LOCK_MS).toISOString();
     const res = await fetch(
-      `${supabaseUrl}/rest/v1/dodo_webhook_events?status=eq.processing&received_at=lt.${encodeURIComponent(cutoffIso)}&select=webhook_id,event_type`,
+      `${supabaseUrl}/rest/v1/ecm_webhook_events?status=eq.processing&processed_at=lt.${encodeURIComponent(cutoffIso)}&select=webhook_id,event_type`,
       { headers, cache: "no-store" }
     );
     if (!res.ok) return 0;
@@ -76,7 +76,7 @@ async function releaseStaleWebhookLocks(
     for (const row of rows) {
       if (!row.webhook_id) continue;
       const patchRes = await fetch(
-        `${supabaseUrl}/rest/v1/dodo_webhook_events?webhook_id=eq.${encodeURIComponent(row.webhook_id)}&status=eq.processing`,
+        `${supabaseUrl}/rest/v1/ecm_webhook_events?webhook_id=eq.${encodeURIComponent(row.webhook_id)}&status=eq.processing`,
         {
           method: "PATCH",
           headers,

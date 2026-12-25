@@ -8,7 +8,7 @@ import {
   queryQboCustomers,
   refreshQboAccessToken,
 } from "@/lib/ecm/ecmQbo";
-import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
 import { getSupabaseServiceConfig, resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 import { computeLiveCustomerStatus } from "@/lib/ecm/ecmValidator";
 import { EcmCustomer } from "@/lib/ecm/ecmTypes";
@@ -36,6 +36,14 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { ok: false, error: "Your role does not have permission to run ERP sync." },
       { status: 403 }
+    );
+  }
+
+  const rl = await checkRateLimitDistributed(`qbo_sync:${getClientIp(req)}:${memberCtx.org.id}`, 10, 5 * 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many sync requests. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
     );
   }
 
@@ -225,7 +233,7 @@ export async function POST(req: Request) {
       flaggedSample,
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "QuickBooks sync failed.";
+    console.error("[qbo/sync] failed:", err);
     await insertErpSyncLog({
       orgId: memberCtx.org.id,
       provider: "quickbooks",
@@ -234,8 +242,11 @@ export async function POST(req: Request) {
       customersPulled: 0,
       customersPushed: 0,
       flaggedCount: 0,
-      summary: msg,
+      summary: "QuickBooks sync failed. Check server logs for details.",
     });
-    return NextResponse.json({ ok: false, error: msg }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: "QuickBooks sync failed. Please try again shortly." },
+      { status: 500 }
+    );
   }
 }

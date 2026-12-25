@@ -19,7 +19,7 @@ export function resolveAzureOpenAiConfig(): AzureOpenAiConfig | null {
   if (!endpoint || !apiKey || !deployment) return null;
   if (!/^https:\/\/.+/.test(endpoint)) return null;
   if (!/^[A-Za-z0-9][A-Za-z0-9._~-]{1,63}$/.test(deployment)) return null;
-  const apiVersion = cleanEnv(process.env.AZURE_OPENAI_API_VERSION) || "2024-10-21";
+  const apiVersion = cleanEnv(process.env.AZURE_OPENAI_API_VERSION) || "2025-04-01-preview";
   return { endpoint, apiKey, deployment, apiVersion };
 }
 

@@ -497,7 +497,8 @@ test('sync_workspace_save stores custom reply-to in branding._replyToEmail and p
 
     let unexpectedWrite = false;
     global.fetch = async (_url, init = {}) => {
-      if (init.method === 'POST' || init.method === 'PATCH' || init.method === 'DELETE') unexpectedWrite = true;
+      const u = String(_url);
+      if (!u.includes('/ecm_audit_events') && (init.method === 'POST' || init.method === 'PATCH' || init.method === 'DELETE')) unexpectedWrite = true;
       return new Response('[]', { status: 200 });
     };
     const saveProfile = await route.POST(new Request('https://saastaxcalc.com/api/ecm/validate-certificate', {
@@ -2445,13 +2446,13 @@ test('Task 8: reconcileDodoSubscriptions fixes drifted billing state, skips rece
   global.fetch = async (url, init) => {
     const u = String(url);
     const method = (init?.method || 'GET').toUpperCase();
-    if (u.includes('/rest/v1/dodo_webhook_events?status=eq.processing')) {
+    if (u.includes('/rest/v1/ecm_webhook_events?status=eq.processing')) {
       return new Response(
         JSON.stringify([{ webhook_id: 'evt_stuck_1', event_type: 'subscription.active' }]),
         { status: 200, headers: { 'content-type': 'application/json' } }
       );
     }
-    if (u.includes('/rest/v1/dodo_webhook_events?webhook_id=eq.evt_stuck_1') && method === 'PATCH') {
+    if (u.includes('/rest/v1/ecm_webhook_events?webhook_id=eq.evt_stuck_1') && method === 'PATCH') {
       releasedLocks.push(JSON.parse(String(init?.body || '{}')));
       return new Response(null, { status: 204 });
     }

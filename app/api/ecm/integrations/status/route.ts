@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
 import { resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 import { listErpConnections, listErpSyncLogs } from "@/lib/ecm/ecmErpStore";
 import { getIntuitConfig } from "@/lib/ecm/ecmQbo";
@@ -20,6 +20,14 @@ export async function GET(req: Request) {
   });
   if (!memberCtx) {
     return NextResponse.json({ ok: false, error: "Workspace session not found." }, { status: 401 });
+  }
+
+  const rl = await checkRateLimitDistributed(`erp_status:${getClientIp(req)}:${memberCtx.org.id}`, 60, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
   }
 
   const [connections, syncLogs] = await Promise.all([

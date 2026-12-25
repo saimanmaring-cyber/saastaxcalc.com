@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
 import { upsertErpConnection } from "@/lib/ecm/ecmErpStore";
 import { isTrustedRequestOrigin } from "@/lib/ecm/ecmOrigin";
-import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
 import { getSupabaseServiceConfig, resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +23,14 @@ export async function POST(req: Request) {
   });
   if (!memberCtx || !memberCtx.perms.canManageTeam) {
     return NextResponse.json({ ok: false, error: "Admin permission required." }, { status: 403 });
+  }
+
+  const rl = await checkRateLimitDistributed(`qbo_disconnect:${getClientIp(req)}:${memberCtx.org.id}`, 10, 10 * 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
   }
 
   await upsertErpConnection(memberCtx.org.id, "quickbooks", {

@@ -527,6 +527,10 @@ async function testTask3CronRenewalsAndFollowUpRules() {
           savedFollowUpRules = next?.followUpRules || [];
           return { ok: true, branding: next };
         },
+        cloneBrandingMap: (cur, key) => {
+          const raw = cur && typeof cur[key] === "object" && cur[key] !== null ? cur[key] : {};
+          return { ...raw };
+        },
       },
       "@/lib/ecm/ecmAuditLog": { writeAuditEvent: async () => {} },
       "@/lib/ecm/ecmRedisCache": { invalidateWorkspaceLoadCacheNow: async () => {} },
@@ -536,6 +540,7 @@ async function testTask3CronRenewalsAndFollowUpRules() {
       },
       "@/lib/ecm/ecmServerOrg": {
         getOrgComplianceReplyTo: () => "tax@crontest.com",
+        getOrgOwnerEmail: (org) => org?.reply_to_email || "tax@crontest.com",
         getServerOrgTrialSummary: () => ({ isLocked: false }),
         resolveMemberOrgContext: async () => null,
         resolveRequestedOrgContext: async () => null,
@@ -617,7 +622,8 @@ function testTask5PaginationAndUsersSorting() {
     path.join(process.cwd(), "app/api/ecm/validate-certificate/route.ts"),
     "utf8"
   );
-  assert.match(routeSrc, /ecm_email_logs\?org_id=eq\.\$\{encodeURIComponent\(orgId\)\}&select=\*&order=sent_at\.desc&limit=250/);
+  assert.match(routeSrc, /fetchAllRestRows/);
+  assert.match(routeSrc, /ecm_email_logs\?org_id=eq\.\$\{encodeURIComponent\(orgId\)\}&select=\*&order=sent_at\.desc,id\.desc/);
 
   const dashboardSrc = fs.readFileSync(
     path.join(process.cwd(), "app/exemptions/dashboard/page.tsx"),

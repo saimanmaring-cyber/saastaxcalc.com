@@ -1,18 +1,31 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
+import { checkRateLimitDistributed, getClientIp, getSessionFromRequest } from "@/lib/ecm/ecmServerAuth";
 import { resolveRequestedOrgContext } from "@/lib/ecm/ecmServerOrg";
 import { buildQboAuthorizeUrl, getIntuitConfig } from "@/lib/ecm/ecmQbo";
 
 export const dynamic = "force-dynamic";
 
-function signOAuthState(payload: string): string {
-  const secret = (
+function getOAuthStateSecret(): string {
+  const configured = (
     process.env.ECM_SESSION_SECRET ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    "saastaxcalc-local-dev-secret"
-  ).trim();
-  return crypto.createHmac("sha256", secret).update(payload).digest("base64url");
+    ""
+  )
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .trim();
+  if (!configured) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Missing server signing secret in production environment.");
+    }
+    return "saastaxcalc-local-dev-secret";
+  }
+  return configured;
+}
+
+function signOAuthState(payload: string): string {
+  return crypto.createHmac("sha256", getOAuthStateSecret()).update(payload).digest("base64url");
 }
 
 export async function GET(req: Request) {
@@ -33,6 +46,14 @@ export async function GET(req: Request) {
     return NextResponse.json(
       { ok: false, error: "Only workspace owners/admins can connect QuickBooks Online." },
       { status: 403 }
+    );
+  }
+
+  const rl = await checkRateLimitDistributed(`qbo_connect:${getClientIp(req)}:${memberCtx.org.id}`, 15, 10 * 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many connection attempts. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
     );
   }
 

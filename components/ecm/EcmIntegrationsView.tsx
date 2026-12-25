@@ -213,6 +213,8 @@ export function EcmIntegrationsView({
     const qboState = params.get("qbo");
     if (qboState === "connected") {
       onToast("QuickBooks Online is now connected.");
+    } else if (qboState === "unconfigured") {
+      onToast("QuickBooks Online is not configured on this server yet.");
     } else if (qboState === "error" || qboState === "invalid_state") {
       onToast("QuickBooks connection didn't go through. Please try again.");
     }
@@ -283,10 +285,13 @@ export function EcmIntegrationsView({
         credentials: "same-origin",
         body: JSON.stringify({ orgId: ws.org.id }),
       });
-      if (res.ok) {
-        onToast("QuickBooks Online disconnected.");
-        await loadStatus();
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || data.ok === false) {
+        onToast(data.error || "Couldn't disconnect QuickBooks right now.");
+        return;
       }
+      onToast("QuickBooks Online disconnected.");
+      await loadStatus();
     } catch {
       onToast("Couldn't disconnect QuickBooks right now.");
     }
@@ -365,10 +370,13 @@ export function EcmIntegrationsView({
         credentials: "same-origin",
         body: JSON.stringify({ orgId: ws.org.id, action: "request_beta", provider }),
       });
-      if (res.ok) {
-        onToast(`You're on the early-access list for ${labels[provider]}.`);
-        await loadStatus();
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || data.ok === false) {
+        onToast(data.error || "Couldn't submit your request right now.");
+        return;
       }
+      onToast(`You're on the early-access list for ${labels[provider]}.`);
+      await loadStatus();
     } catch {
       onToast("Couldn't submit your request right now.");
     }

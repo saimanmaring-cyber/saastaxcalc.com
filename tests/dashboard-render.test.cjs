@@ -173,10 +173,10 @@ if (allM && partsM && missM) {
 console.log("\nEmpty state (no customers)");
 const emptyHtml = render({ ws: { ...ws, customers: [] } });
 const emptyTxt = text(emptyHtml);
-const emptyMsg = (emptyTxt.match(/Add a customer to start tracking[^.]*\./) || [""])[0];
+const emptyMsg = (emptyTxt.match(/Add (?:a|your first) customer to start[^.]*\./) || [""])[0];
 check(
   "empty queue does not claim every customer is valid when there are none",
-  /Add a customer to start tracking/.test(emptyTxt) && !/valid exemption certificate on file/.test(emptyTxt),
+  /Add (?:a|your first) customer to start/.test(emptyTxt) && !/valid exemption certificate on file/.test(emptyTxt),
   emptyMsg.trim().slice(0, 120)
 );
 

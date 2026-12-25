@@ -56,7 +56,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, error: "Database not configured." }, { status: 500 });
   }
 
-  const escapeIlike = (val: string) => val.replace(/[\\%_]/g, "\\$&");
+  const escapeIlike = (val: string) => val.replace(/[\\%_*]/g, "\\$&");
   const filter = email
     ? `contact_email=ilike.${encodeURIComponent(escapeIlike(email))}`
     : `company_name=ilike.${encodeURIComponent(escapeIlike(company))}`;

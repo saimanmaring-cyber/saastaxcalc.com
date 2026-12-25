@@ -110,8 +110,9 @@ export async function POST(req: Request) {
 
   const cfg = getSupabaseServiceConfig();
   if (!cfg) {
+    console.error("[admin/auth] Missing Supabase service configuration.");
     return NextResponse.json(
-      { ok: false, error: "Supabase service configuration is missing in .env.local." },
+      { ok: false, error: "Authentication service is not configured on this server." },
       { status: 500 }
     );
   }
@@ -178,8 +179,9 @@ export async function POST(req: Request) {
 
     if (!createRes.ok) {
       const errTxt = await createRes.text().catch(() => "");
+      console.error("[admin/auth] Failed to create founder login:", createRes.status, errTxt);
       return NextResponse.json(
-        { ok: false, error: `Could not create founder login: ${errTxt || createRes.status}` },
+        { ok: false, error: "Could not create founder login. Please check the server logs." },
         { status: 500 }
       );
     }
@@ -194,8 +196,9 @@ export async function POST(req: Request) {
 
   // Standard password sign-in via Supabase Auth
   if (!cfg.anonKey) {
+    console.error("[admin/auth] Missing Supabase anon key configuration.");
     return NextResponse.json(
-      { ok: false, error: "NEXT_PUBLIC_SUPABASE_ANON_KEY is missing in .env.local." },
+      { ok: false, error: "Authentication service is not configured on this server." },
       { status: 500 }
     );
   }
