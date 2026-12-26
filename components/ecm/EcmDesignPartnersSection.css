@@ -217,16 +217,17 @@
   color: #d49b24;
 }
 
-/* Handwritten-style natural review text */
+/* Clean, readable review quote matching the site's sans-serif typography */
 .stc-rev-quote {
   margin: 0;
-  font-family: var(--font-handwritten), "Bradley Hand", "Segoe Print", cursive;
-  font-size: 20px;
-  line-height: 1.32;
-  font-weight: 500;
-  color: #17231d;
+  font-family: inherit;
+  font-size: 13.8px;
+  line-height: 1.56;
+  font-weight: 450;
+  color: #25332a;
+  letter-spacing: -0.005em;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -279,9 +280,9 @@
   }
 
   .stc-rev-quote {
-    font-size: 18.5px;
-    line-height: 1.34;
-    -webkit-line-clamp: 5;
+    font-size: 13.5px;
+    line-height: 1.54;
+    -webkit-line-clamp: 6;
   }
 }
 
