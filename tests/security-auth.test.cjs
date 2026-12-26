@@ -2748,7 +2748,7 @@ test('Self-serve delete-workspace enforces origin, owner role, company-name conf
 
     // 6. Verify SQL migration contains RLS and revokes
     const migrationSql = fs.readFileSync(
-      path.resolve(process.cwd(), 'supabase/migrations/20261226000100_ecm_workspace_deletion_log.sql'),
+      path.resolve(process.cwd(), 'supabase/migrations/20261226000200_ecm_workspace_deletion_log.sql'),
       'utf8'
     );
     assert.match(migrationSql, /ecm_workspace_deletion_logs/);
