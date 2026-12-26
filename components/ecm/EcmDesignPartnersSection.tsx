@@ -1,281 +1,202 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowRight, Check, CheckCircle2, Sparkles } from "lucide-react";
-import { VERIFIED_TESTIMONIALS } from "@/data/verifiedTestimonials";
+import React, { useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { VERIFIED_TESTIMONIALS, type VerifiedTestimonial } from "@/data/verifiedTestimonials";
 import "@/components/ecm/EcmDesignPartnersSection.css";
 
-const VOLUME_OPTIONS = [
-  "Under 50 exempt customers",
-  "50–250 exempt customers",
-  "250+ exempt customers",
-  "CPA firm / multiple client entities",
-];
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
+}
+
+function StarRating({ rating }: { rating: number }) {
+  const safeRating = Math.max(1, Math.min(5, Math.round(rating)));
+  return (
+    <span className="stc-rev-stars" aria-label={`${safeRating} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, idx) => (
+        <span
+          key={idx}
+          className={idx < safeRating ? "stc-rev-star is-filled" : "stc-rev-star"}
+          aria-hidden="true"
+        >
+          ★
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export function EcmDesignPartnersSection() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [company, setCompany] = useState("");
-  const [volume, setVolume] = useState(VOLUME_OPTIONS[0]);
-  const [notes, setNotes] = useState("");
-  const [website, setWebsite] = useState(""); // Honeypot
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [submittedTicket, setSubmittedTicket] = useState<string | null>(null);
+  const reviews = VERIFIED_TESTIMONIALS;
+  const total = reviews.length;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
-  const hasQuotes = VERIFIED_TESTIMONIALS.length > 0;
+  const goPrev = () => setActiveIndex((i) => (i - 1 + total) % total);
+  const goNext = () => setActiveIndex((i) => (i + 1) % total);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (busy) return;
-    setError(null);
+  if (total === 0) {
+    return (
+      <section
+        className="stc-rev-section"
+        id="design-partners"
+        aria-labelledby="stc-partners-heading"
+      >
+        <div className="stc-container">
+          <div className="stc-rev-canvas stc-rev-canvas--compact">
+            <div className="stc-rev-grain" aria-hidden="true" />
+            <div className="stc-rev-inner stc-rev-invite">
+              <div className="stc-rev-invite-copy">
+                <h2 id="stc-partners-heading" className="stc-rev-title">
+                  January founding partners (5 spots)
+                </h2>
+                <p className="stc-rev-sub">
+                  We don&apos;t publish fake reviews. Join our January cohort for 90 days free on
+                  Growth or CPA &amp; Firm with hands-on backlog import, and share a real review if
+                  we earn it.
+                </p>
+              </div>
+              <div className="stc-rev-invite-actions">
+                <Link
+                  href="/contact/?topic=January%20Founding%20Partner"
+                  className="stc-rev-btn-gold"
+                >
+                  Apply for a spot
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
-    const cleanName = name.trim();
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanCompany = company.trim();
-    if (!cleanName || !cleanEmail || !cleanCompany) {
-      setError("Please fill in your name, work email, and company name.");
-      return;
-    }
+  const prevIndex = (activeIndex - 1 + total) % total;
+  const nextIndex = (activeIndex + 1) % total;
 
-    setBusy(true);
-    try {
-      const composedMessage = [
-        "January Founding Design Partner Application",
-        `Company: ${cleanCompany}`,
-        `Exempt customer volume: ${volume}`,
-        notes.trim() ? `Notes: ${notes.trim()}` : "Notes: Interested in joining the January cohort.",
-      ].join("\n");
+  const visibleSlots: Array<{
+    item: VerifiedTestimonial;
+    index: number;
+    position: "left" | "center" | "right";
+  }> =
+    total === 1
+      ? [{ item: reviews[0], index: 0, position: "center" }]
+      : [
+          { item: reviews[prevIndex], index: prevIndex, position: "left" },
+          { item: reviews[activeIndex], index: activeIndex, position: "center" },
+          { item: reviews[nextIndex], index: nextIndex, position: "right" },
+        ];
 
-      const res = await fetch("/api/contact/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: cleanName,
-          email: cleanEmail,
-          company: cleanCompany,
-          topic: "January Founding Design Partner Application",
-          message: composedMessage,
-          website,
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        ticketId?: string;
-        error?: string;
-      };
-      if (!res.ok || !data?.ok) {
-        setError(data?.error || "Could not submit your application right now. Please try again.");
-        return;
-      }
-      setSubmittedTicket(data.ticketId || "RECEIVED");
-    } catch {
-      setError("Network error while sending your application. Please try again.");
-    } finally {
-      setBusy(false);
-    }
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || total <= 1) return;
+    const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+    touchStartX.current = null;
+    if (delta > 40) goPrev();
+    else if (delta < -40) goNext();
   };
 
   return (
     <section
-      className="stc-partners-section"
-      id="design-partners"
-      aria-labelledby="stc-partners-heading"
+      className="stc-rev-section"
+      id="reviews"
+      aria-labelledby="stc-reviews-heading"
     >
       <div className="stc-container">
-        {hasQuotes ? (
-          <div className="stc-testimonials-wrap">
-            <div className="stc-center-head stc-center-head--wide">
-              <span className="stc-pill-tag">CUSTOMER STORIES</span>
-              <h2 id="stc-partners-heading" className="stc-h2">
-                Trusted by B2B SaaS finance teams and CPAs
-              </h2>
-            </div>
+        <div className="stc-rev-canvas">
+          <div className="stc-rev-grain" aria-hidden="true" />
+          <div className="stc-rev-inner">
+            <div className="stc-rev-head">
+              <div>
+                <h2 id="stc-reviews-heading" className="stc-rev-title">
+                  What finance teams say
+                </h2>
+                <p className="stc-rev-sub">
+                  Verified customer reviews from B2B SaaS finance and CPA teams.
+                </p>
+              </div>
 
-            <div className="stc-testimonials-grid">
-              {VERIFIED_TESTIMONIALS.map((item) => (
-                <figure key={item.id} className="stc-testimonial-card">
-                  {item.highlightMetric && (
-                    <span className="stc-testimonial-metric">{item.highlightMetric}</span>
-                  )}
-                  <blockquote className="stc-testimonial-quote">
-                    &ldquo;{item.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="stc-testimonial-author">
-                    <strong>{item.authorName}</strong>
-                    <span>
-                      {item.authorRole}, {item.companyName}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="stc-partners-card">
-            <div className="stc-partners-copy">
-              <span className="stc-partners-badge">
-                <Sparkles size={13} /> January Cohort · 5 Spots Open
-              </span>
-              <h2 id="stc-partners-heading" className="stc-partners-h2">
-                Join our January Founding Design Partner cohort
-              </h2>
-              <p className="stc-partners-lead">
-                We&apos;re onboarding 3 to 5 B2B SaaS finance teams and CPA firms preparing for
-                2027 sales tax rules. Rather than filling this page with made-up testimonials,
-                we&apos;d rather help clean up your certificate backlog and earn a real quote.
-              </p>
-
-              <ul className="stc-partners-perks">
-                <li>
-                  <span className="stc-partners-check" aria-hidden="true">
-                    <Check size={13} strokeWidth={2.6} />
+              {total > 1 && (
+                <div className="stc-rev-nav" aria-label="Review slider controls">
+                  <span className="stc-rev-counter">
+                    {activeIndex + 1} / {total}
                   </span>
-                  <div>
-                    <strong>90 days free on Growth or CPA &amp; Firm</strong>
-                    <span>Full access to 50-state eSign, renewal alerts, and Audit ZIP exports.</span>
-                  </div>
-                </li>
-                <li>
-                  <span className="stc-partners-check" aria-hidden="true">
-                    <Check size={13} strokeWidth={2.6} />
-                  </span>
-                  <div>
-                    <strong>Hands-on onboarding &amp; backlog import</strong>
-                    <span>We help import your current exempt customer list and set up your first batch.</span>
-                  </div>
-                </li>
-                <li>
-                  <span className="stc-partners-check" aria-hidden="true">
-                    <Check size={13} strokeWidth={2.6} />
-                  </span>
-                  <div>
-                    <strong>Direct founder line &amp; roadmap input</strong>
-                    <span>Share candid feedback — and if you love it, a short named quote for this page.</span>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div className="stc-partners-form-shell">
-              {submittedTicket ? (
-                <div className="stc-partners-success" role="status">
-                  <div className="stc-partners-success-ico" aria-hidden="true">
-                    <CheckCircle2 size={24} />
-                  </div>
-                  <h3>Application received</h3>
-                  <p>
-                    Thanks, <strong>{name.trim() || "friend"}</strong>. We&apos;ve logged your
-                    request (ref <strong>{submittedTicket}</strong>) and sent a confirmation to{" "}
-                    <strong>{email.trim()}</strong>. We&apos;ll reply within one business day to
-                    schedule your onboarding.
-                  </p>
-                </div>
-              ) : (
-                <form className="stc-partners-form" onSubmit={handleSubmit}>
-                  <div className="stc-partners-form-head">
-                    <h3>Apply for a January spot</h3>
-                    <p>Takes 30 seconds · No credit card or long-term commitment.</p>
-                  </div>
-
-                  {/* Honeypot field for bot filtering */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    aria-hidden="true"
-                    style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px" }}
-                  />
-
-                  <div className="stc-partners-field-row">
-                    <div className="stc-partners-field">
-                      <label htmlFor="dp-name">Your name</label>
-                      <input
-                        id="dp-name"
-                        type="text"
-                        placeholder="Jordan Lee"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                        disabled={busy}
-                      />
-                    </div>
-                    <div className="stc-partners-field">
-                      <label htmlFor="dp-email">Work email</label>
-                      <input
-                        id="dp-email"
-                        type="email"
-                        placeholder="jordan@company.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        disabled={busy}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="stc-partners-field-row">
-                    <div className="stc-partners-field">
-                      <label htmlFor="dp-company">Company or firm</label>
-                      <input
-                        id="dp-company"
-                        type="text"
-                        placeholder="Acme Cloud Inc."
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        required
-                        disabled={busy}
-                      />
-                    </div>
-                    <div className="stc-partners-field">
-                      <label htmlFor="dp-volume">Exempt customer volume</label>
-                      <select
-                        id="dp-volume"
-                        value={volume}
-                        onChange={(e) => setVolume(e.target.value)}
-                        disabled={busy}
-                      >
-                        {VOLUME_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="stc-partners-field">
-                    <label htmlFor="dp-notes">
-                      What are you looking to clean up? <span className="is-opt">(Optional)</span>
-                    </label>
-                    <input
-                      id="dp-notes"
-                      type="text"
-                      placeholder="e.g. Stripe Tax exempt customers, CA/CO 2027 prep, renewal tracking"
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      disabled={busy}
-                    />
-                  </div>
-
-                  {error && (
-                    <div className="stc-partners-error" role="alert">
-                      {error}
-                    </div>
-                  )}
-
-                  <button type="submit" className="stc-partners-submit" disabled={busy}>
-                    {busy ? "Sending application…" : "Apply for Founding Partner Spot"}{" "}
-                    <ArrowRight size={14} />
+                  <button
+                    type="button"
+                    className="stc-rev-nav-btn"
+                    onClick={goPrev}
+                    aria-label="Previous review"
+                  >
+                    Prev
                   </button>
-                </form>
+                  <button
+                    type="button"
+                    className="stc-rev-nav-btn"
+                    onClick={goNext}
+                    aria-label="Next review"
+                  >
+                    Next
+                  </button>
+                </div>
               )}
             </div>
+
+            <div
+              className="stc-rev-stage"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Customer reviews"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              {visibleSlots.map(({ item, index, position }) => {
+                const isCenter = position === "center";
+                return (
+                  <article
+                    key={`${item.id}-${position}`}
+                    className={`stc-rev-card is-${position}`}
+                    aria-hidden={!isCenter}
+                    onClick={!isCenter ? () => setActiveIndex(index) : undefined}
+                  >
+                    <div className="stc-rev-card-top">
+                      <div className="stc-rev-avatar">
+                        {item.avatarUrl ? (
+                          <Image
+                            src={item.avatarUrl}
+                            alt={item.authorName}
+                            width={52}
+                            height={52}
+                            unoptimized
+                          />
+                        ) : (
+                          <span>{getInitials(item.authorName)}</span>
+                        )}
+                      </div>
+                      <div className="stc-rev-person">
+                        <h3>{item.authorName}</h3>
+                        <p className="stc-rev-role">
+                          {item.authorRole}, {item.companyName}
+                        </p>
+                        <StarRating rating={item.rating} />
+                      </div>
+                    </div>
+
+                    <p className="stc-rev-quote">&ldquo;{item.quote}&rdquo;</p>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
