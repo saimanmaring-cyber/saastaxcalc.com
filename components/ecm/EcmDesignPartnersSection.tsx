@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { VERIFIED_TESTIMONIALS, type VerifiedTestimonial } from "@/data/verifiedTestimonials";
+import { VERIFIED_TESTIMONIALS } from "@/data/verifiedTestimonials";
 import "@/components/ecm/EcmDesignPartnersSection.css";
+
+const AUTO_ADVANCE_MS = 4200;
 
 function getInitials(name: string): string {
   return name
@@ -36,7 +38,24 @@ export function EcmDesignPartnersSection() {
   const reviews = VERIFIED_TESTIMONIALS;
   const total = reviews.length;
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (total <= 1 || isPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setActiveIndex((i) => (i + 1) % total);
+    }, AUTO_ADVANCE_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isPaused, total]);
 
   if (total === 0) return null;
 
@@ -46,29 +65,25 @@ export function EcmDesignPartnersSection() {
   const goPrev = () => setActiveIndex((i) => (i - 1 + total) % total);
   const goNext = () => setActiveIndex((i) => (i + 1) % total);
 
-  const visibleSlots: Array<{
-    item: VerifiedTestimonial;
-    index: number;
-    position: "left" | "center" | "right";
-  }> =
-    total === 1
-      ? [{ item: reviews[0], index: 0, position: "center" }]
-      : [
-          { item: reviews[prevIndex], index: prevIndex, position: "left" },
-          { item: reviews[activeIndex], index: activeIndex, position: "center" },
-          { item: reviews[nextIndex], index: nextIndex, position: "right" },
-        ];
-
   const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
+    setIsPaused(false);
     if (touchStartX.current === null || total <= 1) return;
     const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
     touchStartX.current = null;
-    if (delta > 40) goPrev();
-    else if (delta < -40) goNext();
+    if (delta > 36) goPrev();
+    else if (delta < -36) goNext();
+  };
+
+  const getPosition = (index: number): "center" | "left" | "right" | "hidden" => {
+    if (index === activeIndex) return "center";
+    if (total > 1 && index === prevIndex) return "left";
+    if (total > 1 && index === nextIndex) return "right";
+    return "hidden";
   };
 
   return (
@@ -85,10 +100,16 @@ export function EcmDesignPartnersSection() {
           </h2>
         </div>
 
-        <div className="stc-rev-stage-row">
+        <div
+          className="stc-rev-stage-row"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+        >
           <button
             type="button"
-            className="stc-rev-arrow"
+            className="stc-rev-arrow stc-rev-arrow-prev"
             onClick={goPrev}
             aria-label="Previous review"
           >
@@ -102,15 +123,18 @@ export function EcmDesignPartnersSection() {
             aria-label="Customer reviews"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => setIsPaused(false)}
           >
-            {visibleSlots.map(({ item, index, position }) => {
+            {reviews.map((item, index) => {
+              const position = getPosition(index);
               const isCenter = position === "center";
+              const isSide = position === "left" || position === "right";
               return (
                 <article
-                  key={`${item.id}-${position}`}
+                  key={item.id}
                   className={`stc-rev-card is-${position}`}
                   aria-hidden={!isCenter}
-                  onClick={!isCenter ? () => setActiveIndex(index) : undefined}
+                  onClick={isSide ? () => setActiveIndex(index) : undefined}
                 >
                   <div className="stc-rev-card-top">
                     <div className="stc-rev-avatar">
@@ -146,7 +170,7 @@ export function EcmDesignPartnersSection() {
 
           <button
             type="button"
-            className="stc-rev-arrow"
+            className="stc-rev-arrow stc-rev-arrow-next"
             onClick={goNext}
             aria-label="Next review"
           >

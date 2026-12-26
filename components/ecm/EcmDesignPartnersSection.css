@@ -1,8 +1,7 @@
 /* ==========================================================================
    SaaSTaxCalc — Minimalist Frosted-Glass 3D Review Spotlight
    Blended natively on the light sage-cream (#f3f5ec) page — zero dark box.
-   Equal-width cards scaled in 3D perspective so side cards are always neatly
-   smaller and softly faded into the background.
+   Equal-width cards scaled in 3D perspective on desktop, tablet, and mobile.
    ========================================================================== */
 
 .stc-rev-section {
@@ -20,6 +19,7 @@
 
 /* Row with Centered Left & Right Frosted-Glass Toggle Buttons */
 .stc-rev-stage-row {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -33,7 +33,7 @@
   height: 38px;
   border-radius: 999px;
   border: 1px solid rgba(19, 32, 22, 0.14);
-  background: rgba(250, 251, 247, 0.78);
+  background: rgba(250, 251, 247, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #17231d;
@@ -81,6 +81,7 @@
   justify-content: center;
   perspective: 1150px;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .stc-rev-card {
@@ -104,15 +105,16 @@
     0 14px 34px rgba(17, 26, 22, 0.07),
     0 2px 6px rgba(17, 26, 22, 0.04);
   transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 320ms ease,
-    filter 320ms ease;
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease,
+    filter 360ms ease;
 }
 
 .stc-rev-card.is-center {
   z-index: 4;
   transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;
+  visibility: visible;
 }
 
 .stc-rev-card.is-left,
@@ -126,6 +128,7 @@
     0 8px 20px rgba(17, 26, 22, 0.04);
   opacity: 0.45;
   filter: blur(0.6px);
+  visibility: visible;
 }
 
 .stc-rev-card.is-left {
@@ -140,6 +143,14 @@
   transform-origin: left center;
   mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.1) 88%);
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.1) 88%);
+}
+
+.stc-rev-card.is-hidden {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 0, -140px) scale(0.76);
 }
 
 @media (hover: hover) {
@@ -232,45 +243,27 @@
   overflow: hidden;
 }
 
-/* Tablet */
+/* Tablet — Compact 3-card spotlight preserved */
 @media (max-width: 860px) {
   .stc-rev-stage {
-    height: auto;
-    min-height: 236px;
-    overflow: visible;
+    height: 238px;
+    perspective: 960px;
   }
 
   .stc-rev-card {
-    position: relative;
-    width: 100%;
-    max-width: 420px;
-    height: auto;
+    width: 316px;
+    height: 220px;
+    padding: 18px 20px;
+    gap: 12px;
+    border-radius: 16px;
   }
 
-  .stc-rev-card.is-left,
+  .stc-rev-card.is-left {
+    transform: translate3d(-78%, 0, -80px) rotateY(20deg) scale(0.84);
+  }
+
   .stc-rev-card.is-right {
-    display: none;
-  }
-}
-
-/* Mobile */
-@media (max-width: 560px) {
-  .stc-rev-section {
-    padding: 18px 0 24px;
-  }
-
-  .stc-rev-stage-row {
-    gap: 8px;
-  }
-
-  .stc-rev-arrow {
-    width: 32px;
-    height: 32px;
-  }
-
-  .stc-rev-card {
-    padding: 18px 18px;
-    border-radius: 15px;
+    transform: translate3d(78%, 0, -80px) rotateY(-20deg) scale(0.84);
   }
 
   .stc-rev-avatar {
@@ -279,9 +272,101 @@
     border-radius: 12px;
   }
 
+  .stc-rev-person h3 {
+    font-size: 15px;
+  }
+
+  .stc-rev-role {
+    font-size: 11.6px;
+  }
+
   .stc-rev-quote {
-    font-size: 13.5px;
-    line-height: 1.54;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* Mobile — Same minimalist small 3-card spotlight scaled neatly for phones */
+@media (max-width: 560px) {
+  .stc-rev-section {
+    padding: 18px 0 24px;
+  }
+
+  .stc-rev-stage-row {
+    display: block;
+  }
+
+  .stc-rev-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: rgba(250, 251, 247, 0.9);
+  }
+
+  .stc-rev-arrow:active {
+    transform: translateY(-50%) scale(0.94);
+  }
+
+  .stc-rev-arrow-prev {
+    left: 0;
+  }
+
+  .stc-rev-arrow-next {
+    right: 0;
+  }
+
+  .stc-rev-stage {
+    height: 224px;
+    perspective: 760px;
+  }
+
+  .stc-rev-card {
+    width: min(244px, calc(100% - 76px));
+    height: 206px;
+    padding: 14px 15px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .stc-rev-card.is-left {
+    transform: translate3d(-72%, 0, -68px) rotateY(20deg) scale(0.82);
+    opacity: 0.42;
+  }
+
+  .stc-rev-card.is-right {
+    transform: translate3d(72%, 0, -68px) rotateY(-20deg) scale(0.82);
+    opacity: 0.42;
+  }
+
+  .stc-rev-card-top {
+    gap: 10px;
+  }
+
+  .stc-rev-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .stc-rev-person h3 {
+    font-size: 13.8px;
+  }
+
+  .stc-rev-role {
+    font-size: 10.8px;
+    margin-bottom: 3px;
+  }
+
+  .stc-rev-star {
+    font-size: 11.5px;
+  }
+
+  .stc-rev-quote {
+    font-size: 12px;
+    line-height: 1.46;
     -webkit-line-clamp: 6;
   }
 }
