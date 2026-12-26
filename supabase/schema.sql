@@ -196,6 +196,83 @@ alter table public.ecm_audit_events
   add column if not exists prev_hash text,
   add column if not exists event_hash text;
 
+create or replace function public.ecm_audit_events_block_update()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  raise exception 'ecm_audit_events rows are immutable';
+end;
+$$;
+
+drop trigger if exists ecm_audit_events_no_update on public.ecm_audit_events;
+create trigger ecm_audit_events_no_update
+  before update on public.ecm_audit_events
+  for each row execute function public.ecm_audit_events_block_update();
+
+create or replace function public.ecm_audit_events_block_delete()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  -- Allow FK ON DELETE CASCADE when the parent organization itself is being deleted.
+  if exists (select 1 from public.ecm_organizations where id = old.org_id) then
+    raise exception 'ecm_audit_events rows cannot be deleted while organization exists';
+  end if;
+  return old;
+end;
+$$;
+
+drop trigger if exists ecm_audit_events_no_delete on public.ecm_audit_events;
+create trigger ecm_audit_events_no_delete
+  before delete on public.ecm_audit_events
+  for each row execute function public.ecm_audit_events_block_delete();
+
+create or replace function public.ecm_audit_events_chain_hash()
+returns trigger
+language plpgsql
+set search_path = public, extensions, pg_temp
+as $$
+declare
+  last_hash text;
+begin
+  if new.created_at is null then
+    new.created_at := now();
+  end if;
+
+  select event_hash
+    into last_hash
+    from public.ecm_audit_events
+   where org_id = new.org_id
+   order by created_at desc, id desc
+   limit 1;
+
+  new.prev_hash := last_hash;
+  new.event_hash := encode(
+    extensions.digest(
+      coalesce(new.prev_hash, '') || '|' ||
+      new.org_id::text || '|' ||
+      coalesce(new.customer_id::text, '') || '|' ||
+      coalesce(new.actor, '') || '|' ||
+      coalesce(new.action, '') || '|' ||
+      coalesce(new.details, '') || '|' ||
+      coalesce(new.outcome, '') || '|' ||
+      new.created_at::text,
+      'sha256'::text
+    ),
+    'hex'
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists ecm_audit_events_hash_chain on public.ecm_audit_events;
+create trigger ecm_audit_events_hash_chain
+  before insert on public.ecm_audit_events
+  for each row execute function public.ecm_audit_events_chain_hash();
+
 -- ============================================================================
 -- Row-Level Security (RLS)
 -- ============================================================================

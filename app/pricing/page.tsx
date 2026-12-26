@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     absolute: "Pricing — SaaSTaxCalc Exemption Certificate Manager ($29–$149/mo)",
   },
   description:
-    "Self-serve 50-state exemption certificate pricing: Starter $29/mo, Growth $79/mo, and CPA / Firm $149/mo. Includes a 14-day free trial.",
+    "Self-serve 50-state exemption certificate pricing: Starter $29/mo, Growth $79/mo, and CPA / Firm $149/mo. Includes a 14-day free trial, no credit card required.",
   alternates: {
     canonical: PAGE_PATH,
   },
   openGraph: {
     title: "Simple, Self-Serve Pricing | SaaSTaxCalc.com",
     description:
-      "Collect, manage, and archive exemption certificates across all 50 states. 14-day free trial, $0 charged today, cancel anytime.",
+      "Collect, manage, and archive exemption certificates across all 50 states. 14-day free trial, no credit card required, cancel anytime.",
     url: PAGE_PATH,
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 675, alt: "SaaSTaxCalc pricing" }],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Simple, Self-Serve Pricing | SaaSTaxCalc.com",
     description:
-      "Collect, manage, and archive exemption certificates across all 50 states. 14-day free trial, $0 charged today, cancel anytime.",
+      "Collect, manage, and archive exemption certificates across all 50 states. 14-day free trial, no credit card required, cancel anytime.",
     images: ["/og-image.png"],
   },
 };
@@ -49,7 +49,7 @@ const PRICING_JSON_LD = jsonLdScript([
     path: PAGE_PATH,
     title: "Pricing — SaaSTaxCalc Exemption Certificate Manager ($29–$149/mo)",
     description:
-      "Self-serve 50-state exemption certificate pricing: Starter $29/mo, Growth $79/mo, and CPA / Firm $149/mo. Includes a 14-day free trial.",
+      "Self-serve 50-state exemption certificate pricing: Starter $29/mo, Growth $79/mo, and CPA / Firm $149/mo. Includes a 14-day free trial, no credit card required.",
   }),
   breadcrumbNode([
     { name: "Home", path: "/" },

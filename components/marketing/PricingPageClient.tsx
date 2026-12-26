@@ -216,6 +216,11 @@ export function PricingPageClient() {
             <span className="stc-pr-trust-divider" aria-hidden="true" />
             <span className="stc-pr-trust-item">
               <CheckCircle2 size={18} strokeWidth={2} color="#294c3a" />
+              <span>No credit card required</span>
+            </span>
+            <span className="stc-pr-trust-divider" aria-hidden="true" />
+            <span className="stc-pr-trust-item">
+              <CheckCircle2 size={18} strokeWidth={2} color="#294c3a" />
               <span>$0 charged today</span>
             </span>
             <span className="stc-pr-trust-divider" aria-hidden="true" />
@@ -614,7 +619,7 @@ export function PricingPageClient() {
             </h2>
             <span className="stc-pr-bottom-divider" aria-hidden="true" />
             <p className="stc-pr-bottom-sub">
-              14-day free trial. $0 charged today.
+              14-day free trial. No credit card required.
               <br />
               Cancel anytime.
             </p>
