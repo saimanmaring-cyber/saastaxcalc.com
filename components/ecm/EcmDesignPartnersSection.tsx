@@ -1,12 +1,44 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { VERIFIED_TESTIMONIALS } from "@/data/verifiedTestimonials";
 import "@/components/ecm/EcmDesignPartnersSection.css";
 
 const AUTO_ADVANCE_MS = 3200;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(callback: () => void): () => void {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  if (typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", callback);
+    return () => mq.removeEventListener("change", callback);
+  }
+  mq.addListener(callback);
+  return () => mq.removeListener(callback);
+}
+
+function getReducedMotionSnapshot(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function shouldPauseForFocus(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement) || typeof target.matches !== "function") {
+    return false;
+  }
+  try {
+    return target.matches(":focus-visible");
+  } catch {
+    return true;
+  }
+}
 
 function getInitials(name: string): string {
   return name
@@ -39,11 +71,17 @@ export function EcmDesignPartnersSection() {
   const total = reviews.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isFocusPaused, setIsFocusPaused] = useState(false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
   const touchStartX = useRef<number | null>(null);
   const isTouchingRef = useRef(false);
 
   useEffect(() => {
-    if (total <= 1 || isHoverPaused) return;
+    if (total <= 1 || isHoverPaused || isFocusPaused || prefersReducedMotion) return;
 
     const timer = window.setTimeout(() => {
       if (!isTouchingRef.current) {
@@ -52,7 +90,7 @@ export function EcmDesignPartnersSection() {
     }, AUTO_ADVANCE_MS);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, isHoverPaused, total]);
+  }, [activeIndex, isHoverPaused, isFocusPaused, prefersReducedMotion, total]);
 
   if (total === 0) return null;
 
@@ -104,6 +142,14 @@ export function EcmDesignPartnersSection() {
           }}
           onPointerLeave={(e) => {
             if (e.pointerType === "mouse") setIsHoverPaused(false);
+          }}
+          onFocusCapture={(e) => {
+            if (shouldPauseForFocus(e.target)) setIsFocusPaused(true);
+          }}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setIsFocusPaused(false);
+            }
           }}
         >
           <button
