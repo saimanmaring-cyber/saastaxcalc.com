@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -174,20 +174,17 @@ export default function ManagedIntakeClient() {
   const [selected, setSelected] = useState<ServiceKey>(
     initialParam === "managed" ? "managed" : "scan"
   );
-  const [paidConfirmed, setPaidConfirmed] = useState<boolean>(initialPaid);
-  const [confirmedRef, setConfirmedRef] = useState<string>(initialRef);
-
-  useEffect(() => {
-    const param = (searchParams.get("service") || "").toLowerCase();
-    if (param === "managed" || param === "scan") {
-      setSelected(param);
+  const [prevParam, setPrevParam] = useState<string>(initialParam);
+  if (initialParam !== prevParam) {
+    setPrevParam(initialParam);
+    if (initialParam === "managed" || initialParam === "scan") {
+      setSelected(initialParam);
     }
-    if (searchParams.get("paid") === "1") {
-      setPaidConfirmed(true);
-      const refParam = (searchParams.get("ref") || "").trim().toUpperCase();
-      if (refParam) setConfirmedRef(refParam);
-    }
-  }, [searchParams]);
+  }
+  const [paidConfirmedState, setPaidConfirmed] = useState<boolean>(initialPaid);
+  const [confirmedRefState, setConfirmedRef] = useState<string>(initialRef);
+  const paidConfirmed = paidConfirmedState || initialPaid;
+  const confirmedRef = confirmedRefState || initialRef;
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
