@@ -7,6 +7,7 @@
 .stc-rev-section {
   padding: 24px 0 32px;
   background: #f3f5ec;
+  overflow-x: clip;
 }
 
 .stc-rev-center-head {
@@ -319,26 +320,26 @@
   }
 
   .stc-rev-stage {
-    height: 224px;
-    perspective: 760px;
+    height: 222px;
+    perspective: 720px;
   }
 
   .stc-rev-card {
-    width: min(244px, calc(100% - 76px));
-    height: 206px;
+    width: min(234px, 68%);
+    height: 204px;
     padding: 14px 15px;
     gap: 10px;
     border-radius: 14px;
   }
 
   .stc-rev-card.is-left {
-    transform: translate3d(-72%, 0, -68px) rotateY(20deg) scale(0.82);
-    opacity: 0.42;
+    transform: translate3d(-68%, 0, -64px) rotateY(20deg) scale(0.8);
+    opacity: 0.45;
   }
 
   .stc-rev-card.is-right {
-    transform: translate3d(72%, 0, -68px) rotateY(-20deg) scale(0.82);
-    opacity: 0.42;
+    transform: translate3d(68%, 0, -64px) rotateY(-20deg) scale(0.8);
+    opacity: 0.45;
   }
 
   .stc-rev-card-top {

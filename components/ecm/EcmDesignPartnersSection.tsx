@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { VERIFIED_TESTIMONIALS } from "@/data/verifiedTestimonials";
 import "@/components/ecm/EcmDesignPartnersSection.css";
 
-const AUTO_ADVANCE_MS = 4200;
+const AUTO_ADVANCE_MS = 3200;
 
 function getInitials(name: string): string {
   return name
@@ -38,24 +38,21 @@ export function EcmDesignPartnersSection() {
   const reviews = VERIFIED_TESTIMONIALS;
   const total = reviews.length;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const isTouchingRef = useRef(false);
 
   useEffect(() => {
-    if (total <= 1 || isPaused) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (total <= 1 || isHoverPaused) return;
 
     const timer = window.setTimeout(() => {
-      setActiveIndex((i) => (i + 1) % total);
+      if (!isTouchingRef.current) {
+        setActiveIndex((i) => (i + 1) % total);
+      }
     }, AUTO_ADVANCE_MS);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, isPaused, total]);
+  }, [activeIndex, isHoverPaused, total]);
 
   if (total === 0) return null;
 
@@ -66,17 +63,17 @@ export function EcmDesignPartnersSection() {
   const goNext = () => setActiveIndex((i) => (i + 1) % total);
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setIsPaused(true);
+    isTouchingRef.current = true;
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    setIsPaused(false);
+    isTouchingRef.current = false;
     if (touchStartX.current === null || total <= 1) return;
     const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
     touchStartX.current = null;
-    if (delta > 36) goPrev();
-    else if (delta < -36) goNext();
+    if (delta > 32) goPrev();
+    else if (delta < -32) goNext();
   };
 
   const getPosition = (index: number): "center" | "left" | "right" | "hidden" => {
@@ -102,10 +99,12 @@ export function EcmDesignPartnersSection() {
 
         <div
           className="stc-rev-stage-row"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocusCapture={() => setIsPaused(true)}
-          onBlurCapture={() => setIsPaused(false)}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setIsHoverPaused(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") setIsHoverPaused(false);
+          }}
         >
           <button
             type="button"
@@ -123,7 +122,9 @@ export function EcmDesignPartnersSection() {
             aria-label="Customer reviews"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            onTouchCancel={() => setIsPaused(false)}
+            onTouchCancel={() => {
+              isTouchingRef.current = false;
+            }}
           >
             {reviews.map((item, index) => {
               const position = getPosition(index);
