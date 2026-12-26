@@ -1,3 +1,5 @@
+import crypto from "crypto";
+
 export interface SupportChatMessage {
   id: string;
   sender: "user" | "human" | "system";
@@ -51,7 +53,7 @@ export function escapeTelegramHtml(raw: string): string {
 }
 
 export function generateSupportTicketId(): string {
-  const num = Math.floor(1000 + Math.random() * 9000);
+  const num = crypto.randomInt(1000, 10000);
   return `SUP-${num}`;
 }
 

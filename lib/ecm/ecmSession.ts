@@ -66,8 +66,7 @@ export function randomId(prefix: string): string {
   if (typeof crypto !== "undefined" && crypto.getRandomValues) {
     crypto.getRandomValues(bytes);
   } else {
-    if (prefix === "req") throw new Error("Secure randomness is required to create an upload link.");
-    for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    throw new Error("Secure randomness is required to generate an ID.");
   }
   return `${prefix}_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
 }

@@ -124,8 +124,14 @@
   color: #111a16;
   font-family: inherit;
   font-size: 13px;
-  outline: none;
   transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.stc-adm-input:focus-visible,
+.stc-adm-select:focus-visible,
+.stc-adm-textarea:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .stc-adm-input:focus,
@@ -874,11 +880,15 @@
   color: #111a16;
   font-family: inherit;
   font-size: 12.5px;
-  outline: none;
 }
 
 .stc-adm-search-input:focus {
   border-color: #17231d;
+}
+
+.stc-adm-search-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .stc-adm-filter-select {
@@ -889,7 +899,11 @@
   color: #111a16;
   font-family: inherit;
   font-size: 12.5px;
-  outline: none;
+}
+
+.stc-adm-filter-select:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 /* ---------- Tables ---------- */
@@ -1281,7 +1295,12 @@
   font-family: inherit;
   font-size: 14px;
   color: #111a16;
-  outline: none;
+}
+
+.stc-adm-cmd-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .stc-adm-cmd-results {

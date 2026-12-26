@@ -123,20 +123,22 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/stripe-tax-exemption-certificates",
-        destination: "/best-saas-sales-tax-software/",
-        statusCode: 301,
-      },
-      {
-        source: "/stripe-tax-exemption-certificates/",
-        destination: "/best-saas-sales-tax-software/",
-        statusCode: 301,
-      },
-      {
         source: "/:path*",
         has: [{ type: "host" as const, value: "www.saastaxcalc.com" }],
         destination: "https://saastaxcalc.com/:path*",
-        permanent: true,
+        statusCode: 301,
+      },
+      {
+        source: "/exemptions",
+        has: [{ type: "host" as const, value: "(?:www\\.)?saastaxcalc\\.com" }],
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/exemptions/",
+        has: [{ type: "host" as const, value: "(?:www\\.)?saastaxcalc\\.com" }],
+        destination: "/",
+        statusCode: 301,
       },
       {
         // Bare /exemptions on the app host must not bounce back to the marketing
@@ -208,10 +210,10 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/:legal(privacy-policy|terms|disclaimer|contact|about|pricing|security|refund-policy|readiness-check|avalara-certcapture-alternative|try)",
+        source: "/:legal(privacy-policy|terms|disclaimer|contact|about|pricing|security|refund-policy|readiness-check|avalara-certcapture-alternative|stripe-tax-exemption-certificates|try)",
         has: [APP_HOST_MATCH],
         destination: "https://saastaxcalc.com/:legal/",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/exemptions/:page(dashboard|login|signup|profile|upload|forgot-password)",

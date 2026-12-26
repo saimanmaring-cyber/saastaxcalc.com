@@ -100,7 +100,7 @@ const jsonLd = jsonLdScript([
   }),
   faqNode(DIRECT_PAY_FAQS),
   howToNode({
-    name: "Vendor playbook for the SB 122 $5M direct-pay shift",
+    name: "Vendor steps for the SB 122 $5M direct-pay shift",
     description:
       "Five steps SaaS vendors should complete before January 1, 2027 to handle enterprise accounts that cross the $5,000,000 direct-pay threshold.",
     steps: [

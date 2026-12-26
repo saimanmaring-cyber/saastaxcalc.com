@@ -1219,7 +1219,7 @@ export async function scanCertificateWithAi(params: {
   // 2. Secondary: OpenAI Vision (for PNG/JPG/WebP images)
   if (openaiKey && mimeType.startsWith("image/")) {
     try {
-      const visionModel = (process.env.OPENAI_VISION_MODEL || "gpt-5-mini").trim();
+      const visionModel = (process.env.OPENAI_VISION_MODEL || "gpt-6-luna").trim();
       const isReasoningOrNextGen = /^(o[134]|gpt-[56])/i.test(visionModel);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);

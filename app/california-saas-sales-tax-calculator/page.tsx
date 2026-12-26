@@ -3,6 +3,7 @@ import Link from "next/link";
 import BrandPageShell from "@/components/layout/BrandPageShell";
 import TaxCalculatorWidget from "@/components/tax/TaxCalculatorWidget";
 import MobileCalculatorHero from "@/components/tax/MobileCalculatorHero";
+import ManagedServiceBox from "@/components/marketing/ManagedServiceBox";
 import "@/components/marketing/TaxGuidePages.css";
 import {
   CA_RATES,
@@ -248,6 +249,8 @@ export default function CaliforniaCalculatorPage() {
             </div>
           </div>
         </section>
+
+        <ManagedServiceBox contextNote="Selling into California before SB 122 takes effect? Hand off your CDTFA-230 resale certificates and $5M direct-pay review so nothing slips through before January 1, 2027." />
 
         {/* Complete 2027 Guide to California SB 122 */}
         <section className="tg-guide" aria-labelledby="ca-guide-title">

@@ -110,7 +110,7 @@ const publicAnalyticsPaths = [
   "/colorado-negotiated-license-exemption/", "/colorado-saas-sales-tax-calculator/",
   "/contact/", "/disclaimer/", "/exemptions/", "/exemptions/signup/", "/signup/", "/learn/",
   "/managed-intake/", "/pricing/", "/privacy-policy/", "/readiness-check/", "/refund-policy/", "/security/",
-  "/terms/", "/try/",
+  "/stripe-tax-exemption-certificates/", "/terms/", "/try/",
   ...BLOG_POSTS.map(({ slug }) => `/blog/${slug}/`),
   ...LEARNING_GUIDES.map(({ slug }) => `/learn/${slug}/`),
   ...CA_RATES.map(({ city }) => `/california/${slugifyCity(city)}/`),

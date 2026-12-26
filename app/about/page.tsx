@@ -90,7 +90,11 @@ const jsonLd = {
       url: "https://saastaxcalc.com/",
       logo: "https://saastaxcalc.com/icon-512.png",
       email: "support@saastaxcalc.com",
-      sameAs: ["https://x.com/saastaxcalc"],
+      sameAs: [
+        "https://x.com/saastaxcalc",
+        "https://www.linkedin.com/in/saastax-calculator-034750451/",
+        "https://github.com/saimanmaring-cyber/saastaxcalc.com",
+      ],
     },
   ],
 };

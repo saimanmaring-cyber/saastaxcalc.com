@@ -3,6 +3,7 @@ import Link from "next/link";
 import BrandPageShell from "@/components/layout/BrandPageShell";
 import SoftwareCostChart from "@/components/tax/SoftwareCostChart";
 import EmailCapture from "@/components/marketing/EmailCapture";
+import ManagedServiceBox from "@/components/marketing/ManagedServiceBox";
 import { OFFICIAL_SOURCES } from "@/lib/tax/taxData";
 import {
   SOFTWARE_TOC_ITEMS,
@@ -436,7 +437,7 @@ export default function BestSoftwarePage() {
                 </tr>
                 <tr>
                   <td>
-                    Stripe Tax
+                    <Link href="/stripe-tax-exemption-certificates/">Stripe Tax</Link>
                   </td>
                     <td>Tools vary by Stripe product; third-party Stripe Apps are available</td>
                     <td>Depends on product and connected app</td>
@@ -456,12 +457,15 @@ export default function BestSoftwarePage() {
             <p style={{ fontSize: "14px", lineHeight: 1.65, color: "#1E293B", margin: "12px 0 0" }}>
               If your gap is the certificate layer, start with the{" "}
               <Link href="/">Exemption Certificate Manager</Link> (14-day trial, no
-              card) or read the{" "}
+              card), read our{" "}
+              <Link href="/stripe-tax-exemption-certificates/">Stripe Tax certificate guide</Link>, or see the{" "}
               <Link href="/avalara-certcapture-alternative/">CertCapture comparison</Link>. If
               your gap is calculating and filing tax, the comparison tables below are the
               right place &mdash; and the two layers work fine side by side.
             </p>
           </section>
+
+          <ManagedServiceBox contextNote="Comparing software because your exempt certificate folder is already behind? Skip setup and let our team audit your PDFs ($299) or handle ongoing certificate collection ($399/mo)." />
 
           <EmailCapture
             variant="panel"
@@ -469,7 +473,7 @@ export default function BestSoftwarePage() {
             idPrefix="best-sw"
             eyebrow="Free 2027 checklist"
             heading="Get the 2027 exemption-certificate checklist"
-            body="Six deadline items, the 50-state certificate playbook, and the fields every signed certificate must carry before January 1 2027."
+            body="Six deadline items, The US Exemption Certificate Playbook (14-page PDF), and the fields every signed certificate must carry before January 1, 2027."
             cta="Send me the checklist"
           />
 
@@ -1039,7 +1043,7 @@ export default function BestSoftwarePage() {
                 </div>
                 <ul>
                   <li>Market-based pricing can rise as the number of registered jurisdictions grows.</li>
-                  <li>Overkill and expensive for pre-K ARR startups that have not crossed economic nexus.</li>
+                  <li>Overkill and expensive for pre-$500K ARR startups that have not crossed economic nexus.</li>
                 </ul>
               </div>
             </div>
@@ -1096,8 +1100,8 @@ export default function BestSoftwarePage() {
                 </div>
                 <ul>
                   <li>Massive enterprise ecosystem with 1,400+ prebuilt connectors for NetSuite, SAP, Salesforce CPQ, and Oracle.</li>
-                  <li>AvaTax Exemptions handles high-volume enterprise California M direct-pay permits and resale certificates.</li>
-                  <li>Avalara Select provides transparent /state/year pricing for companies under M revenue.</li>
+                  <li>AvaTax Exemptions handles high-volume enterprise California $5M direct-pay permits and resale certificates.</li>
+                  <li>Avalara Select provides transparent $799/state/year pricing for companies under $50M revenue.</li>
                 </ul>
               </div>
               <div className="st-tool-cons">
@@ -1105,8 +1109,8 @@ export default function BestSoftwarePage() {
                   ✕ Avalara Cons
                 </div>
                 <ul>
-                  <li>Steep state registration fee ( per location, up from  in 2025).</li>
-                  <li>Opaque enterprise sales process for M+ ARR; guided onboarding and faster support cost extra.</li>
+                  <li>Steep state registration fee ($403 per location, up from $349 in 2025).</li>
+                  <li>Opaque enterprise sales process for $50M+ ARR; guided onboarding and faster support cost extra.</li>
                   <li>Slower support resolution times reported by lean teams without dedicated account reps.</li>
                 </ul>
               </div>
@@ -1166,7 +1170,7 @@ export default function BestSoftwarePage() {
                 </div>
                 <ul>
                   <li>Calculation and reporting only—does NOT automatically file state returns (requires self-filing or CPA).</li>
-                  <li>Limited B2B exemption certificate management (cannot easily manage CA M direct-pay or CO negotiated MSAs).</li>
+                  <li>Limited B2B exemption certificate management (cannot easily manage CA $5M direct-pay or CO negotiated MSAs).</li>
                 </ul>
               </div>
             </div>
@@ -1207,7 +1211,7 @@ export default function BestSoftwarePage() {
                 </div>
                 <ul>
                   <li>Free or subsidized return filings across the Streamlined Sales Tax (SST) states for qualifying sellers (23 full members plus associate-member Tennessee).</li>
-                  <li>Low per-return filing cost (~/filing) in non-SST states.</li>
+                  <li>Low per-return filing cost (~$39/filing) in non-SST states.</li>
                 </ul>
               </div>
               <div className="st-tool-cons">

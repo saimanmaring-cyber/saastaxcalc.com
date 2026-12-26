@@ -201,13 +201,17 @@
   background: #fcfcf9;
   color: #111a16;
   font-size: 13px;
-  outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .ecm-nx-search:focus {
   border-color: #9eb3a0;
   box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.08);
+}
+
+.ecm-nx-search:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .ecm-nx-search::placeholder {
@@ -492,13 +496,17 @@
   background: #fafbf7;
   color: #111a16;
   font-size: 12.5px;
-  outline: none;
   transition: border-color 0.15s ease;
 }
 
 .ecm-nx-input:focus {
   border-color: #9eb3a0;
   background: #ffffff;
+}
+
+.ecm-nx-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .ecm-nx-guidance {
@@ -1288,7 +1296,6 @@
   font-size: 13px;
   line-height: 1.48;
   resize: vertical;
-  outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
@@ -1296,6 +1303,11 @@
   border-color: #2d6a4f;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+.ecm2-bento-notes-field textarea:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .ecm2-bento-notes-field textarea::placeholder {
@@ -2243,11 +2255,15 @@
   color: #111a16;
   font-size: 13px;
   font-weight: 550;
-  outline: none;
 }
 
 .rem-select:focus {
   border-color: #9eb3a0;
+}
+
+.rem-select:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .rem-toggle-row {

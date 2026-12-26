@@ -18,9 +18,9 @@ import {
   buildOneClickUnsubscribeUrl,
   buildUnsubscribePageUrl,
 } from "@/lib/shared/subscribeTokens";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { enrollLeadInBrevoDrip } from "@/lib/shared/brevoDrip";
 import { generateAuditReportPdf } from "@/lib/tax/readinessPdfGenerator";
+import { generatePlaybookPdf } from "@/lib/tax/playbookPdfGenerator";
 
 const VALID_STATES_FOCUS = new Set<ReadinessAnswers["statesFocus"]>(["ca", "co", "both", "unsure"]);
 const VALID_CA_REVENUE = new Set<ReadinessAnswers["caRevenue"]>([
@@ -105,7 +105,7 @@ function buildReportEmailHtml(params: {
     <div style="background:#17221a;color:#ffffff;padding:24px 28px;">
       <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#b8c9b8;font-weight:700;">SaaSTaxCalc.com</div>
       <h1 style="margin:6px 0 4px;font-size:22px;line-height:1.25;">Your 2027 Tax Readiness Report${companyBadge}</h1>
-      <p style="margin:0;font-size:14px;color:#dce5dc;">Attached: your custom Audit Report PDF &amp; The US Exemption Certificate Playbook.</p>
+      <p style="margin:0;font-size:14px;color:#dce5dc;">Attached: your custom Audit Report PDF &amp; The US Exemption Certificate Playbook (14-page PDF).</p>
     </div>
     <div style="padding:24px 28px;">
       <p style="margin:0 0 16px;">Hi ${greetingName},</p>
@@ -168,7 +168,7 @@ function buildReportEmailText(params: {
     "Priority Actions Before January 1, 2027:",
     ...result.actionSteps.map((s, i) => `${i + 1}. ${s}`),
     "",
-    "Attached: Your custom Audit Report PDF and The US Exemption Certificate Playbook PDF.",
+    "Attached: Your custom Audit Report PDF and The US Exemption Certificate Playbook (14-page PDF).",
     "",
     `Start 14-Day Free Trial: ${trialUrl}`,
     `Try It Yourself (Live Sandbox): ${tryUrl}`,
@@ -221,11 +221,37 @@ export async function POST(req: Request) {
   }
 
   const result = evaluateReadiness(answers);
+  const origin = (process.env.NEXT_PUBLIC_APP_URL || "https://saastaxcalc.com").replace(/\/$/, "");
+  const unsubscribeUrl = buildUnsubscribePageUrl(origin, email);
+  const oneClickUrl = buildOneClickUnsubscribeUrl(origin, email);
   const resendKey = (process.env.RESEND_API_KEY || "").trim();
 
   let resendSynced = false;
   let marketingSynced = false;
   let emailSent = false;
+  let brevoSynced = false;
+  let brevoDripScheduled = 0;
+
+  // Enroll opted-in leads into the 5-email Brevo opt-in drip (Day 0, 2, 5, 9, 14)
+  if (marketingOptIn) {
+    try {
+      const brevoRes = await enrollLeadInBrevoDrip({
+        email,
+        firstName: fullName,
+        companyName,
+        source: "readiness_check",
+        readinessScore: result.score,
+        riskLevel: result.riskLevel,
+        origin,
+        unsubscribeUrl,
+      });
+      brevoSynced = brevoRes.contactSynced;
+      brevoDripScheduled = brevoRes.dripScheduledCount;
+    } catch {
+      brevoSynced = false;
+      brevoDripScheduled = 0;
+    }
+  }
 
   if (resendKey) {
     const syncRes = await syncLeadToResend({
@@ -263,12 +289,9 @@ export async function POST(req: Request) {
 
     // Automatically generate both PDFs and email them to the user
     try {
-      const origin = (process.env.NEXT_PUBLIC_APP_URL || "https://saastaxcalc.com").replace(/\/$/, "");
       const from = resolveFrom(process.env.RESEND_FROM_EMAIL);
       const trialUrl = `${origin}/exemptions/signup/?plan=${result.recommendedPlan}`;
       const tryUrl = `${origin}/try/`;
-      const unsubscribeUrl = buildUnsubscribePageUrl(origin, email);
-      const oneClickUrl = buildOneClickUnsubscribeUrl(origin, email);
 
       const [auditBytes, playbookBytes] = await Promise.all([
         generateAuditReportPdf({
@@ -279,7 +302,7 @@ export async function POST(req: Request) {
           result,
           downloadDate: new Date(),
         }),
-        readFile(path.join(process.cwd(), "public", "US_Exemption_Certificate_Compliance_Playbook.pdf")),
+        generatePlaybookPdf(),
       ]);
 
       const slug = (companyName || fullName || "SaaSTaxCalc")
@@ -297,7 +320,7 @@ export async function POST(req: Request) {
           from,
           to: [email],
           reply_to: SUPPORT_EMAIL,
-          subject: `Your 2027 Tax Readiness Report (${result.score}/100) + US Playbook`,
+          subject: `Your 2027 Tax Readiness Report (${result.score}/100) + 14-Page Playbook`,
           html: buildReportEmailHtml({
             fullName,
             companyName,
@@ -320,7 +343,7 @@ export async function POST(req: Request) {
               content: Buffer.from(auditBytes).toString("base64"),
             },
             {
-              filename: "US_Exemption_Certificate_Compliance_Playbook.pdf",
+              filename: "The_US_Exemption_Certificate_Playbook.pdf",
               content: Buffer.from(playbookBytes).toString("base64"),
             },
           ],
@@ -341,6 +364,8 @@ export async function POST(req: Request) {
     ok: true,
     resendSynced,
     marketingSynced,
+    brevoSynced,
+    brevoDripScheduled,
     emailSent,
     result,
   });

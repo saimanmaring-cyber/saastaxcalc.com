@@ -1,0 +1,196 @@
+/* ==========================================================================
+   SaaSTaxCalc — Prominent Managed Service Callout Box
+   Unified light sage-cream + warm golden yellow highlight + forest green ink
+   ========================================================================== */
+
+.st-ms-box {
+  margin: 22px 0;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fcf8e8 0%, #f7f8f1 100%);
+  border: 1.5px solid #d9b45c;
+  box-shadow: 0 6px 20px rgba(25, 59, 38, 0.06);
+  color: #122118;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+.st-ms-box *,
+.st-ms-box *::before,
+.st-ms-box *::after {
+  box-sizing: border-box;
+}
+
+.st-ms-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.st-ms-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fbf3d5;
+  border: 1px solid #d9b45c;
+  color: #4a3505;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.st-ms-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b594e;
+}
+
+.st-ms-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #111a16;
+}
+
+.st-ms-desc {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #37443b;
+}
+
+.st-ms-tiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.st-ms-tier {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 15px;
+  border-radius: 10px;
+  background: #fafbf7;
+  border: 1px solid #dce2d4;
+}
+
+.st-ms-tier--featured {
+  background: #ffffff;
+  border: 1.5px solid #24523a;
+}
+
+.st-ms-tier-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.st-ms-tier-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #111a16;
+}
+
+.st-ms-tier-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: #193b26;
+  white-space: nowrap;
+}
+
+.st-ms-tier-price span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #556358;
+}
+
+.st-ms-tier-copy {
+  margin: 0 0 12px;
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: #46534a;
+  flex: 1;
+}
+
+.st-ms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+}
+
+.st-ms-btn:active {
+  transform: scale(0.98);
+}
+
+.st-ms-btn--primary {
+  background: #193b26;
+  border: 1px solid #193b26;
+  color: #ffffff !important;
+}
+
+.st-ms-btn--secondary {
+  background: #f3f5ec;
+  border: 1px solid #c4d0bc;
+  color: #111a16 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .st-ms-btn--primary:hover {
+    background: #24523a;
+    border-color: #24523a;
+  }
+
+  .st-ms-btn--secondary:hover {
+    background: #e7ede0;
+    border-color: #a9b9a0;
+  }
+}
+
+@media (max-width: 680px) {
+  .st-ms-box {
+    margin: 16px 0;
+    padding: 14px 14px;
+    border-radius: 12px;
+  }
+
+  .st-ms-title {
+    font-size: 16px;
+  }
+
+  .st-ms-desc {
+    font-size: 12.8px;
+    margin-bottom: 12px;
+  }
+
+  .st-ms-tiers {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .st-ms-tier {
+    padding: 12px 13px;
+  }
+
+  .st-ms-btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}

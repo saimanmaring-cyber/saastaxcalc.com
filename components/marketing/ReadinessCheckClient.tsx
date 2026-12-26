@@ -507,13 +507,13 @@ export default function ReadinessCheckClient() {
     if (downloadingPlaybookPdf) return;
     setDownloadingPlaybookPdf(true);
     try {
-      const res = await fetch("/US_Exemption_Certificate_Compliance_Playbook.pdf");
-      if (!res.ok) throw new Error("Failed to fetch playbook PDF");
+      const res = await fetch("/The_US_Exemption_Certificate_Playbook.pdf");
+      if (!res.ok) throw new Error("Failed to fetch field guide PDF");
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "US_Exemption_Certificate_Compliance_Playbook.pdf";
+      a.download = "The_US_Exemption_Certificate_Playbook.pdf";
       document.body.appendChild(a);
       a.click();
       window.setTimeout(() => {
@@ -697,7 +697,7 @@ export default function ReadinessCheckClient() {
               <form key="step-details" className="rc-step-anim" onSubmit={handleSubmit}>
                 <h1 className="rc-q-title">Where should we send your report?</h1>
                 <p className="rc-q-hint">
-                  Your 2027 Audit Score, custom PDF report, and The US Exemption Certificate Playbook unlock immediately and are emailed to your inbox.
+                  Your 2027 Audit Score, custom PDF report, and The US Exemption Certificate Playbook (14-page PDF) unlock immediately and are emailed to your inbox.
                 </p>
 
                 <div className="rc-contact-form">
@@ -833,7 +833,7 @@ export default function ReadinessCheckClient() {
                   {emailSent && (
                     <div className="rc-email-pill">
                       <MailCheck size={14} />
-                      <span>Report &amp; Playbook emailed to {email}</span>
+                      <span>Report &amp; Guide emailed to {email}</span>
                     </div>
                   )}
 
@@ -977,7 +977,7 @@ export default function ReadinessCheckClient() {
                       onClick={() => void handleDownloadPlaybookPdf()}
                     >
                       <FileText size={15} />
-                      <span>{downloadingPlaybookPdf ? "Preparing..." : "US Playbook (PDF)"}</span>
+                      <span>{downloadingPlaybookPdf ? "Preparing..." : "14-Page Playbook (PDF)"}</span>
                     </button>
                   </div>
 

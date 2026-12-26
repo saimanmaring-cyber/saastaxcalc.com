@@ -53,7 +53,11 @@ export default function HomePage() {
         logo: `${SITE_BASE}/icon-192.png`,
         description:
           "Standalone 50-state sales tax exemption certificate management (ECM) software built specifically for B2B SaaS and Stripe Tax finance teams.",
-        sameAs: ["https://x.com/saastaxcalc"],
+        sameAs: [
+          "https://x.com/saastaxcalc",
+          "https://www.linkedin.com/in/saastax-calculator-034750451/",
+          "https://github.com/saimanmaring-cyber/saastaxcalc.com",
+        ],
         knowsAbout: [
           "Exemption Certificate Management",
           "B2B SaaS Sales Tax Compliance",

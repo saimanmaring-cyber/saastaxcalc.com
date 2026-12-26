@@ -146,12 +146,47 @@
 .policy-article td { min-width: 130px; }
 .policy-article .policy-endnote { padding-top: 16px; border-top: 1px solid #e7ebe4; font-size: 12.5px; color: #5d6a60; }
 
+.policy-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 28px;
+}
+.policy-summary-card {
+  padding: 16px 18px;
+  border: 1px solid #dfe5db;
+  border-radius: 12px;
+  background: #f7f9f4;
+}
+.policy-summary-kicker {
+  display: block;
+  margin: 0 0 5px;
+  color: #496a51;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.policy-summary-card h3 {
+  margin: 0 0 6px !important;
+  color: #19251c !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+}
+.policy-summary-card p {
+  margin: 0 !important;
+  color: #46534a;
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+
 @media (max-width: 900px) {
   .policy-doc-grid { grid-template-columns: 1fr; gap: 14px; }
   .policy-toc { position: static; max-height: none; }
   .policy-toc ol { columns: 2; column-gap: 24px; }
 }
 @media (max-width: 620px) {
+  .policy-summary-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; }
   .policy-hero { grid-template-columns: 1fr; gap: 15px; padding-top: 12px; }
   .policy-dates { max-width: 100%; }
   .policy-related { gap: 7px 12px; padding: 10px 0; }

@@ -14,7 +14,7 @@ export default function BlogEmailCapture({ slug }: { slug?: string }) {
       idPrefix={`bec-${slug || "index"}`}
       eyebrow="Free · 2-minute read"
       heading="Get the 2027 CA & CO deadline checklist"
-      body="Six things to finish before your January invoices go out, plus the 50-state exemption certificate playbook. No sales call, no card."
+      body="Six things to finish before your January invoices go out, plus the 50-state exemption certificate guide. No sales call, no card."
       cta="Send me the checklist"
     />
   );

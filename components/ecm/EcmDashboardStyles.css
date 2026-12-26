@@ -222,13 +222,17 @@
   background: #fcfcf9;
   color: #111a16;
   font-size: 13px;
-  outline: none;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .ecm2-global-search input:focus {
   border-color: #9eb3a0;
   background: #fcfcf9;
+}
+
+.ecm2-global-search input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .ecm2-global-search input::placeholder {
@@ -1545,13 +1549,17 @@
   color: #111a16;
   font-size: 13.5px;
   font-family: inherit;
-  outline: none;
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .ecm2-int-webhook-input:focus {
   border-color: #2d7a4a;
   box-shadow: 0 0 0 3px rgba(45, 122, 74, 0.12);
+}
+
+.ecm2-int-webhook-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 /* Recent Sync Activity */

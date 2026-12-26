@@ -110,7 +110,7 @@ const COMPARISON_ROWS = [
   {
     feature: "Customer Upload UX",
     st: "1-click magic upload link (no customer login required)",
-    av: "Portal setup / enterprise campaign workflows",
+    av: "CertExpress buyer portal & enterprise campaign workflows",
   },
   {
     feature: "2027 CA SB 122 Support",
@@ -259,13 +259,12 @@ export default function AvalaraCertCaptureAlternativePage() {
             <Link href="/about/">Data Sources &amp; Methodology →</Link>
           </p>
 
-          <h1 className="avc-h1">Avalara CertCapture Pricing & Alternative for B2B SaaS (2027)</h1>
+          <h1 className="avc-h1">Avalara CertCapture Pricing &amp; Alternative for B2B SaaS (2027)</h1>
           <p className="avc-sublead">
-            Compare certificate workflows, published pricing, and the questions to ask before choosing a provider.
+            Compare AvaTax CertCapture, Avalara ECM, and CertExpress workflows against a self-serve B2B SaaS alternative with published pricing.
           </p>
           <p className="avc-p">
-            If you run finance or RevOps at a B2B SaaS company, enterprise sales-tax bundles (such
-            as Avalara ECM / CertCapture) offer different plans and workflows. Request a current quote and compare its scope, term, support and integrations with your needs.
+            If you run finance or RevOps at a B2B SaaS company, Avalara&apos;s exemption certificate suite appears under several names across older contracts and renewals—most commonly <strong>AvaTax CertCapture</strong>, <strong>Avalara ECM</strong> (Exemption Certificate Management), and its buyer-facing form portal <strong>CertExpress</strong>. Request a current written quote and compare its scope, term, support, and integrations with what your team actually uses.
           </p>
           <p className="avc-p">
             SaaSTaxCalc Exemption Certificate Management (ECM) is the lightweight, self-serve
@@ -294,7 +293,7 @@ export default function AvalaraCertCaptureAlternativePage() {
           idPrefix="avc-top"
           eyebrow="Free checklist · no sales call"
           heading="Get the 2027 exemption-certificate checklist"
-          body="Six deadline items to clear before your January invoices, the 50-state certificate playbook, and the migration checklist for teams leaving CertCapture. No card, no demo."
+          body="Six deadline items to clear before your January invoices, the 50-state certificate guide, and the migration checklist for teams leaving CertCapture. No card, no demo."
           cta="Send me the checklist"
         />
 
@@ -312,7 +311,7 @@ export default function AvalaraCertCaptureAlternativePage() {
 
         <section className="avc-section">
           <h2 className="avc-h2">
-            Side-by-Side Comparison: SaaSTaxCalc ECM vs. Avalara CertCapture (2027)
+            Side-by-Side Comparison: SaaSTaxCalc ECM vs. AvaTax CertCapture / Avalara ECM (2027)
           </h2>
           <div className="avc-table-wrap">
             <table className="avc-table">
@@ -320,7 +319,7 @@ export default function AvalaraCertCaptureAlternativePage() {
                 <tr>
                   <th>Feature</th>
                   <th className="avc-col-st">SaaSTaxCalc ECM</th>
-                  <th>Avalara CertCapture (ECM)</th>
+                  <th>AvaTax CertCapture (Avalara ECM)</th>
                 </tr>
               </thead>
               <tbody>
@@ -337,11 +336,11 @@ export default function AvalaraCertCaptureAlternativePage() {
         </section>
 
         <section className="avc-section">
-          <h2 className="avc-h2">Avalara CertCapture Pricing: Why There Is No Price List</h2>
+          <h2 className="avc-h2">AvaTax CertCapture &amp; Avalara ECM Pricing: Why There Is No Price List</h2>
           <p className="avc-p">
-            If you are searching for Avalara CertCapture pricing, the honest answer is that
-            Avalara does not publish one. CertCapture (marketed inside Avalara ECM) has no
-            public rate card and no self-serve checkout — you request a quote and a
+            If you are searching for AvaTax CertCapture or Avalara ECM pricing, the honest answer is that
+            Avalara does not publish a rate card. Whether your contract refers to CertCapture, Avalara ECM,
+            or buyer collection through CertExpress, there is no self-serve checkout — you request a quote and a
             sales-assisted process follows. That is the single biggest reason teams arrive here
             after a renewal call.
           </p>
@@ -541,7 +540,7 @@ export default function AvalaraCertCaptureAlternativePage() {
               <h3>Export Your Existing PDFs</h3>
               <p>
                 Download your current active exemption certificate PDFs and customer list (CSV) from
-                Avalara before your renewal notice window closes.
+                AvaTax CertCapture / Avalara ECM before your renewal notice window closes.
               </p>
             </div>
             <div className="avc-step-card">
@@ -555,10 +554,11 @@ export default function AvalaraCertCaptureAlternativePage() {
             </div>
             <div className="avc-step-card">
               <span className="avc-step-num">3</span>
-              <h3>Collect Missing Docs Automatically</h3>
+              <h3>Replace CertExpress Links Automatically</h3>
               <p>
-                Send 1-click magic upload links to any California or Colorado B2B customers missing
-                2027 documentation—no account creation or password required on their end.
+                Swap CertExpress portal requests for 1-click magic upload links for any California or
+                Colorado B2B customers missing 2027 documentation—no account creation or password
+                required on their end.
               </p>
             </div>
           </div>
@@ -570,7 +570,7 @@ export default function AvalaraCertCaptureAlternativePage() {
           idPrefix="avc-faq"
           eyebrow="Before you decide"
           heading="Still comparing? Take the checklist with you"
-          body="One email with the six 2027 deadlines, the certificate playbook, and the data to check for every certificate you hold today — so any tool you pick starts from the same list."
+          body="One email with the six 2027 deadlines, the certificate guide, and the data to check for every certificate you hold today, so any tool you pick starts from the same list."
           cta="Email me the checklist"
         />
 

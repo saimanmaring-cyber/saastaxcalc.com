@@ -199,8 +199,12 @@ body:has(.lc-shell) .st-top-promo-btn {
   color: var(--lc-ink);
   font-size: 15px;
   font-family: inherit;
-  outline: none;
   box-shadow: 0 3px 0 rgba(26, 26, 23, 0.14);
+}
+
+.lc-banner-search input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 2px;
 }
 
 .lc-banner-search input::placeholder {

@@ -1,3 +1,12 @@
+function secureShortId(prefix: string): string {
+  if (typeof globalThis.crypto?.randomUUID === "function") {
+    return `${prefix}_${Date.now()}_${globalThis.crypto.randomUUID().slice(0, 8)}`;
+  }
+  const bytes = new Uint8Array(4);
+  globalThis.crypto.getRandomValues(bytes);
+  return `${prefix}_${Date.now()}_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
 export type SupportPriority = "normal" | "medium" | "high" | "urgent";
 export type SupportStatus = "open" | "pending" | "resolved";
 export type SupportKind = "live_chat" | "ticket";
@@ -98,7 +107,7 @@ function normalizeAttachments(raw: unknown): SupportAttachment[] | undefined {
     const storagePath = typeof a.storagePath === "string" ? a.storagePath.trim() : "";
     if (!dataUrl.startsWith("data:") && !dataUrl.startsWith("http") && !storagePath.startsWith("storage:")) continue;
     list.push({
-      id: typeof a.id === "string" ? a.id : `att_${Math.random().toString(36).slice(2, 8)}`,
+      id: typeof a.id === "string" ? a.id : secureShortId("att"),
       fileName: typeof a.fileName === "string" ? a.fileName.slice(0, 140) : "attachment",
       mimeType: typeof a.mimeType === "string" ? a.mimeType : "application/octet-stream",
       sizeBytes: typeof a.sizeBytes === "number" && Number.isFinite(a.sizeBytes) ? a.sizeBytes : 0,
@@ -127,7 +136,7 @@ export function normalizeSupportThread(
         id:
           typeof m.id === "string"
             ? m.id
-            : `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            : secureShortId("msg"),
         sender: m.sender === "support" || m.sender === "system" ? m.sender : "user",
         senderName: typeof m.senderName === "string" ? m.senderName : "Customer",
         text: typeof m.text === "string" ? m.text : "",

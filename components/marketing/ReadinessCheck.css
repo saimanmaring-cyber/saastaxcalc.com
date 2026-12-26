@@ -515,13 +515,17 @@
   font-family: inherit;
   font-size: 16px;
   box-sizing: border-box;
-  outline: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .rc-field-input:focus {
   border-color: #496a51;
   box-shadow: 0 0 0 3px rgba(73, 106, 81, 0.14);
+}
+
+.rc-field-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .rc-optin-label {

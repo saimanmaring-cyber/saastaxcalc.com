@@ -456,9 +456,14 @@
   color: #0e1911;
   font-family: inherit;
   font-size: 13.5px;
-  outline: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
   box-sizing: border-box;
+}
+
+.stc-auth-input:focus-visible,
+.stc-auth-select:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .stc-auth-input--eye {
@@ -506,13 +511,17 @@
   font-weight: 700;
   letter-spacing: 0.32em;
   color: #0e1911;
-  outline: none;
 }
 
 .stc-auth-otp-input:focus {
   border-color: #132016;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(19, 32, 22, 0.08);
+}
+
+.stc-auth-otp-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 /* State Selector Chips */

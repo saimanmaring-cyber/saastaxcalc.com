@@ -362,9 +362,14 @@
   color: #17231d;
   font-family: inherit;
   font-size: 14px;
-  outline: none;
   box-sizing: border-box;
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.stc-su-input:focus-visible,
+.stc-su-select:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .stc-su-input--eye {
@@ -461,7 +466,6 @@
   font-weight: 700;
   letter-spacing: 0.32em;
   color: #17231d;
-  outline: none;
   box-sizing: border-box;
 }
 
@@ -469,6 +473,11 @@
   border-color: #2d6a4f;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.11);
+}
+
+.stc-su-otp-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .stc-su-step-links {
@@ -768,9 +777,13 @@
   color: #17231d;
   font-family: inherit;
   font-size: 14.5px;
-  outline: none;
   box-sizing: border-box;
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.stc-lg-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .stc-lg-input--eye {

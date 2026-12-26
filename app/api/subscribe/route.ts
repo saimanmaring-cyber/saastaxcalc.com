@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { generatePlaybookPdf } from "@/lib/tax/playbookPdfGenerator";
 import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
 import { addAudienceContact, findDeadlineAudienceId, getAudienceContactState } from "@/lib/shared/resendAudience";
 import { resolveFrom } from "@/lib/shared/resendFrom";
@@ -10,6 +9,7 @@ import {
   normalizeSubscriberEmail,
   subscriberRateKey,
 } from "@/lib/shared/subscribeTokens";
+import { enrollLeadInBrevoDrip } from "@/lib/shared/brevoDrip";
 
 export const dynamic = "force-dynamic";
 
@@ -99,7 +99,7 @@ function checklistHtml(
                 Your 2027 SaaS sales tax deadline checklist
               </h1>
               <p style="margin:0;font-size:14px;line-height:1.5;color:#DCE5DC;">
-                California SB 122 and Colorado HB 26-1223 both take effect January 1, 2027. Attached is the 50-state exemption certificate playbook PDF.
+                California SB 122 and Colorado HB 26-1223 both take effect January 1, 2027. Attached is the 50-state exemption certificate guide PDF.
               </p>
             </td>
           </tr>
@@ -121,7 +121,7 @@ function checklistHtml(
                 <tr>
                   <td style="padding:14px 16px;">
                     <div style="font-size:13.5px;font-weight:700;color:#17221A;margin:0 0 4px;">
-                      Attached: The US Exemption Certificate Compliance Playbook (PDF)
+                      Attached: The US Exemption Certificate Playbook (14-page PDF)
                     </div>
                     <div style="font-size:13px;line-height:1.5;color:#4E6455;">
                       State-by-state certificate rules, form numbers (CDTFA-230, DR 5002, ST-120, SSTGB F0003), and renewal timelines.
@@ -196,7 +196,7 @@ function checklistText(
     "",
     ...CHECKLIST_ITEMS.map((item, idx) => `${idx + 1}. ${item.title} ${item.detail}`),
     "",
-    "Attached: The US Exemption Certificate Compliance Playbook (PDF)",
+    "Attached: The US Exemption Certificate Playbook (14-page PDF)",
     `Download link: ${playbookUrl}`,
     "",
     "Collect, validate, and track certificates in one place:",
@@ -282,10 +282,27 @@ export async function POST(req: Request) {
     audienceJoined = false;
   }
 
-  // 2) Send the checklist + Playbook PDF attachment. If this fails, the request fails.
+  // 2) Enroll in Brevo 5-email opt-in drip (Day 0, 2, 5, 9, 14; best effort — never blocks Day-0 email).
   const unsubscribePageUrl = buildUnsubscribePageUrl(origin, email);
   const oneClickUrl = buildOneClickUnsubscribeUrl(origin, email);
-  const playbookUrl = `${origin}/US_Exemption_Certificate_Compliance_Playbook.pdf`;
+  let brevoSynced = false;
+  let brevoDripScheduled = 0;
+  try {
+    const brevoRes = await enrollLeadInBrevoDrip({
+      email,
+      source,
+      origin,
+      unsubscribeUrl: unsubscribePageUrl,
+    });
+    brevoSynced = brevoRes.contactSynced;
+    brevoDripScheduled = brevoRes.dripScheduledCount;
+  } catch {
+    brevoSynced = false;
+    brevoDripScheduled = 0;
+  }
+
+  // 3) Send the Day-0 checklist + Field Guide PDF attachment. If this fails, the request fails.
+  const playbookUrl = `${origin}/The_US_Exemption_Certificate_Playbook.pdf`;
   const campaign = "utm_source=checklist_email&utm_medium=email&utm_campaign=2027_checklist";
   const tryUrl = `${origin}/try/?${campaign}`;
   const checkUrl = `${origin}/readiness-check/?${campaign}`;
@@ -293,12 +310,10 @@ export async function POST(req: Request) {
 
   let attachments: Array<{ filename: string; content: string }> = [];
   try {
-    const playbookBytes = await readFile(
-      path.join(process.cwd(), "public", "US_Exemption_Certificate_Compliance_Playbook.pdf")
-    );
+    const playbookBytes = await generatePlaybookPdf();
     attachments = [
       {
-        filename: "US_Exemption_Certificate_Compliance_Playbook.pdf",
+        filename: "The_US_Exemption_Certificate_Playbook.pdf",
         content: Buffer.from(playbookBytes).toString("base64"),
       },
     ];
@@ -314,7 +329,7 @@ export async function POST(req: Request) {
         from,
         to: [email],
         reply_to: SUPPORT_EMAIL,
-        subject: "Your 2027 SaaS sales tax deadline checklist + US Playbook PDF",
+        subject: "Your 2027 SaaS sales tax deadline checklist + 14-Page Playbook (PDF)",
         html: checklistHtml(playbookUrl, tryUrl, checkUrl, trialUrl, unsubscribePageUrl),
         text: checklistText(playbookUrl, tryUrl, checkUrl, trialUrl, unsubscribePageUrl),
         ...(attachments.length > 0 ? { attachments } : {}),
@@ -340,5 +355,5 @@ export async function POST(req: Request) {
     );
   }
 
-  return NextResponse.json({ ok: true, audienceJoined });
+  return NextResponse.json({ ok: true, audienceJoined, brevoSynced, brevoDripScheduled });
 }

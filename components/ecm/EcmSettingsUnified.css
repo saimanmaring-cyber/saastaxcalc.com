@@ -739,9 +739,14 @@
 
 .ecm2-ws-page .ecm2-input:focus,
 .ecm2-set-wrap .ecm2-input:focus {
-  outline: none;
   border-color: #193b25 !important;
   box-shadow: 0 0 0 2px rgba(25, 59, 37, 0.12);
+}
+
+.ecm2-ws-page .ecm2-input:focus-visible,
+.ecm2-set-wrap .ecm2-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .ecm2-ws-page .ecm2-field-label,

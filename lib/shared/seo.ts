@@ -19,7 +19,11 @@ export const organizationNode = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo-square.webp`,
   email: "support@saastaxcalc.com",
-  sameAs: [],
+  sameAs: [
+    "https://x.com/saastaxcalc",
+    "https://www.linkedin.com/in/saastax-calculator-034750451/",
+    "https://github.com/saimanmaring-cyber/saastaxcalc.com",
+  ],
   description:
     "SaaSTaxCalc.com publishes free 2027 SaaS sales tax calculators for California SB 122 and Colorado HB 26-1223 and sells a 50-state Exemption Certificate Manager for B2B SaaS companies and CPA firms.",
 };

@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { after, NextResponse } from "next/server";
 import {
   SUPPORT_ATTACHMENT_MAX_BYTES,
@@ -392,7 +393,7 @@ export async function POST(req: Request) {
 
     const nowIso = new Date().toISOString();
     let replyMsg: SupportChatMessage | null = null;
-    const statusSysMsgId = `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const statusSysMsgId = `sys_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
 
     if (action === "reply_support") {
       const cleanText = String(body.message || "").trim().slice(0, 4000);
@@ -455,7 +456,7 @@ export async function POST(req: Request) {
           checked.buf
         );
         attachments.push({
-          id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          id: `att_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
           fileName: checked.fileName,
           mimeType: checked.mimeType,
           sizeBytes: checked.buf.length,
@@ -472,7 +473,7 @@ export async function POST(req: Request) {
       }
 
       replyMsg = {
-        id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id: `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
         sender: "support",
         senderName:
           String(body.agentName || process.env.SUPPORT_AGENT_NAME || "SaaSTaxCalc Support").trim() ||

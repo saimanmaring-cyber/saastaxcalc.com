@@ -168,9 +168,13 @@
 }
 
 .ecm-auth-input:focus {
-  outline: none;
   border-color: #294c3a;
   box-shadow: inset 0 1px 2px rgba(25, 43, 29, 0.08), 0 0 0 1px #294c3a;
+}
+
+.ecm-auth-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 .ecm-auth-eye-btn {
@@ -367,9 +371,13 @@
 }
 
 .ecm-auth-otp-input:focus {
-  outline: none;
   border-color: #294c3a;
   box-shadow: 0 0 0 1px #294c3a;
+}
+
+.ecm-auth-otp-input:focus-visible {
+  outline: 2px solid #193b26;
+  outline-offset: 1px;
 }
 
 /* Forgot Password two-column card layout */

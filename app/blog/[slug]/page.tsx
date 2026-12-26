@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BrandPageShell from "@/components/layout/BrandPageShell";
 import BlogEmailCapture from "@/components/marketing/BlogEmailCapture";
+import ManagedServiceBox from "@/components/marketing/ManagedServiceBox";
 import { getBlogPostBySlug, getPublishedBlogPosts } from "@/content/blogPosts";
 
 // Let a due scheduled post become available without another deployment.
@@ -408,24 +409,42 @@ export default async function BlogPostPage({ params }: PageProps) {
                   )}
                 </section>
 
-                {/* Callout 1: 2027 Readiness Check & Field Guide (~1/3 through post) */}
+                {/* Prominent Managed Service Box on highest-traffic CA & FL posts */}
+                {idx === 0 &&
+                  (post.slug === "florida-dr-13-annual-resale-certificate-2027" ||
+                    post.slug === "california-sb-122-saas-sales-tax-2027") && (
+                    <ManagedServiceBox
+                      contextNote={
+                        post.slug === "florida-dr-13-annual-resale-certificate-2027"
+                          ? "Chasing annual Florida DR-13 renewals before December 31? Let our team audit your current certificate folder or handle buyer follow-ups every year."
+                          : "Preparing for California SB 122 before January 1, 2027? Hand off your CDTFA-230 resale certificates and $5M direct-pay review to our team."
+                      }
+                    />
+                  )}
+
+                {/* Callout 1: 2027 Readiness Check & Playbook (~1/3 through post) */}
                 {idx === assessmentSectionIdx && (
                   <div className="st-blog-cta-card">
-                    <span className="st-blog-cta-badge">Free 2-minute check + 8-page guide</span>
+                    <span className="st-blog-cta-badge">Free 2-minute check + 14-page PDF</span>
                     <h3 className="st-blog-cta-title">
-                      Check your 2027 tax exposure and download the exemption guide
+                      Check your 2027 tax exposure and download the playbook
                     </h3>
                     <p>
-                      Not sure whether your sales trigger California SB 122 or Colorado HB 26-1223? Take the 7-step readiness check for a custom risk score and unlock the{" "}
-                      <strong>8-Page U.S. Exemption Certificate Field Guide</strong>.
+                      Not sure whether your sales trigger California SB 122 or Colorado HB 26-1223? Take the 7-step readiness check for a custom risk score and download{" "}
+                      <strong>The US Exemption Certificate Playbook (14-page PDF)</strong>.
                     </p>
                     <div className="st-blog-cta-actions">
                       <Link href="/readiness-check/" className="st-blog-btn st-blog-btn--primary">
                         Take free 2-min check →
                       </Link>
-                      <Link href="/readiness-check/" className="st-blog-btn st-blog-btn--secondary">
-                        Download 8-page guide (PDF)
-                      </Link>
+                      <a
+                        href="/The_US_Exemption_Certificate_Playbook.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="st-blog-btn st-blog-btn--secondary"
+                      >
+                        Download 14-Page Playbook (PDF)
+                      </a>
                     </div>
                   </div>
                 )}

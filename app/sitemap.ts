@@ -72,6 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: `${BASE_URL}/stripe-tax-exemption-certificates/`,
+      lastModified: new Date("2026-12-26"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/avalara-certcapture-alternative/`,
       lastModified: new Date("2026-11-23"),
       changeFrequency: "weekly",

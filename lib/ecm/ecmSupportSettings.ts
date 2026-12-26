@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { redisGetJson, redisSetJson } from "@/lib/ecm/ecmRedisCache";
 import { getSupabaseServiceConfig } from "@/lib/ecm/ecmServerOrg";
 import {
@@ -67,7 +68,7 @@ function sanitizeQuickReplies(raw: unknown): SupportQuickReply[] {
     const id =
       typeof rec.id === "string" && rec.id.trim()
         ? rec.id.trim().slice(0, 64)
-        : `qr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        : `qr_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
     cleaned.push({ id, title, body });
   }
   return cleaned.length > 0 ? cleaned : DEFAULT_QUICK_REPLIES;

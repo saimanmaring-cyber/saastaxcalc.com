@@ -188,7 +188,7 @@ export async function POST(req: Request) {
   const rawMsgId = String(payload.messageId || payload.message_id || "").trim();
   const stableId = rawMsgId
     ? `eml_${crypto.createHash("sha256").update(rawMsgId).digest("hex").slice(0, 16)}`
-    : `eml_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    : `eml_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
 
   if (thread.messages.some((m) => m.id === stableId)) {
     return NextResponse.json({ ok: true, duplicate: true, ticketId });

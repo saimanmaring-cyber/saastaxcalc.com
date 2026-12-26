@@ -5,6 +5,7 @@ import {
   sniffUploadMime,
 } from "@/lib/ecm/ecmUploadLimits";
 import { describeNewPasswordProblem } from "@/lib/ecm/ecmPasswordPolicy";
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { FOUNDER_ADMIN_EMAIL, requireLocalFounder } from "@/lib/admin/founderLocalGuard";
 import {
@@ -1075,7 +1076,7 @@ export async function POST(req: Request) {
 
     const nowIso = new Date().toISOString();
     let replyMsg: SupportChatMessage | null = null;
-    const statusSysMsgId = `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const statusSysMsgId = `sys_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
 
     if (action === "reply_support") {
       const cleanText = String(body.message || "").trim().slice(0, 4000);
@@ -1133,7 +1134,7 @@ export async function POST(req: Request) {
       for (const checked of checkedAttachments) {
         const storagePath = await uploadSupportAttachmentToStorage(orgId, checked.fileName, checked.mimeType, checked.buf);
         attachments.push({
-          id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          id: `att_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
           fileName: checked.fileName,
           mimeType: checked.mimeType,
           sizeBytes: checked.buf.length,
@@ -1145,7 +1146,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ ok: false, error: "Enter a reply message or attach a file." }, { status: 400 });
       }
       replyMsg = {
-        id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id: `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
         sender: "support",
         senderName: String(body.agentName || "SaaSTaxCalc Support").trim() || "SaaSTaxCalc Support",
         text: cleanText || `Attached ${attachments.map((a) => a.fileName).join(", ")}`,

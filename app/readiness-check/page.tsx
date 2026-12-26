@@ -4,7 +4,7 @@ import BrandPageShell from "@/components/layout/BrandPageShell";
 
 const PAGE_TITLE = "Free 50-State Exemption Certificate Audit Readiness Check";
 const PAGE_DESC =
-  "Take our free 2-minute 50-state exemption certificate readiness check. Get your audit score (0–100), custom PDF report, and 2027 US Compliance Playbook.";
+  "Take our free 2-minute 50-state exemption certificate readiness check. Get your audit score (0–100), custom PDF report, and 2027 US Compliance Guide.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 675,
-        alt: "Free 50-State Exemption Certificate Audit Readiness Check & Playbook",
+        alt: "Free 50-State Exemption Certificate Audit Readiness Check & Guide",
       },
     ],
   },
@@ -44,8 +44,8 @@ const READINESS_FAQS = [
     a: "Your custom PDF report breaks down your 0–100 audit readiness score, highlights high-risk gaps across missing signatures, expired resale certificates, and multi-state form mismatches, and gives you a prioritized remediation checklist.",
   },
   {
-    q: "What is inside the free The_US_Exemption_Certificate_Playbook.pdf?",
-    a: "The 2027 US Compliance Playbook (downloaded as a PDF field guide) covers key state expiration rules (including Florida's annual Dec 31 resale deadline and renewal cycles), MTC vs. SSTGB Form F0003 acceptance, California SB 122, and Colorado HB 26-1223, plus practical compliance checklists. Get it free when you complete the assessment below, or download it directly at /The_US_Exemption_Certificate_Playbook.pdf.",
+    q: "What is inside The US Exemption Certificate Playbook (14-page PDF)?",
+    a: "The US Exemption Certificate Playbook (14-page PDF, served at /The_US_Exemption_Certificate_Playbook.pdf) covers key state expiration rules (including Florida's annual Dec 31 resale deadline and renewal cycles), MTC vs. SSTGB Form F0003 acceptance, California SB 122, and Colorado HB 26-1223, plus practical compliance checklists. Get it free when you complete the assessment below, or download it directly at /The_US_Exemption_Certificate_Playbook.pdf.",
   },
   {
     q: "How long does the 50-state audit readiness assessment take?",
@@ -107,7 +107,7 @@ export default function ReadinessCheckPage() {
 
       <section
         className="stc-faq-section"
-        aria-label="Audit Readiness Check FAQs and Compliance Playbook"
+        aria-label="Audit Readiness Check FAQs and Compliance Guide"
         style={{ paddingTop: 18, paddingBottom: 36 }}
       >
         <div className="stc-container">

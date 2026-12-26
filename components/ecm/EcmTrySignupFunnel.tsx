@@ -907,13 +907,16 @@ export function EcmTrySignupFunnel({
           background: #ffffff;
           font-size: 15px;
           color: #17231d;
-          outline: none;
           box-sizing: border-box;
           transition: border-color 160ms ease, box-shadow 160ms ease;
         }
         .ecm-signup-input:focus {
           border-color: #193b25;
           box-shadow: 0 0 0 3px rgba(25, 59, 37, 0.12);
+        }
+        .ecm-signup-input:focus-visible {
+          outline: 2px solid #193b26;
+          outline-offset: 1px;
         }
         .ecm-signup-primary-btn {
           height: 44px;

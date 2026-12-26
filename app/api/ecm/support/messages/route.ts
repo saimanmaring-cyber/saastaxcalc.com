@@ -88,7 +88,7 @@ async function sanitizeIncomingAttachments(raw: unknown, orgId: string): Promise
         : "attachment.png";
     const storagePath = await uploadSupportAttachmentToStorage(orgId, fileName, detected, buf);
     out.push({
-      id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      id: `att_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
       fileName,
       mimeType: detected,
       sizeBytes: buf.length,
@@ -207,7 +207,7 @@ function generateTicketNumber(existing: SupportThreadState[], kind: SupportKind)
       return m ? Number(m[1]) : 0;
     })
     .filter((n) => n > 0);
-  const nextNum = existingNums.length > 0 ? Math.max(...existingNums) + 1 : 1045 + Math.floor(Math.random() * 40);
+  const nextNum = existingNums.length > 0 ? Math.max(...existingNums) + 1 : 1045 + crypto.randomInt(0, 40);
   return `#${nextNum}`;
 }
 
@@ -262,7 +262,7 @@ async function appendAiChatReply(params: {
   });
   if (!replyText) return { threads: [], replied: false };
   const aiMsg: SupportChatMessage = {
-    id: `ai_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    id: `ai_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`,
     sender: "support",
     senderName: SUPPORT_AI_NAME,
     text: replyText,
@@ -432,7 +432,7 @@ export async function POST(req: Request) {
 
   if (action === "end_chat" || action === "close_ticket") {
     const requestedId = (body.ticket_id || "").trim();
-    const sysMsgId = `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const sysMsgId = `sys_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
     const saveRes = await mutateSupportBranding({
       orgId: ctx.org.id,
       agentName,
@@ -480,7 +480,7 @@ export async function POST(req: Request) {
 
   if (action === "reopen_ticket") {
     const requestedId = (body.ticket_id || "").trim();
-    const sysMsgId = `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const sysMsgId = `sys_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
     const saveRes = await mutateSupportBranding({
       orgId: ctx.org.id,
       agentName,
@@ -528,7 +528,7 @@ export async function POST(req: Request) {
     }
     const reviewComment = String(body.review_comment || "").trim().slice(0, 1000);
     const starsText = "★".repeat(rating) + "☆".repeat(5 - rating);
-    const sysMsgId = `sys_rev_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const sysMsgId = `sys_rev_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
     const saveRes = await mutateSupportBranding({
       orgId: ctx.org.id,
       agentName,
@@ -584,7 +584,7 @@ export async function POST(req: Request) {
     const initialMsgs: SupportChatMessage[] = [welcomeMsg];
     if (openingText) {
       initialMsgs.push({
-        id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id: `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
         sender: "user",
         senderName: ctx.memberName || ctx.memberEmail,
         text: openingText,
@@ -668,7 +668,7 @@ export async function POST(req: Request) {
   }
 
   const userMsg: SupportChatMessage = {
-    id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    id: `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
     sender: "user",
     senderName: ctx.memberName || ctx.memberEmail,
     text:

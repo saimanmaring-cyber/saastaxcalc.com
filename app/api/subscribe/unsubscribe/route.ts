@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkRateLimitDistributed, getClientIp } from "@/lib/ecm/ecmServerAuth";
 import { findDeadlineAudienceId, unsubscribeAudienceContact } from "@/lib/shared/resendAudience";
+import { unsubscribeBrevoContact } from "@/lib/shared/brevoDrip";
 import { normalizeSubscriberEmail, verifyUnsubscribeToken } from "@/lib/shared/subscribeTokens";
 
 export const dynamic = "force-dynamic";
@@ -72,7 +73,10 @@ export async function POST(req: Request) {
   try {
     const audienceId = await findDeadlineAudienceId(resendKey, false);
     // No audience yet means nobody is subscribed, which is the requested end state
-    const done = audienceId ? await unsubscribeAudienceContact(resendKey, audienceId, email) : true;
+    const [done] = await Promise.all([
+      audienceId ? unsubscribeAudienceContact(resendKey, audienceId, email) : Promise.resolve(true),
+      unsubscribeBrevoContact(email).catch(() => false),
+    ]);
     if (!done) throw new Error("unsubscribe failed");
   } catch {
     return NextResponse.json(

@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { getSupabaseServiceConfig } from "@/lib/ecm/ecmServerOrg";
 import type { SupportAttachment, SupportThreadState } from "@/lib/ecm/ecmSupportTypes";
 
@@ -14,7 +15,7 @@ export async function uploadSupportAttachmentToStorage(
   const cfg = getSupabaseServiceConfig();
   if (!cfg || !orgId || !bytes.length) return null;
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 90) || "attachment";
-  const storagePath = `${orgId}/support-attachments/${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${safeName}`;
+  const storagePath = `${orgId}/support-attachments/${Date.now()}_${crypto.randomBytes(4).toString("hex")}_${safeName}`;
   try {
     const res = await fetch(
       `${cfg.supabaseUrl}/storage/v1/object/ecm-certificates/${storagePath}`,
