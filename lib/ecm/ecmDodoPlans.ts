@@ -219,3 +219,93 @@ export function validateDodoBillingConfig(): DodoBillingConfigValidation {
     issues,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Managed Services (Done-for-You) Dodo Product Mapping
+// ---------------------------------------------------------------------------
+
+export type ManagedServiceKey = "scan" | "managed";
+
+export interface ManagedServiceMeta {
+  key: ManagedServiceKey;
+  name: string;
+  priceDisplay: string;
+  cadence: string;
+  amountCents: number;
+  isRecurring: boolean;
+  envVar: string;
+  defaultProductId: string;
+}
+
+const MANAGED_SERVICES_META: Record<ManagedServiceKey, ManagedServiceMeta> = {
+  scan: {
+    key: "scan",
+    name: "Audit-Risk Scan",
+    priceDisplay: "$299",
+    cadence: "one-time",
+    amountCents: 29900,
+    isRecurring: false,
+    envVar: "DODO_PRODUCT_MANAGED_SCAN",
+    defaultProductId: "pdt_0NuqNcFnxb7lyyVYsZZqv",
+  },
+  managed: {
+    key: "managed",
+    name: "Managed Certificate Service",
+    priceDisplay: "$399",
+    cadence: "per month",
+    amountCents: 39900,
+    isRecurring: true,
+    envVar: "DODO_PRODUCT_MANAGED_MONTHLY",
+    defaultProductId: "pdt_0NuqNcII40JALvRJwdoFp",
+  },
+};
+
+export function getManagedServiceMeta(key: ManagedServiceKey): ManagedServiceMeta {
+  return MANAGED_SERVICES_META[key];
+}
+
+function isDodoTestMode(env?: DodoEnvironment): boolean {
+  if (env === "test_mode") return true;
+  if (env === "live_mode") return false;
+  const rawEnv = (process.env.DODO_PAYMENTS_ENVIRONMENT || "").trim().toLowerCase();
+  if (rawEnv === "test_mode") return true;
+  if (rawEnv === "live_mode") return false;
+  const apiKey = (process.env.DODO_PAYMENTS_API_KEY || process.env.DODO_API_KEY || "").trim();
+  return apiKey.startsWith("dodo_test_");
+}
+
+export function resolveManagedDodoProductId(
+  key: ManagedServiceKey,
+  env?: DodoEnvironment
+): string | null {
+  const meta = MANAGED_SERVICES_META[key];
+  const fromEnv = (process.env[meta.envVar] || "").trim();
+  if (fromEnv && isValidConfiguredProductId(fromEnv)) {
+    return fromEnv;
+  }
+  // Never fall back to live product IDs when running in test_mode.
+  if (isDodoTestMode(env)) {
+    return null;
+  }
+  return meta.defaultProductId;
+}
+
+export function resolveManagedServiceFromDodoProductId(
+  productId: unknown,
+  env?: DodoEnvironment
+): ManagedServiceMeta | null {
+  const clean = typeof productId === "string" ? productId.trim() : "";
+  if (!clean) return null;
+  const testMode = isDodoTestMode(env);
+  for (const key of ["scan", "managed"] as ManagedServiceKey[]) {
+    const meta = MANAGED_SERVICES_META[key];
+    const configured = resolveManagedDodoProductId(key, env);
+    if (configured && clean === configured) {
+      return meta;
+    }
+    if (!testMode && clean === meta.defaultProductId) {
+      return meta;
+    }
+  }
+  return null;
+}

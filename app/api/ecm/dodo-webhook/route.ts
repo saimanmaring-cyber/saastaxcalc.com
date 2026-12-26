@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import DodoPayments from "dodopayments";
 import { resolveFrom } from "@/lib/shared/resendFrom";
 import { NextResponse } from "next/server";
@@ -6,9 +7,23 @@ import { getSupabaseServiceConfig } from "@/lib/ecm/ecmServerOrg";
 import { invalidateWorkspaceLoadCacheNow } from "@/lib/ecm/ecmRedisCache";
 import { atomicPatchOrgBranding } from "@/lib/ecm/ecmBrandingPatch";
 import { writeAuditEvent } from "@/lib/ecm/ecmAuditLog";
-import { resolvePlanFromDodoProductId } from "@/lib/ecm/ecmDodoPlans";
+import {
+  getManagedServiceMeta,
+  resolveManagedServiceFromDodoProductId,
+  resolvePlanFromDodoProductId,
+  type ManagedServiceKey,
+} from "@/lib/ecm/ecmDodoPlans";
 import { getDodoWebhookKey } from "@/lib/billing/dodoClient";
 import { readOrgBillingState, stripTypedBillingColumns } from "@/lib/ecm/ecmBillingState";
+import {
+  findSupportThreadByTicketId,
+  PUBLIC_CONTACT_ORG_ID,
+  upsertSupportThreadToTable,
+} from "@/lib/ecm/ecmSupportStore";
+import {
+  notifyManagedPaymentFounderEmail,
+  sendManagedPaymentConfirmedCustomerEmail,
+} from "@/lib/ecm/ecmSupportEmail";
 
 export const runtime = "nodejs";
 
@@ -433,6 +448,257 @@ export async function POST(req: Request) {
       "";
     const customerEmail =
       typeof customerObj.email === "string" ? customerObj.email.trim().toLowerCase() : "";
+    const customerName =
+      (typeof customerObj.name === "string" && customerObj.name.trim()) ||
+      (typeof metadata.customer_name === "string" && metadata.customer_name.trim()) ||
+      "Client";
+
+    // 2a. Managed Services (Done-for-You) Branch — never fails with "Organization not found"
+    const cartFirstProductId =
+      Array.isArray(data.product_cart) &&
+      data.product_cart[0] &&
+      typeof data.product_cart[0] === "object"
+        ? (data.product_cart[0] as Record<string, unknown>).product_id
+        : undefined;
+    const rawManagedKey =
+      typeof metadata.managed_service === "string"
+        ? metadata.managed_service.trim().toLowerCase()
+        : "";
+    const managedFromProduct =
+      resolveManagedServiceFromDodoProductId(data.product_id) ||
+      resolveManagedServiceFromDodoProductId(cartFirstProductId);
+    const managedFromMeta =
+      rawManagedKey === "scan" || rawManagedKey === "managed"
+        ? getManagedServiceMeta(rawManagedKey as ManagedServiceKey)
+        : null;
+    const saasPlanFromProduct =
+      resolvePlanFromDodoProductId(data.product_id) ||
+      resolvePlanFromDodoProductId(cartFirstProductId);
+    const hasProductId =
+      (typeof data.product_id === "string" && data.product_id.trim().length > 0) ||
+      (typeof cartFirstProductId === "string" && cartFirstProductId.trim().length > 0);
+    if (managedFromProduct && managedFromMeta && managedFromProduct.key !== managedFromMeta.key) {
+      logBillingSafe("warn", "dodo-webhook", "Managed service metadata disagreed with billed product ID", {
+        eventType,
+        webhookId,
+      });
+    }
+    // Match billed product ID first; only use metadata when no product ID is present and it is not a SaaS plan.
+    const managedMeta = managedFromProduct
+      ? managedFromProduct
+      : !hasProductId && !saasPlanFromProduct
+        ? managedFromMeta
+        : null;
+
+    if (managedMeta) {
+      const paymentId =
+        (typeof data.payment_id === "string" && data.payment_id.trim()) ||
+        (typeof data.id === "string" && eventType.startsWith("payment.") ? data.id.trim() : "");
+      const rawAmt = Number(data.total_amount ?? data.amount ?? managedMeta.amountCents);
+      const amountLabel =
+        Number.isFinite(rawAmt) && rawAmt > 0
+          ? `$${(rawAmt / 100).toFixed(rawAmt % 100 === 0 ? 0 : 2)}`
+          : `${managedMeta.priceDisplay} ${managedMeta.cadence}`;
+      const metaTicketId =
+        typeof metadata.ticket_id === "string" ? metadata.ticket_id.trim().toUpperCase() : "";
+      const metaCompany =
+        typeof metadata.company_name === "string" ? metadata.company_name.trim() : "";
+
+      const isPaidEvent =
+        eventType === "payment.succeeded" ||
+        eventType === "subscription.active" ||
+        eventType === "subscription.renewed";
+      const isFailureOrDispute =
+        eventType === "payment.failed" ||
+        eventType === "subscription.on_hold" ||
+        eventType === "subscription.past_due" ||
+        eventType === "subscription.cancelled" ||
+        eventType === "subscription.canceled" ||
+        eventType === "refund.succeeded" ||
+        eventType.startsWith("dispute.");
+
+      const existingLookup = metaTicketId
+        ? await findSupportThreadByTicketId(metaTicketId).catch(() => ({ ok: false as const }))
+        : { ok: false as const };
+      const candidateThread =
+        existingLookup.ok && "thread" in existingLookup ? existingLookup.thread : undefined;
+      const verifiedExistingThread =
+        candidateThread &&
+        customerEmail &&
+        candidateThread.userEmail &&
+        candidateThread.userEmail.trim().toLowerCase() === customerEmail
+          ? candidateThread
+          : undefined;
+      if (candidateThread && !verifiedExistingThread) {
+        logBillingSafe("warn", "dodo-webhook", "Ignoring mismatched ticket_id on managed service webhook", {
+          eventType,
+          webhookId,
+        });
+      }
+      const resolvedTicketId =
+        verifiedExistingThread?.ticketId ||
+        `MGD-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+      const resolvedCompany = verifiedExistingThread?.companyName || metaCompany || "Managed Client";
+      const resolvedName = verifiedExistingThread?.userName || customerName;
+      const resolvedEmail = verifiedExistingThread?.userEmail || customerEmail;
+
+      // Deduplicate per unique webhook/payment ID; only collapse subscription.active with payment.succeeded
+      // for the same managed service + subscription so upgrades ($299 -> $399/mo) and renewals still alert.
+      const alreadyMarkedPaid = Boolean(
+        verifiedExistingThread?.messages.some((m) => {
+          if (m.sender !== "system" || !m.text.includes("Payment confirmed")) return false;
+          if (m.text.includes(`Webhook ID: ${webhookId}.`)) return true;
+          if (paymentId && m.text.includes(`Payment ID: ${paymentId}.`)) return true;
+          if (
+            eventType === "subscription.active" &&
+            subscriptionId &&
+            m.text.includes(managedMeta.name) &&
+            m.text.includes(`Subscription ID: ${subscriptionId}.`)
+          ) {
+            return true;
+          }
+          return false;
+        })
+      );
+
+      const summaryLine = isPaidEvent
+        ? `Payment confirmed (${amountLabel}) for ${managedMeta.name} (${eventType}).${paymentId ? ` Payment ID: ${paymentId}.` : ""}${subscriptionId ? ` Subscription ID: ${subscriptionId}.` : ""} Webhook ID: ${webhookId}.`
+        : `Managed service billing update (${eventType}) for ${managedMeta.name} (${amountLabel}).${paymentId ? ` Payment ID: ${paymentId}.` : ""}${subscriptionId ? ` Subscription ID: ${subscriptionId}.` : ""} Webhook ID: ${webhookId}.`;
+
+      const nowIso = new Date().toISOString();
+      const logMsg = {
+        id: `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
+        sender: "system" as const,
+        senderName: "Billing System",
+        text: summaryLine,
+        createdAt: nowIso,
+      };
+
+      const baseSubject = verifiedExistingThread?.subject || `Managed Service: ${managedMeta.name}`;
+      const nextSubject =
+        isPaidEvent && !baseSubject.startsWith("[PAID]")
+          ? `[PAID] ${baseSubject}`
+          : baseSubject;
+
+      let threadSaveResult: { ok: boolean; tableMissing?: boolean; threadUuid?: string } = { ok: false };
+      try {
+        threadSaveResult = await upsertSupportThreadToTable({
+          thread: verifiedExistingThread
+            ? {
+                ...verifiedExistingThread,
+                subject: nextSubject,
+                priority: "high",
+                unreadByAdmin: (verifiedExistingThread.unreadByAdmin || 0) + 1,
+                updatedAt: nowIso,
+                messages: [...verifiedExistingThread.messages, logMsg],
+              }
+            : {
+                ticketId: resolvedTicketId,
+                kind: "ticket",
+                topic: `Managed Service: ${managedMeta.name}`,
+                subject: nextSubject,
+                priority: "high",
+                orgId: PUBLIC_CONTACT_ORG_ID,
+                companyName: resolvedCompany,
+                userEmail: resolvedEmail,
+                userName: resolvedName,
+                mode: "built_in",
+                status: "open",
+                supportAgentName: "SaaSTaxCalc Support",
+                unreadByUser: 0,
+                unreadByAdmin: 1,
+                createdAt: nowIso,
+                updatedAt: nowIso,
+                messages: [logMsg],
+              },
+          source: "public_contact",
+          newMessages: [logMsg],
+        });
+      } catch (err) {
+        logBillingSafe("error", "dodo-webhook", "Failed logging managed payment to support table", {
+          ticketId: resolvedTicketId,
+          error: err,
+        });
+      }
+
+      if (!threadSaveResult.ok) {
+        const errMsg = threadSaveResult.tableMissing
+          ? "Support threads table is missing; managed payment not persisted."
+          : "Failed persisting managed payment to support thread.";
+        logBillingSafe("error", "dodo-webhook", errMsg, {
+          ticketId: resolvedTicketId,
+          eventType,
+          webhookId,
+        });
+        await finalizeWebhookEvent(db, claimedMode, {
+          webhookId,
+          eventType,
+          status: "failed",
+          orgId: null,
+          errorMessage: errMsg,
+        });
+        return NextResponse.json(
+          { error: "Temporary storage error recording managed service payment." },
+          { status: 500 }
+        );
+      }
+
+      if (isPaidEvent && !alreadyMarkedPaid) {
+        await Promise.all([
+          notifyManagedPaymentFounderEmail({
+            ticketId: resolvedTicketId,
+            companyName: resolvedCompany,
+            userName: resolvedName,
+            userEmail: resolvedEmail,
+            serviceName: managedMeta.name,
+            amountLabel,
+            eventType,
+            paymentId: paymentId || undefined,
+            subscriptionId: subscriptionId || undefined,
+            summary: summaryLine,
+          }),
+          resolvedEmail
+            ? sendManagedPaymentConfirmedCustomerEmail({
+                ticketId: resolvedTicketId,
+                toEmail: resolvedEmail,
+                toName: resolvedName,
+                companyName: resolvedCompany,
+                serviceName: managedMeta.name,
+                amountLabel,
+                isRecurring: managedMeta.isRecurring,
+              })
+            : Promise.resolve(false),
+        ]);
+      } else if (isFailureOrDispute) {
+        await notifyManagedPaymentFounderEmail({
+          ticketId: resolvedTicketId,
+          companyName: resolvedCompany,
+          userName: resolvedName,
+          userEmail: resolvedEmail,
+          serviceName: managedMeta.name,
+          amountLabel,
+          eventType,
+          paymentId: paymentId || undefined,
+          subscriptionId: subscriptionId || undefined,
+          summary: summaryLine,
+        });
+      }
+
+      await finalizeWebhookEvent(db, claimedMode, {
+        webhookId,
+        eventType,
+        status: "processed",
+        orgId: null,
+        errorMessage: null,
+      });
+
+      return NextResponse.json({
+        received: true,
+        event: eventType,
+        managed_service: managedMeta.key,
+        ticket_id: resolvedTicketId,
+      });
+    }
 
     let targetOrgId = uuidRe.test(rawOrgId) ? rawOrgId : "";
 

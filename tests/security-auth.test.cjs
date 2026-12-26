@@ -2565,3 +2565,362 @@ test('Task 8: reconcileDodoSubscriptions fixes drifted billing state, skips rece
     if (prevResend === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = prevResend;
   }
 });
+
+test('managed intake fixes: ticket email ownership, entropy, test_mode product isolation, product-first routing, dedupe, and DB retry', async () => {
+  const crypto = require('node:crypto');
+  const savedKeys = [
+    'DODO_PAYMENTS_API_KEY',
+    'DODO_API_KEY',
+    'DODO_PAYMENTS_ENVIRONMENT',
+    'DODO_PAYMENTS_WEBHOOK_KEY',
+    'DODO_WEBHOOK_SECRET',
+    'DODO_PRODUCT_MANAGED_SCAN',
+    'DODO_PRODUCT_MANAGED_MONTHLY',
+    'DODO_PRODUCT_STARTER_MONTHLY',
+  ];
+  const savedEnv = Object.fromEntries(savedKeys.map((k) => [k, process.env[k]]));
+  const origFetch = global.fetch;
+
+  try {
+    for (const k of savedKeys) delete process.env[k];
+
+    // 1. ecmDodoPlans never falls back to live IDs in test_mode
+    process.env.DODO_PAYMENTS_ENVIRONMENT = 'test_mode';
+    process.env.DODO_PAYMENTS_API_KEY = 'dodo_test_example';
+    const plans = loadTsModule('lib/ecm/ecmDodoPlans.ts');
+    assert.equal(plans.resolveManagedDodoProductId('scan'), null);
+    assert.equal(plans.resolveManagedDodoProductId('managed'), null);
+    assert.equal(plans.resolveManagedServiceFromDodoProductId('pdt_0NuqNcFnxb7lyyVYsZZqv'), null);
+
+    // Explicit test product IDs work in test_mode
+    process.env.DODO_PRODUCT_MANAGED_SCAN = 'pdt_test_scan_001';
+    process.env.DODO_PRODUCT_MANAGED_MONTHLY = 'pdt_test_managed_001';
+    process.env.DODO_PRODUCT_STARTER_MONTHLY = 'pdt_test_starter_001';
+    assert.equal(plans.resolveManagedDodoProductId('scan'), 'pdt_test_scan_001');
+    assert.equal(plans.resolveManagedServiceFromDodoProductId('pdt_test_scan_001').key, 'scan');
+
+    // 2. Checkout rejects mismatched ticket email with 403 before calling Dodo and returns 503 when test_mode IDs unset
+    let sessionCreated = 0;
+    const savedThreads = [];
+    const checkoutRoute = loadTsModule('app/api/managed-intake/checkout/route.ts', {
+      'next/server': nextServerMock,
+      '@/lib/ecm/ecmOrigin': { isTrustedRequestOrigin: () => true },
+      '@/lib/ecm/ecmServerAuth': {
+        checkRateLimitDistributed: async () => ({ allowed: true }),
+        getClientIp: () => '127.0.0.1',
+      },
+      '@/lib/billing/dodoClient': {
+        extractDodoError: (_e, fallback) => ({ message: fallback }),
+        getDodoClient: () => ({
+          ok: true,
+          environment: 'test_mode',
+          apiKey: 'dodo_test_example',
+          client: {
+            checkoutSessions: {
+              create: async () => {
+                sessionCreated++;
+                return { checkout_url: 'https://checkout.dodopayments.com/s/test', session_id: 'sess_1' };
+              },
+            },
+          },
+        }),
+      },
+      '@/lib/ecm/ecmSupportStore': {
+        findSupportThreadByTicketId: async (tid) =>
+          tid === 'MGD-VICTIM12'
+            ? {
+                ok: true,
+                thread: {
+                  ticketId: 'MGD-VICTIM12',
+                  userEmail: 'victim@example.com',
+                  userName: 'Victim',
+                  companyName: 'Victim Co',
+                  subject: 'Managed Service: Audit-Risk Scan',
+                  messages: [],
+                  unreadByAdmin: 1,
+                },
+              }
+            : { ok: false },
+        upsertSupportThreadToTable: async (arg) => {
+          savedThreads.push(arg);
+          return { ok: true };
+        },
+      },
+    });
+
+    // Unset test product ID -> 503 (never uses live fallback)
+    delete process.env.DODO_PRODUCT_MANAGED_SCAN;
+    const unconfiguredRes = await checkoutRoute.POST(
+      new Request('https://saastaxcalc.com/api/managed-intake/checkout/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service: 'scan',
+          name: 'Alice',
+          email: 'alice@example.com',
+          company: 'Acme',
+        }),
+      })
+    );
+    assert.equal(unconfiguredRes.status, 503);
+    assert.equal(sessionCreated, 0);
+
+    // Restore test product ID -> mismatched ticket email returns 403 before session creation
+    process.env.DODO_PRODUCT_MANAGED_SCAN = 'pdt_test_scan_001';
+    const mismatchRes = await checkoutRoute.POST(
+      new Request('https://saastaxcalc.com/api/managed-intake/checkout/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service: 'scan',
+          name: 'Mallory',
+          email: 'mallory@example.com',
+          company: 'Evil Inc',
+          ticketId: 'MGD-VICTIM12',
+        }),
+      })
+    );
+    assert.equal(mismatchRes.status, 403);
+    assert.equal(sessionCreated, 0);
+    assert.equal(savedThreads.length, 0);
+
+    // Missing ticketId mints 8-hex MGD-XXXXXXXX ID
+    const freshRes = await checkoutRoute.POST(
+      new Request('https://saastaxcalc.com/api/managed-intake/checkout/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service: 'scan',
+          name: 'Alice',
+          email: 'alice@example.com',
+          company: 'Acme',
+        }),
+      })
+    );
+    assert.equal(freshRes.status, 200);
+    const freshJson = await freshRes.json();
+    assert.match(freshJson.ticketId, /^MGD-[0-9A-F]{8}$/);
+    assert.equal(sessionCreated, 1);
+
+    // 3. Webhook tests: mismatch isolation, upgrade/renewal alerts, product-first routing, DB failure returns 500
+    const secret = Buffer.from('managed intake webhook secret');
+    process.env.DODO_WEBHOOK_SECRET = `whsec_${secret.toString('base64')}`;
+
+    const signReq = (id, payload) => {
+      const body = JSON.stringify(payload);
+      const ts = String(Math.floor(Date.now() / 1000));
+      const sig = crypto.createHmac('sha256', secret).update(`${id}.${ts}.${body}`).digest('base64');
+      return new Request('https://saastaxcalc.com/api/ecm/dodo-webhook', {
+        method: 'POST',
+        headers: {
+          'webhook-id': id,
+          'webhook-timestamp': ts,
+          'webhook-signature': `v1,${sig}`,
+        },
+        body,
+      });
+    };
+
+    let currentThread = null;
+    let upsertResult = { ok: true };
+    const upserted = [];
+    const founderEmails = [];
+    const customerEmails = [];
+    const finalizedStatuses = [];
+
+    const webhookRoute = loadTsModule('app/api/ecm/dodo-webhook/route.ts', {
+      'next/server': nextServerMock,
+      '@/lib/ecm/ecmServerOrg': {
+        getSupabaseServiceConfig: () => ({
+          supabaseUrl: 'https://example.supabase.co',
+          headers: {},
+          serviceKey: 'test',
+        }),
+      },
+      '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+      '@/lib/ecm/ecmSupportStore': {
+        PUBLIC_CONTACT_ORG_ID: '__public__',
+        findSupportThreadByTicketId: async (tid) =>
+          currentThread && currentThread.ticketId === tid
+            ? { ok: true, thread: currentThread }
+            : { ok: false },
+        upsertSupportThreadToTable: async (arg) => {
+          upserted.push(arg);
+          return upsertResult;
+        },
+      },
+      '@/lib/ecm/ecmSupportEmail': {
+        notifyManagedPaymentFounderEmail: async (arg) => {
+          founderEmails.push(arg);
+          return true;
+        },
+        sendManagedPaymentConfirmedCustomerEmail: async (arg) => {
+          customerEmails.push(arg);
+          return true;
+        },
+      },
+    });
+
+    global.fetch = async (url, init = {}) => {
+      const u = String(url);
+      if (u.includes('ecm_webhook_events')) {
+        if (init.method === 'PATCH' && init.body) {
+          finalizedStatuses.push(JSON.parse(init.body).status);
+        }
+        return new Response('[]', { status: 200 });
+      }
+      if (u.includes('ecm_organizations')) {
+        return new Response('[]', { status: 200 });
+      }
+      return new Response('{}', { status: 200 });
+    };
+
+    // 3a. Mismatched metadata.ticket_id email must NOT overwrite victim ticket
+    currentThread = {
+      ticketId: 'MGD-VICTIM12',
+      kind: 'ticket',
+      topic: 'Managed Service: Audit-Risk Scan',
+      subject: 'Managed Service: Audit-Risk Scan',
+      priority: 'high',
+      orgId: '__public__',
+      companyName: 'Victim Co',
+      userEmail: 'victim@example.com',
+      userName: 'Victim',
+      mode: 'built_in',
+      status: 'open',
+      supportAgentName: 'SaaSTaxCalc Support',
+      unreadByUser: 0,
+      unreadByAdmin: 1,
+      createdAt: '2026-12-01T00:00:00.000Z',
+      updatedAt: '2026-12-01T00:00:00.000Z',
+      messages: [],
+    };
+    const spoofRes = await webhookRoute.POST(
+      signReq('evt_spoof_1', {
+        type: 'payment.succeeded',
+        data: {
+          payment_id: 'pay_spoof_1',
+          product_id: 'pdt_test_scan_001',
+          total_amount: 29900,
+          customer: { email: 'buyer@example.com', name: 'Buyer' },
+          metadata: { ticket_id: 'MGD-VICTIM12', managed_service: 'scan' },
+        },
+      })
+    );
+    assert.equal(spoofRes.status, 200);
+    const spoofJson = await spoofRes.json();
+    assert.notEqual(spoofJson.ticket_id, 'MGD-VICTIM12');
+    assert.match(spoofJson.ticket_id, /^MGD-[0-9A-F]{8}$/);
+    assert.equal(upserted[0].thread.userEmail, 'buyer@example.com');
+    assert.equal(customerEmails[0].toEmail, 'buyer@example.com');
+
+    // 3b. Upgrade ($299 Scan already paid -> $399/mo subscription.active) MUST alert
+    founderEmails.length = 0;
+    customerEmails.length = 0;
+    currentThread = {
+      ...currentThread,
+      ticketId: 'MGD-UPGRADE1',
+      userEmail: 'buyer@example.com',
+      messages: [
+        {
+          id: 'm1',
+          sender: 'system',
+          senderName: 'Billing System',
+          text: 'Payment confirmed ($299) for Audit-Risk Scan (payment.succeeded). Payment ID: pay_scan_1. Webhook ID: evt_scan_1.',
+          createdAt: '2026-12-01T00:00:00.000Z',
+        },
+      ],
+    };
+    const upgradeRes = await webhookRoute.POST(
+      signReq('evt_upgrade_1', {
+        type: 'subscription.active',
+        data: {
+          subscription_id: 'sub_mgd_1',
+          product_id: 'pdt_test_managed_001',
+          total_amount: 39900,
+          customer: { email: 'buyer@example.com', name: 'Buyer' },
+          metadata: { ticket_id: 'MGD-UPGRADE1', managed_service: 'managed' },
+        },
+      })
+    );
+    assert.equal(upgradeRes.status, 200);
+    assert.equal(founderEmails.length, 1);
+    assert.equal(customerEmails.length, 1);
+
+    // 3c. Month 2 subscription.renewed with same subscription_id and new payment_id MUST alert
+    founderEmails.length = 0;
+    customerEmails.length = 0;
+    currentThread = {
+      ...currentThread,
+      messages: [
+        ...currentThread.messages,
+        {
+          id: 'm2',
+          sender: 'system',
+          senderName: 'Billing System',
+          text: 'Payment confirmed ($399) for Managed Certificate Service (subscription.active). Subscription ID: sub_mgd_1. Webhook ID: evt_upgrade_1.',
+          createdAt: '2026-12-02T00:00:00.000Z',
+        },
+      ],
+    };
+    const renewRes = await webhookRoute.POST(
+      signReq('evt_renew_m2', {
+        type: 'subscription.renewed',
+        data: {
+          payment_id: 'pay_renew_m2',
+          subscription_id: 'sub_mgd_1',
+          product_id: 'pdt_test_managed_001',
+          total_amount: 39900,
+          customer: { email: 'buyer@example.com', name: 'Buyer' },
+          metadata: { ticket_id: 'MGD-UPGRADE1', managed_service: 'managed' },
+        },
+      })
+    );
+    assert.equal(renewRes.status, 200);
+    assert.equal(founderEmails.length, 1);
+    assert.equal(customerEmails.length, 1);
+
+    // 3d. SaaS plan product cannot be hijacked into managed branch via metadata.managed_service
+    upserted.length = 0;
+    const hijackRes = await webhookRoute.POST(
+      signReq('evt_hijack_1', {
+        type: 'subscription.active',
+        data: {
+          subscription_id: 'sub_saas_1',
+          product_id: 'pdt_test_starter_001',
+          customer: { email: 'saas@example.com', name: 'SaaS User' },
+          metadata: { managed_service: 'scan' },
+        },
+      })
+    );
+    assert.equal(hijackRes.status, 503); // Organization not found in SaaS branch
+    assert.equal(upserted.length, 0);
+
+    // 3e. Support thread persistence failure returns 500 and marks webhook failed (no emails sent)
+    upsertResult = { ok: false };
+    founderEmails.length = 0;
+    customerEmails.length = 0;
+    finalizedStatuses.length = 0;
+    const failDbRes = await webhookRoute.POST(
+      signReq('evt_dbfail_1', {
+        type: 'payment.succeeded',
+        data: {
+          payment_id: 'pay_dbfail_1',
+          product_id: 'pdt_test_scan_001',
+          total_amount: 29900,
+          customer: { email: 'buyer@example.com', name: 'Buyer' },
+        },
+      })
+    );
+    assert.equal(failDbRes.status, 500);
+    assert.equal(finalizedStatuses[0], 'failed');
+    assert.equal(founderEmails.length, 0);
+    assert.equal(customerEmails.length, 0);
+  } finally {
+    global.fetch = origFetch;
+    for (const [k, v] of Object.entries(savedEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+});

@@ -347,7 +347,7 @@ export function PricingPageClient() {
             margin: "32px 0 12px",
             padding: "28px 30px",
             borderRadius: "18px",
-            background: "#f6f8f3",
+            background: "#eef2e8",
             border: "1px solid #d5ddd0",
           }}
         >
@@ -355,26 +355,24 @@ export function PricingPageClient() {
             <span
               style={{
                 display: "inline-block",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "#9a4a2e",
-                background: "#f9ebe5",
-                border: "1px solid #e6c6b8",
+                fontSize: "12px",
+                fontWeight: 650,
+                color: "#4a3505",
+                background: "#fbf3d5",
+                border: "1px solid #d9b45c",
                 borderRadius: "999px",
-                padding: "3px 10px",
+                padding: "3px 11px",
                 marginBottom: "10px",
               }}
             >
-              DONE-FOR-YOU SERVICE
+              Managed services
             </span>
             <h2
               style={{
                 margin: "0 0 8px",
                 fontSize: "26px",
                 lineHeight: 1.2,
-                color: "#1c2d23",
+                color: "#111a16",
                 fontWeight: 700,
               }}
             >
@@ -385,13 +383,13 @@ export function PricingPageClient() {
                 margin: 0,
                 fontSize: "15px",
                 lineHeight: 1.55,
-                color: "#46554b",
+                color: "#46574c",
                 maxWidth: "680px",
               }}
             >
-              Ideal for finance teams preparing for California SB 122 and Colorado HB 26-1223
-              without adding another tool to manage internally. We operate the workflow for you
-              and deliver organized, state-sorted review folders.
+              Built for finance teams preparing for 2027 California SB 122 and Colorado HB 26-1223
+              without adding another tool to run in-house. We handle outreach and verification and
+              hand you organized, state-sorted review folders.
             </p>
           </div>
 
@@ -404,8 +402,8 @@ export function PricingPageClient() {
           >
             <article
               style={{
-                background: "#ffffff",
-                border: "1px solid #d8e0d2",
+                background: "#fafbf7",
+                border: "1px solid #d5ddd0",
                 borderRadius: "14px",
                 padding: "22px",
                 display: "flex",
@@ -415,16 +413,16 @@ export function PricingPageClient() {
               }}
             >
               <div>
-                <h3 style={{ margin: "0 0 4px", fontSize: "19px", color: "#1c2d23" }}>
+                <h3 style={{ margin: "0 0 4px", fontSize: "19px", color: "#111a16" }}>
                   Audit-Risk Scan
                 </h3>
-                <div style={{ fontSize: "26px", fontWeight: 800, color: "#1c2d23", marginBottom: "8px" }}>
+                <div style={{ fontSize: "26px", fontWeight: 800, color: "#193b26", marginBottom: "8px" }}>
                   $299 <span style={{ fontSize: "14px", fontWeight: 500, color: "#55665b" }}>one-time</span>
                 </div>
-                <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.55, color: "#46554b" }}>
-                  Send your exempt customer list and existing files. We identify missing forms,
-                  expired permits, and state mismatches, then hand back a clear gap report and
-                  prioritized cleanup checklist.
+                <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.55, color: "#46574c" }}>
+                  Send your exempt customer list and existing files. We spot missing forms,
+                  expired permits, and state mismatches, then return a clear gap report and
+                  ordered cleanup list.
                 </p>
               </div>
               <a
@@ -439,8 +437,8 @@ export function PricingPageClient() {
 
             <article
               style={{
-                background: "#ffffff",
-                border: "1.5px solid #294c3a",
+                background: "#fafbf7",
+                border: "1.5px solid #193b26",
                 borderRadius: "14px",
                 padding: "22px",
                 display: "flex",
@@ -450,16 +448,15 @@ export function PricingPageClient() {
               }}
             >
               <div>
-                <h3 style={{ margin: "0 0 4px", fontSize: "19px", color: "#1c2d23" }}>
+                <h3 style={{ margin: "0 0 4px", fontSize: "19px", color: "#111a16" }}>
                   Managed Certificate Service
                 </h3>
-                <div style={{ fontSize: "26px", fontWeight: 800, color: "#1c2d23", marginBottom: "8px" }}>
+                <div style={{ fontSize: "26px", fontWeight: 800, color: "#193b26", marginBottom: "8px" }}>
                   $399 <span style={{ fontSize: "14px", fontWeight: 500, color: "#55665b" }}>/ month</span>
                 </div>
-                <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.55, color: "#46554b" }}>
-                  Hands-off collection, buyer follow-ups, completeness checks, renewal tracking,
-                  and state-sorted review folders—plus full read-only workspace access for your
-                  team and CPA.
+                <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.55, color: "#46574c" }}>
+                  We run buyer outreach, follow-ups, form checks, renewal tracking, and
+                  state-sorted review folders, with read-only access for your team and CPA.
                 </p>
               </div>
               <a
@@ -467,7 +464,7 @@ export function PricingPageClient() {
                 className="stc-pr-card-cta stc-pr-card-cta--solid"
                 style={{ textAlign: "center", justifyContent: "center" }}
               >
-                <span>Book Managed Cleanup</span>
+                <span>Request Managed Service</span>
                 <ArrowRight size={15} strokeWidth={2.2} />
               </a>
             </article>
