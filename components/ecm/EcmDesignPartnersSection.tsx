@@ -75,8 +75,6 @@ export function EcmDesignPartnersSection() {
     else if (delta < -40) goNext();
   };
 
-  const formatNum = (n: number) => String(n).padStart(2, "0");
-
   return (
     <section
       className="stc-rev-section"
@@ -84,91 +82,86 @@ export function EcmDesignPartnersSection() {
       aria-labelledby="stc-reviews-heading"
     >
       <div className="stc-container">
-        <div className="stc-rev-topbar">
-          <div className="stc-rev-heading-group">
-            <span className="stc-pill-tag">CUSTOMER REVIEWS</span>
-            <h2 id="stc-reviews-heading" className="stc-h2 stc-rev-h2">
-              Trusted by finance and compliance teams
-            </h2>
-          </div>
-
-          <div className="stc-rev-controls" aria-label="Review slider navigation">
-            <span className="stc-rev-counter" aria-live="polite">
-              {formatNum(safeIndex + 1)} / {formatNum(maxIndex + 1)}
-            </span>
-            <div className="stc-rev-btn-group">
-              <button
-                type="button"
-                className="stc-rev-arrow"
-                onClick={goPrev}
-                aria-label="Previous review"
-              >
-                <ChevronLeft size={17} strokeWidth={2} />
-              </button>
-              <button
-                type="button"
-                className="stc-rev-arrow"
-                onClick={goNext}
-                aria-label="Next review"
-              >
-                <ChevronRight size={17} strokeWidth={2} />
-              </button>
-            </div>
-          </div>
+        <div className="stc-center-head stc-rev-center-head">
+          <span className="stc-pill-tag">CUSTOMER REVIEWS</span>
+          <h2 id="stc-reviews-heading" className="stc-h2 stc-rev-h2">
+            Trusted by finance and compliance teams
+          </h2>
         </div>
 
-        <div
-          className="stc-rev-viewport"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Customer reviews"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div
-            className="stc-rev-track"
-            style={
-              {
-                "--stc-rev-visible": visibleCount,
-                "--stc-rev-index": safeIndex,
-              } as React.CSSProperties
-            }
+        <div className="stc-rev-stage-row">
+          <button
+            type="button"
+            className="stc-rev-arrow"
+            onClick={goPrev}
+            aria-label="Previous review"
           >
-            {reviews.map((item) => (
-              <div key={item.id} className="stc-rev-slide">
-                <figure className="stc-rev-card">
-                  <div className="stc-rev-card-body">
-                    <StarRating rating={item.rating} />
-                    <blockquote className="stc-rev-quote">
-                      &ldquo;{item.quote}&rdquo;
-                    </blockquote>
-                  </div>
+            <ChevronLeft size={17} strokeWidth={2} />
+          </button>
 
-                  <figcaption className="stc-rev-author">
-                    <div className="stc-rev-avatar">
-                      {item.avatarUrl ? (
-                        <Image
-                          src={item.avatarUrl}
-                          alt={item.authorName}
-                          width={40}
-                          height={40}
-                          unoptimized
-                        />
-                      ) : (
-                        <span>{getInitials(item.authorName)}</span>
-                      )}
+          <div
+            className="stc-rev-viewport"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Customer reviews"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div
+              className="stc-rev-track"
+              style={
+                {
+                  "--stc-rev-visible": visibleCount,
+                  "--stc-rev-index": safeIndex,
+                } as React.CSSProperties
+              }
+            >
+              {reviews.map((item) => (
+                <div key={item.id} className="stc-rev-slide">
+                  <figure className="stc-rev-card">
+                    <div className="stc-rev-card-body">
+                      <StarRating rating={item.rating} />
+                      <blockquote className="stc-rev-quote">
+                        &ldquo;{item.quote}&rdquo;
+                      </blockquote>
                     </div>
-                    <div className="stc-rev-author-meta">
-                      <span className="stc-rev-name">{item.authorName}</span>
-                      <span className="stc-rev-role">
-                        {item.authorRole}, {item.companyName}
-                      </span>
-                    </div>
-                  </figcaption>
-                </figure>
-              </div>
-            ))}
+
+                    <figcaption className="stc-rev-author">
+                      <div className="stc-rev-avatar">
+                        {item.avatarUrl ? (
+                          <Image
+                            src={item.avatarUrl}
+                            alt={item.authorName}
+                            width={40}
+                            height={40}
+                            unoptimized
+                            loading="eager"
+                          />
+                        ) : (
+                          <span>{getInitials(item.authorName)}</span>
+                        )}
+                      </div>
+                      <div className="stc-rev-author-meta">
+                        <span className="stc-rev-name">{item.authorName}</span>
+                        <span className="stc-rev-role">
+                          {item.authorRole}, {item.companyName}
+                        </span>
+                      </div>
+                    </figcaption>
+                  </figure>
+                </div>
+              ))}
+            </div>
           </div>
+
+          <button
+            type="button"
+            className="stc-rev-arrow"
+            onClick={goNext}
+            aria-label="Next review"
+          >
+            <ChevronRight size={17} strokeWidth={2} />
+          </button>
         </div>
 
         <div className="stc-rev-progress" aria-hidden="true">

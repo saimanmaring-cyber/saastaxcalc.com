@@ -31,6 +31,13 @@ const sourceSerif = localFont({
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
+const caveat = localFont({
+  src: [{ path: "./fonts/caveat-latin-500-normal.woff2", weight: "500", style: "normal" }],
+  variable: "--font-handwritten",
+  display: "swap",
+  fallback: ["Bradley Hand", "Segoe Print", "cursive"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://saastaxcalc.com"),
   title: {
@@ -123,7 +130,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`h-full ${sourceSerif.variable}`}>
+    <html lang="en" className={`h-full ${sourceSerif.variable} ${caveat.variable}`}>
       <body className="min-h-full flex flex-col antialiased">
         {children}
         <Analytics />

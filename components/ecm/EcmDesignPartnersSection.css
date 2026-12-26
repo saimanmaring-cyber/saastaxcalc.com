@@ -1,8 +1,7 @@
 /* ==========================================================================
    SaaSTaxCalc — Editorial Customer Reviews Carousel
    Blended natively into the light sage-cream topographic brand theme
-   Palette: Canvas #f3f5ec · Card #fafbf7 · Border #dfe4d6 · Forest #17231d
-   Gold Stars #d49b24
+   Centered heading · Left/Right centered toggles · Handwritten review quotes
    ========================================================================== */
 
 .stc-rev-section {
@@ -10,42 +9,20 @@
   background: #f3f5ec;
 }
 
-.stc-rev-topbar {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.stc-rev-heading-group {
-  min-width: 0;
+.stc-rev-center-head {
+  margin-bottom: 22px;
 }
 
 .stc-rev-h2 {
   margin-bottom: 0;
 }
 
-.stc-rev-controls {
-  display: flex;
+/* Carousel Row with Centered Left & Right Toggle Buttons */
+.stc-rev-stage-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  flex-shrink: 0;
-}
-
-.stc-rev-counter {
-  font-size: 12px;
-  font-weight: 600;
-  color: #5b685c;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-}
-
-.stc-rev-btn-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .stc-rev-arrow {
@@ -59,6 +36,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
   box-shadow: 0 2px 6px rgba(17, 26, 22, 0.04);
   transition:
@@ -88,8 +66,8 @@
 /* Smooth Sliding Viewport & Equal-Height Track */
 .stc-rev-viewport {
   overflow: hidden;
-  margin: -4px -8px;
-  padding: 4px 8px 10px;
+  margin: -4px -6px;
+  padding: 4px 6px 10px;
 }
 
 .stc-rev-track {
@@ -128,7 +106,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
   box-shadow:
     0 1px 2px rgba(17, 26, 22, 0.03),
     0 8px 20px rgba(17, 26, 22, 0.04);
@@ -147,7 +125,7 @@
 .stc-rev-card-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .stc-rev-stars {
@@ -166,20 +144,22 @@
   color: #d49b24;
 }
 
+/* Handwritten-style review quote */
 .stc-rev-quote {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.56;
+  font-family: var(--font-handwritten), "Bradley Hand", "Segoe Print", cursive;
+  font-size: 21px;
+  line-height: 1.36;
   font-weight: 500;
   color: #17231d;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.005em;
 }
 
 .stc-rev-author {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding-top: 14px;
+  padding-top: 13px;
   border-top: 1px solid #e6eadf;
 }
 
@@ -188,8 +168,8 @@
   height: 40px;
   border-radius: 999px;
   overflow: hidden;
-  background: #193b25;
-  color: #e8c547;
+  background: #e9eee0;
+  color: #193b25;
   font-size: 13px;
   font-weight: 700;
   display: inline-flex;
@@ -237,9 +217,9 @@
 
 /* Subtle Progress Hairline */
 .stc-rev-progress {
-  margin-top: 14px;
+  margin: 14px auto 0;
+  max-width: calc(100% - 100px);
   height: 2px;
-  width: 100%;
   background: #dfe4d6;
   border-radius: 999px;
   overflow: hidden;
@@ -257,14 +237,17 @@
     padding: 20px 0 26px;
   }
 
-  .stc-rev-topbar {
-    align-items: center;
+  .stc-rev-center-head {
     margin-bottom: 14px;
   }
 
+  .stc-rev-stage-row {
+    gap: 8px;
+  }
+
   .stc-rev-arrow {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .stc-rev-card {
@@ -274,8 +257,12 @@
   }
 
   .stc-rev-quote {
-    font-size: 13.8px;
-    line-height: 1.5;
+    font-size: 19.5px;
+    line-height: 1.35;
+  }
+
+  .stc-rev-progress {
+    max-width: calc(100% - 80px);
   }
 }
 
