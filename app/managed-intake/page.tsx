@@ -86,15 +86,15 @@ const jsonLd = jsonLdScript([
   faqNode([
     {
       q: "Should I upload customer certificate PDFs on this form?",
-      a: "No. Once we confirm your scope, we send a private encrypted upload link directly to your workspace.",
+      a: "No. Keep tax documents off public forms. Once we confirm your scope, we send a private encrypted upload link.",
     },
     {
-      q: "Do I have to pay right away to request a scan or managed cleanup?",
-      a: "No. Requesting scope is free and requires no credit card. After you submit, you can wait for our 1-business-day reply or lock in your slot via Dodo Payments.",
+      q: "Do I have to pay right away to request a scan or managed service?",
+      a: "No. Requesting scope is free and requires no credit card. Companies under 250 exempt customers can either wait for our 1-business-day reply or pay right after submitting to move straight to onboarding.",
     },
     {
       q: "What if we have more than 250 exempt customers?",
-      a: "Share your approximate count on the intake form and we will send a flat quote before any billing starts.",
+      a: "Share your rough count on the form and we will send a flat quote before any billing starts.",
     },
   ]),
 ]);

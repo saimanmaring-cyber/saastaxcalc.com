@@ -219,3 +219,71 @@ export function validateDodoBillingConfig(): DodoBillingConfigValidation {
     issues,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Managed Services (Done-for-You) Dodo Product Mapping
+// ---------------------------------------------------------------------------
+
+export type ManagedServiceKey = "scan" | "managed";
+
+export interface ManagedServiceMeta {
+  key: ManagedServiceKey;
+  name: string;
+  priceDisplay: string;
+  cadence: string;
+  amountCents: number;
+  isRecurring: boolean;
+  envVar: string;
+  defaultProductId: string;
+}
+
+const MANAGED_SERVICES_META: Record<ManagedServiceKey, ManagedServiceMeta> = {
+  scan: {
+    key: "scan",
+    name: "Audit-Risk Scan",
+    priceDisplay: "$299",
+    cadence: "one-time",
+    amountCents: 29900,
+    isRecurring: false,
+    envVar: "DODO_PRODUCT_MANAGED_SCAN",
+    defaultProductId: "pdt_0NuqNcFnxb7lyyVYsZZqv",
+  },
+  managed: {
+    key: "managed",
+    name: "Managed Certificate Service",
+    priceDisplay: "$399",
+    cadence: "per month",
+    amountCents: 39900,
+    isRecurring: true,
+    envVar: "DODO_PRODUCT_MANAGED_MONTHLY",
+    defaultProductId: "pdt_0NuqNcII40JALvRJwdoFp",
+  },
+};
+
+export function getManagedServiceMeta(key: ManagedServiceKey): ManagedServiceMeta {
+  return MANAGED_SERVICES_META[key];
+}
+
+export function resolveManagedDodoProductId(key: ManagedServiceKey): string {
+  const meta = MANAGED_SERVICES_META[key];
+  const fromEnv = (process.env[meta.envVar] || "").trim();
+  if (fromEnv && isValidConfiguredProductId(fromEnv)) {
+    return fromEnv;
+  }
+  return meta.defaultProductId;
+}
+
+export function resolveManagedServiceFromDodoProductId(
+  productId: unknown
+): ManagedServiceMeta | null {
+  const clean = typeof productId === "string" ? productId.trim() : "";
+  if (!clean) return null;
+  for (const key of ["scan", "managed"] as ManagedServiceKey[]) {
+    const meta = MANAGED_SERVICES_META[key];
+    const configured = resolveManagedDodoProductId(key);
+    if (clean === configured || clean === meta.defaultProductId) {
+      return meta;
+    }
+  }
+  return null;
+}
