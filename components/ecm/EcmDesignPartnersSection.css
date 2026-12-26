@@ -217,9 +217,9 @@
 }
 
 .stc-rev-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
   overflow: hidden;
   background: #193b25;
   color: #e8c547;
@@ -229,7 +229,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid #cfd8c5;
+  border: 1.5px solid #cfd8c5;
 }
 
 .stc-rev-avatar img {
