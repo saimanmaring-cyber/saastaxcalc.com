@@ -464,11 +464,31 @@ export async function POST(req: Request) {
       typeof metadata.managed_service === "string"
         ? metadata.managed_service.trim().toLowerCase()
         : "";
-    const managedMeta =
+    const managedFromProduct =
+      resolveManagedServiceFromDodoProductId(data.product_id) ||
+      resolveManagedServiceFromDodoProductId(cartFirstProductId);
+    const managedFromMeta =
       rawManagedKey === "scan" || rawManagedKey === "managed"
         ? getManagedServiceMeta(rawManagedKey as ManagedServiceKey)
-        : resolveManagedServiceFromDodoProductId(data.product_id) ||
-          resolveManagedServiceFromDodoProductId(cartFirstProductId);
+        : null;
+    const saasPlanFromProduct =
+      resolvePlanFromDodoProductId(data.product_id) ||
+      resolvePlanFromDodoProductId(cartFirstProductId);
+    const hasProductId =
+      (typeof data.product_id === "string" && data.product_id.trim().length > 0) ||
+      (typeof cartFirstProductId === "string" && cartFirstProductId.trim().length > 0);
+    if (managedFromProduct && managedFromMeta && managedFromProduct.key !== managedFromMeta.key) {
+      logBillingSafe("warn", "dodo-webhook", "Managed service metadata disagreed with billed product ID", {
+        eventType,
+        webhookId,
+      });
+    }
+    // Match billed product ID first; only use metadata when no product ID is present and it is not a SaaS plan.
+    const managedMeta = managedFromProduct
+      ? managedFromProduct
+      : !hasProductId && !saasPlanFromProduct
+        ? managedFromMeta
+        : null;
 
     if (managedMeta) {
       const paymentId =
@@ -500,31 +520,50 @@ export async function POST(req: Request) {
       const existingLookup = metaTicketId
         ? await findSupportThreadByTicketId(metaTicketId).catch(() => ({ ok: false as const }))
         : { ok: false as const };
-      const existingThread =
+      const candidateThread =
         existingLookup.ok && "thread" in existingLookup ? existingLookup.thread : undefined;
+      const verifiedExistingThread =
+        candidateThread &&
+        customerEmail &&
+        candidateThread.userEmail &&
+        candidateThread.userEmail.trim().toLowerCase() === customerEmail
+          ? candidateThread
+          : undefined;
+      if (candidateThread && !verifiedExistingThread) {
+        logBillingSafe("warn", "dodo-webhook", "Ignoring mismatched ticket_id on managed service webhook", {
+          eventType,
+          webhookId,
+        });
+      }
       const resolvedTicketId =
-        existingThread?.ticketId ||
-        metaTicketId ||
-        `MGD-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
-      const resolvedCompany = existingThread?.companyName || metaCompany || "Managed Client";
-      const resolvedName = existingThread?.userName || customerName;
-      const resolvedEmail = existingThread?.userEmail || customerEmail;
+        verifiedExistingThread?.ticketId ||
+        `MGD-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+      const resolvedCompany = verifiedExistingThread?.companyName || metaCompany || "Managed Client";
+      const resolvedName = verifiedExistingThread?.userName || customerName;
+      const resolvedEmail = verifiedExistingThread?.userEmail || customerEmail;
 
-      // Avoid double-sending welcome email if Dodo sends both payment.succeeded and subscription.active
+      // Deduplicate per unique webhook/payment ID; only collapse subscription.active with payment.succeeded
+      // for the same managed service + subscription so upgrades ($299 -> $399/mo) and renewals still alert.
       const alreadyMarkedPaid = Boolean(
-        existingThread?.messages.some(
-          (m) =>
-            m.sender === "system" &&
-            m.text.includes("Payment confirmed") &&
-            ((paymentId && m.text.includes(paymentId)) ||
-              (subscriptionId && m.text.includes(subscriptionId)) ||
-              eventType === "subscription.active")
-        )
+        verifiedExistingThread?.messages.some((m) => {
+          if (m.sender !== "system" || !m.text.includes("Payment confirmed")) return false;
+          if (m.text.includes(`Webhook ID: ${webhookId}.`)) return true;
+          if (paymentId && m.text.includes(`Payment ID: ${paymentId}.`)) return true;
+          if (
+            eventType === "subscription.active" &&
+            subscriptionId &&
+            m.text.includes(managedMeta.name) &&
+            m.text.includes(`Subscription ID: ${subscriptionId}.`)
+          ) {
+            return true;
+          }
+          return false;
+        })
       );
 
       const summaryLine = isPaidEvent
-        ? `Payment confirmed (${amountLabel}) for ${managedMeta.name} (${eventType}).${paymentId ? ` Payment ID: ${paymentId}.` : ""}${subscriptionId ? ` Subscription ID: ${subscriptionId}.` : ""}`
-        : `Managed service billing update (${eventType}) for ${managedMeta.name} (${amountLabel}).${paymentId ? ` Payment ID: ${paymentId}.` : ""}${subscriptionId ? ` Subscription ID: ${subscriptionId}.` : ""}`;
+        ? `Payment confirmed (${amountLabel}) for ${managedMeta.name} (${eventType}).${paymentId ? ` Payment ID: ${paymentId}.` : ""}${subscriptionId ? ` Subscription ID: ${subscriptionId}.` : ""} Webhook ID: ${webhookId}.`
+        : `Managed service billing update (${eventType}) for ${managedMeta.name} (${amountLabel}).${paymentId ? ` Payment ID: ${paymentId}.` : ""}${subscriptionId ? ` Subscription ID: ${subscriptionId}.` : ""} Webhook ID: ${webhookId}.`;
 
       const nowIso = new Date().toISOString();
       const logMsg = {
@@ -535,49 +574,74 @@ export async function POST(req: Request) {
         createdAt: nowIso,
       };
 
-      const baseSubject = existingThread?.subject || `Managed Service: ${managedMeta.name}`;
+      const baseSubject = verifiedExistingThread?.subject || `Managed Service: ${managedMeta.name}`;
       const nextSubject =
         isPaidEvent && !baseSubject.startsWith("[PAID]")
           ? `[PAID] ${baseSubject}`
           : baseSubject;
 
-      await upsertSupportThreadToTable({
-        thread: existingThread
-          ? {
-              ...existingThread,
-              subject: nextSubject,
-              priority: "high",
-              unreadByAdmin: (existingThread.unreadByAdmin || 0) + 1,
-              updatedAt: nowIso,
-              messages: [...existingThread.messages, logMsg],
-            }
-          : {
-              ticketId: resolvedTicketId,
-              kind: "ticket",
-              topic: `Managed Service: ${managedMeta.name}`,
-              subject: nextSubject,
-              priority: "high",
-              orgId: PUBLIC_CONTACT_ORG_ID,
-              companyName: resolvedCompany,
-              userEmail: resolvedEmail,
-              userName: resolvedName,
-              mode: "built_in",
-              status: "open",
-              supportAgentName: "SaaSTaxCalc Support",
-              unreadByUser: 0,
-              unreadByAdmin: 1,
-              createdAt: nowIso,
-              updatedAt: nowIso,
-              messages: [logMsg],
-            },
-        source: "public_contact",
-        newMessages: [logMsg],
-      }).catch((err) => {
+      let threadSaveResult: { ok: boolean; tableMissing?: boolean; threadUuid?: string } = { ok: false };
+      try {
+        threadSaveResult = await upsertSupportThreadToTable({
+          thread: verifiedExistingThread
+            ? {
+                ...verifiedExistingThread,
+                subject: nextSubject,
+                priority: "high",
+                unreadByAdmin: (verifiedExistingThread.unreadByAdmin || 0) + 1,
+                updatedAt: nowIso,
+                messages: [...verifiedExistingThread.messages, logMsg],
+              }
+            : {
+                ticketId: resolvedTicketId,
+                kind: "ticket",
+                topic: `Managed Service: ${managedMeta.name}`,
+                subject: nextSubject,
+                priority: "high",
+                orgId: PUBLIC_CONTACT_ORG_ID,
+                companyName: resolvedCompany,
+                userEmail: resolvedEmail,
+                userName: resolvedName,
+                mode: "built_in",
+                status: "open",
+                supportAgentName: "SaaSTaxCalc Support",
+                unreadByUser: 0,
+                unreadByAdmin: 1,
+                createdAt: nowIso,
+                updatedAt: nowIso,
+                messages: [logMsg],
+              },
+          source: "public_contact",
+          newMessages: [logMsg],
+        });
+      } catch (err) {
         logBillingSafe("error", "dodo-webhook", "Failed logging managed payment to support table", {
           ticketId: resolvedTicketId,
           error: err,
         });
-      });
+      }
+
+      if (!threadSaveResult.ok) {
+        const errMsg = threadSaveResult.tableMissing
+          ? "Support threads table is missing; managed payment not persisted."
+          : "Failed persisting managed payment to support thread.";
+        logBillingSafe("error", "dodo-webhook", errMsg, {
+          ticketId: resolvedTicketId,
+          eventType,
+          webhookId,
+        });
+        await finalizeWebhookEvent(db, claimedMode, {
+          webhookId,
+          eventType,
+          status: "failed",
+          orgId: null,
+          errorMessage: errMsg,
+        });
+        return NextResponse.json(
+          { error: "Temporary storage error recording managed service payment." },
+          { status: 500 }
+        );
+      }
 
       if (isPaidEvent && !alreadyMarkedPaid) {
         await Promise.all([

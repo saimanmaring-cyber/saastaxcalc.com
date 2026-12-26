@@ -125,8 +125,38 @@ export async function POST(req: Request) {
     }
 
     const meta = getManagedServiceMeta(service);
-    const productId = resolveManagedDodoProductId(service);
-    const safeTicketId = ticketId || `MGD-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
+    const productId = resolveManagedDodoProductId(service, dodo.environment);
+    if (!productId) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Online checkout is not configured for this environment. Reply to your confirmation email and we will send your payment link directly.",
+        },
+        { status: 503 }
+      );
+    }
+
+    // Verify caller owns any referenced intake ticket before creating a checkout session
+    let matchedThread:
+      | Awaited<ReturnType<typeof findSupportThreadByTicketId>>["thread"]
+      | undefined;
+    if (ticketId) {
+      const found = await findSupportThreadByTicketId(ticketId).catch(() => ({ ok: false as const }));
+      if (found.ok && "thread" in found && found.thread) {
+        const threadEmail = String(found.thread.userEmail || "").trim().toLowerCase();
+        if (!threadEmail || threadEmail !== email) {
+          return NextResponse.json(
+            { ok: false, error: "This intake reference does not match your email address." },
+            { status: 403 }
+          );
+        }
+        matchedThread = found.thread;
+      }
+    }
+
+    const safeTicketId =
+      matchedThread?.ticketId || `MGD-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
     const returnUrl = buildSafeReturnUrl(req, service, safeTicketId);
 
     const sessionRes = await dodo.client.checkoutSessions.create({
@@ -161,28 +191,25 @@ export async function POST(req: Request) {
       );
     }
 
-    // Log checkout initiation on the existing intake ticket (best-effort)
-    if (ticketId) {
-      const found = await findSupportThreadByTicketId(ticketId).catch(() => ({ ok: false as const }));
-      if (found.ok && "thread" in found && found.thread) {
-        const nowIso = new Date().toISOString();
-        const checkoutMsg = {
-          id: `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
-          sender: "system" as const,
-          senderName: "Billing System",
-          text: `Checkout started for ${meta.name} (${meta.priceDisplay} ${meta.cadence}). Waiting for payment confirmation.${sessionId ? ` Session: ${sessionId}` : ""}`,
-          createdAt: nowIso,
-        };
-        await upsertSupportThreadToTable({
-          thread: {
-            ...found.thread,
-            updatedAt: nowIso,
-            messages: [...found.thread.messages, checkoutMsg],
-          },
-          source: "public_contact",
-          newMessages: [checkoutMsg],
-        }).catch(() => {});
-      }
+    // Log checkout initiation on the verified intake ticket (best-effort)
+    if (matchedThread) {
+      const nowIso = new Date().toISOString();
+      const checkoutMsg = {
+        id: `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`,
+        sender: "system" as const,
+        senderName: "Billing System",
+        text: `Checkout started for ${meta.name} (${meta.priceDisplay} ${meta.cadence}). Waiting for payment confirmation.${sessionId ? ` Session: ${sessionId}` : ""}`,
+        createdAt: nowIso,
+      };
+      await upsertSupportThreadToTable({
+        thread: {
+          ...matchedThread,
+          updatedAt: nowIso,
+          messages: [...matchedThread.messages, checkoutMsg],
+        },
+        source: "public_contact",
+        newMessages: [checkoutMsg],
+      }).catch(() => {});
     }
 
     return NextResponse.json({
