@@ -9,15 +9,15 @@ import {
   FileSignature,
   FolderClock,
   Link2,
-  Lock,
   MapPin,
   Menu,
   ShieldCheck,
-  Users,
   X,
 } from "lucide-react";
 import usStatesMapRaw from "@/data/us_states_map.json";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
+import { EcmDesignPartnersSection } from "@/components/ecm/EcmDesignPartnersSection";
+import { EcmSecurityShowcase } from "@/components/ecm/EcmSecurityShowcase";
 import "@/components/ecm/EcmHomePage.css";
 
 interface StateShape {
@@ -794,50 +794,14 @@ export default function EcmHomePage() {
             </div>
           </div>
 
-          {/* Security & Governance Block */}
-          <div className="stc-security-block">
-            <div className="stc-center-head stc-center-head--wide">
-              <span className="stc-pill-tag">SECURITY &amp; ACCESS</span>
-              <h2 className="stc-h2 stc-h2--sm">
-                Access controls built for finance teams
-              </h2>
-            </div>
-
-            <div className="stc-cap-grid">
-              <article className="stc-cap-card">
-                <div className="stc-sec-ico">
-                  <Lock size={16} />
-                </div>
-                <h3>Encrypted storage</h3>
-                <p>
-                  Your certificates and company records are encrypted in transit and stored in
-                  private cloud storage with a full activity log.
-                </p>
-              </article>
-              <article className="stc-cap-card">
-                <div className="stc-sec-ico">
-                  <Users size={16} />
-                </div>
-                <h3>Team roles &amp; permissions</h3>
-                <p>
-                  Set clear access levels for Finance Admins, Tax Reviewers, Sales/AR Reps, and
-                  read-only CPAs or auditors.
-                </p>
-              </article>
-              <article className="stc-cap-card">
-                <div className="stc-sec-ico">
-                  <ShieldCheck size={16} />
-                </div>
-                <h3>Current state rules</h3>
-                <p>
-                  State rules and Good Faith review checklists maintained for US B2B software and
-                  SaaS sales tax (updated December 2026).
-                </p>
-              </article>
-            </div>
-          </div>
         </div>
       </section>
+
+      {/* Founding Design Partners / Verified Testimonials */}
+      <EcmDesignPartnersSection />
+
+      {/* Security & Data Controls Showcase (right above FAQ) */}
+      <EcmSecurityShowcase />
 
       {/* Section G: Compact Collapsible FAQ Section */}
       <section className="stc-faq-section" id="faq">

@@ -79,10 +79,10 @@ export default function SecurityPage() {
         </div>
         <div className="policy-summary-card">
           <span className="policy-summary-kicker">Audit &amp; Deletion</span>
-          <h3>Tamper-resistant logs &amp; clean deletion</h3>
+          <h3>Tamper-resistant logs &amp; self-serve deletion</h3>
           <p>
-            Workspace activity is recorded in an append-only SHA-256 hash-chained audit log. Delete
-            individual customers anytime or request full workspace removal after exporting your ZIP.
+            Workspace activity is recorded in an append-only SHA-256 hash-chained audit log. Export
+            your Audit ZIP and permanently delete your workspace directly from Settings anytime.
           </p>
         </div>
       </div>
@@ -214,14 +214,18 @@ export default function SecurityPage() {
               <tr>
                 <td>Full workspace &amp; account closure</td>
                 <td>
-                  Export your Audit ZIP first, then email{" "}
-                  <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a> from an
-                  owner email identifying the workspace.
+                  Workspace owners can download a full Audit ZIP and permanently delete their
+                  workspace directly in <strong>Settings &rarr; Organization</strong> (after
+                  cancelling any active paid subscription), or email{" "}
+                  <a href="mailto:support@saastaxcalc.com">support@saastaxcalc.com</a> for
+                  assistance.
                 </td>
                 <td>
-                  After verifying ownership, we permanently remove the organization, customer
-                  records, audit history, and all stored certificate files from primary systems
-                  (subject to billing or legal records we are required to retain).
+                  Immediately erases the organization, customer records, buyer tax IDs, team seats,
+                  audit history, and all stored certificate files from primary systems, and signs
+                  out the session. A non-PII deletion record (org ID, counts, timestamp) is logged
+                  for compliance verification, subject to billing or legal records we are required
+                  to retain.
                 </td>
               </tr>
             </tbody>
@@ -229,10 +233,10 @@ export default function SecurityPage() {
         </div>
         <p>
           Provider disaster-recovery backups expire on each infrastructure provider’s standard
-          rotation schedule rather than instantaneously. Cancelling a paid subscription does not
-          automatically delete your workspace records, and requesting workspace deletion does not
-          automatically cancel an active subscription—submit both if you want to stop billing and
-          erase workspace data.
+          rotation schedule rather than instantaneously. Cancelling a paid subscription keeps your
+          existing records safely stored until you choose to delete them, and self-serve workspace
+          deletion checks for active auto-renewing subscriptions first so you are never billed
+          after closing your workspace.
         </p>
       </section>
 

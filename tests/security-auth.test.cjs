@@ -2565,3 +2565,198 @@ test('Task 8: reconcileDodoSubscriptions fixes drifted billing state, skips rece
     if (prevResend === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = prevResend;
   }
 });
+
+test('Self-serve delete-workspace enforces origin, owner role, company-name confirmation, active subscription block, and full cleanup + non-PII log', async () => {
+  const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const prevKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'http://localhost:54321';
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
+
+  let mockTrusted = true;
+  let mockSession = { email: 'owner@acme.com', iat: Math.floor(Date.now() / 1000) };
+  let mockIsOwner = true;
+  let mockRole = 'owner';
+  let mockSubId = null;
+  let mockSubStatus = 'cancelled';
+  let mockCancelAtPeriodEnd = false;
+  let clearedCookies = false;
+  let deletedStoragePrefixes = null;
+  let deletedOrg = false;
+  let deletedAuthUser = false;
+  let deletionLogBody = null;
+  const invalidatedEmails = [];
+
+  const route = loadTsModule('app/api/ecm/delete-workspace/route.ts', {
+    'next/server': {
+      NextResponse: {
+        json(body, init) {
+          const headers = new Headers(init?.headers || {});
+          headers.set('content-type', 'application/json');
+          return new Response(JSON.stringify(body), {
+            status: init?.status ?? 200,
+            headers,
+          });
+        },
+      },
+    },
+    '@/lib/ecm/ecmOrigin': { isTrustedRequestOrigin: () => mockTrusted },
+    '@/lib/ecm/ecmServerAuth': {
+      applyClearSessionCookies: () => {
+        clearedCookies = true;
+      },
+      checkRateLimitDistributed: async () => ({ allowed: true, retryAfterSec: 0 }),
+      getClientIp: () => '127.0.0.1',
+      getSessionFromRequest: () => mockSession,
+    },
+    '@/lib/ecm/ecmServerOrg': {
+      getOrgOwnerEmail: (o) => o?.reply_to_email || 'owner@acme.com',
+      getSupabaseServiceConfig: () => ({
+        supabaseUrl: 'http://localhost:54321',
+        headers: { apikey: 'test-key', Authorization: 'Bearer test-key' },
+        serviceKey: 'test-key',
+      }),
+      invalidateOrgContextCache: async (email) => {
+        invalidatedEmails.push(email);
+      },
+      listChildEntitiesForOwner: async () => [],
+      resolveMemberOrgContext: async () => ({
+        org: { id: 'org-del-1', company_name: 'Acme Cloud LLC', reply_to_email: 'owner@acme.com' },
+        role: mockRole,
+        isOrgOwner: mockIsOwner,
+      }),
+    },
+    '@/lib/ecm/ecmRedisCache': { invalidateWorkspaceLoadCacheNow: async () => {} },
+    '@/lib/admin/founderUserGuards': {
+      isFounderProtectedEmail: () => false,
+      checkUserOrphanedForDeletion: async () => ({ ok: true, orphaned: true }),
+    },
+  });
+
+  const post = (payload) =>
+    route.POST(
+      new Request('http://localhost:3000/api/ecm/delete-workspace/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+    );
+
+  const origFetch = global.fetch;
+  global.fetch = async (url, init = {}) => {
+    const u = String(url);
+    const method = (init.method || 'GET').toUpperCase();
+    if (u.includes('/rest/v1/ecm_organizations?id=eq.org-del-1') && method === 'GET') {
+      return new Response(
+        JSON.stringify([
+          {
+            id: 'org-del-1',
+            owner_user_id: 'uid-owner-1',
+            company_name: 'Acme Cloud LLC',
+            reply_to_email: 'owner@acme.com',
+            plan_tier: 'starter',
+            subscription_status: mockSubStatus,
+            dodo_subscription_id: mockSubId,
+            cancel_at_period_end: mockCancelAtPeriodEnd,
+            branding: { logoStoragePath: 'org-del-1/logo.png' },
+          },
+        ]),
+        { status: 200, headers: { 'content-type': 'application/json' } }
+      );
+    }
+    if (u.includes('/rest/v1/ecm_customers?org_id=eq.org-del-1')) {
+      return new Response(
+        JSON.stringify([{ id: 'cust-1', upload_token: 'tok-del-1' }]),
+        { status: 200, headers: { 'content-type': 'application/json' } }
+      );
+    }
+    if (u.includes('/rest/v1/ecm_certificates?org_id=eq.org-del-1')) {
+      return new Response(
+        JSON.stringify([{ id: 'cert-1', file_path: 'org-del-1/cert-1.pdf' }]),
+        { status: 200, headers: { 'content-type': 'application/json' } }
+      );
+    }
+    if (u.includes('/rest/v1/ecm_team_members?org_id=eq.org-del-1')) {
+      return new Response(
+        JSON.stringify([{ email: 'teammate@acme.com' }]),
+        { status: 200, headers: { 'content-type': 'application/json' } }
+      );
+    }
+    if (u.includes('/storage/v1/object/ecm-certificates') && method === 'DELETE') {
+      deletedStoragePrefixes = JSON.parse(String(init.body || '{}')).prefixes;
+      return new Response('{}', { status: 200 });
+    }
+    if (u.includes('/rest/v1/ecm_organizations?id=eq.org-del-1') && method === 'DELETE') {
+      deletedOrg = true;
+      return new Response(null, { status: 204 });
+    }
+    if (u.includes('/auth/v1/admin/users/uid-owner-1') && method === 'DELETE') {
+      deletedAuthUser = true;
+      return new Response(null, { status: 204 });
+    }
+    if (u.includes('/rest/v1/ecm_workspace_deletion_logs') && method === 'POST') {
+      deletionLogBody = JSON.parse(String(init.body || '{}'));
+      return new Response(null, { status: 201 });
+    }
+    return new Response('[]', { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+
+  try {
+    // 1. Cross-origin blocked (403)
+    mockTrusted = false;
+    assert.equal((await post({ confirmText: 'Acme Cloud LLC' })).status, 403);
+    mockTrusted = true;
+
+    // 2. Non-owner blocked (403)
+    mockIsOwner = false;
+    mockRole = 'operator';
+    assert.equal((await post({ confirmText: 'Acme Cloud LLC' })).status, 403);
+    mockIsOwner = true;
+    mockRole = 'owner';
+
+    // 3. Wrong confirmation text blocked (400)
+    const badConfirm = await post({ confirmText: 'Wrong Name' });
+    assert.equal(badConfirm.status, 400);
+    assert.equal((await badConfirm.json()).code, 'confirm_mismatch');
+
+    // 4. Active auto-renewing subscription blocked (409)
+    mockSubId = 'sub_live_active';
+    mockSubStatus = 'active';
+    mockCancelAtPeriodEnd = false;
+    const activeSubRes = await post({ confirmText: 'Acme Cloud LLC' });
+    assert.equal(activeSubRes.status, 409);
+    assert.equal((await activeSubRes.json()).code, 'active_subscription');
+
+    // 5. Cancelled subscription + exact name succeeds, purges storage, deletes org + auth user, logs non-PII record, clears cookies
+    mockSubStatus = 'cancelled';
+    const okRes = await post({ confirmText: 'acme cloud llc', deleteAuthUser: true });
+    assert.equal(okRes.status, 200);
+    const okBody = await okRes.json();
+    assert.equal(okBody.ok, true);
+    assert.equal(okBody.customersRemoved, 1);
+    assert.equal(okBody.certificatesRemoved, 1);
+    assert.equal(okBody.authUserDeleted, true);
+    assert.deepEqual(deletedStoragePrefixes.sort(), ['org-del-1/cert-1.pdf', 'org-del-1/logo.png']);
+    assert.equal(deletedOrg, true);
+    assert.equal(deletedAuthUser, true);
+    assert.equal(clearedCookies, true);
+    assert.ok(invalidatedEmails.includes('teammate@acme.com'));
+    assert.equal(deletionLogBody.deleted_org_id, 'org-del-1');
+    assert.equal(deletionLogBody.deletion_source, 'self_serve');
+    assert.equal(deletionLogBody.customers_removed, 1);
+    assert.equal(deletionLogBody.certificates_removed, 1);
+    assert.equal(deletionLogBody.auth_user_deleted, true);
+
+    // 6. Verify SQL migration contains RLS and revokes
+    const migrationSql = fs.readFileSync(
+      path.resolve(process.cwd(), 'supabase/migrations/20261226000100_ecm_workspace_deletion_log.sql'),
+      'utf8'
+    );
+    assert.match(migrationSql, /ecm_workspace_deletion_logs/);
+    assert.match(migrationSql, /enable row level security/);
+    assert.match(migrationSql, /revoke all on public\.ecm_workspace_deletion_logs from anon, authenticated/);
+  } finally {
+    global.fetch = origFetch;
+    if (prevUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL; else process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl;
+    if (prevKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY; else process.env.SUPABASE_SERVICE_ROLE_KEY = prevKey;
+  }
+});

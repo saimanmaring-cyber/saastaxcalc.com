@@ -1,0 +1,314 @@
+/* ==========================================================================
+   SaaSTaxCalc — Founding Design Partner & Verified Testimonials Section
+   Palette: Sage Cream (#f3f5ec / #fafbf7), Deep Forest (#17231d / #193b25),
+   Warm Gold (#e8c547), Soft Sage Border (#d5ddd0)
+   ========================================================================== */
+
+.stc-partners-section {
+  padding: 6px 0 24px;
+  background: #f3f5ec;
+}
+
+.stc-partners-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+  padding: 32px;
+  border-radius: 20px;
+  background: #fafbf7;
+  border: 1px solid #d5ddd0;
+  box-shadow: 0 10px 28px rgba(17, 24, 21, 0.05);
+}
+
+.stc-partners-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef6d8;
+  border: 1px solid #e8c547;
+  color: #5c4500;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.stc-partners-h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.7vw, 30px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #132016;
+}
+
+.stc-partners-lead {
+  margin: 0 0 20px;
+  font-size: 14.8px;
+  line-height: 1.6;
+  color: #46554b;
+}
+
+.stc-partners-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.stc-partners-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.stc-partners-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #193b25;
+  color: #e8c547;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.stc-partners-perks li strong {
+  display: block;
+  font-size: 14px;
+  color: #132016;
+  margin-bottom: 2px;
+}
+
+.stc-partners-perks li span {
+  display: block;
+  font-size: 13.2px;
+  line-height: 1.48;
+  color: #556256;
+}
+
+/* Application Form Shell */
+.stc-partners-form-shell {
+  position: relative;
+  background: #f3f6ee;
+  border: 1px solid #d5ddd0;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.stc-partners-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.stc-partners-form-head h3 {
+  margin: 0 0 3px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #132016;
+}
+
+.stc-partners-form-head p {
+  margin: 0;
+  font-size: 12.8px;
+  color: #556256;
+}
+
+.stc-partners-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stc-partners-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stc-partners-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #24332a;
+}
+
+.stc-partners-field label .is-opt {
+  font-weight: 500;
+  color: #6b786d;
+}
+
+.stc-partners-field input,
+.stc-partners-field select {
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #c5cfbf;
+  background: #fafbf7;
+  color: #132016;
+  font-size: 13.5px;
+  font-family: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stc-partners-field input:focus,
+.stc-partners-field select:focus {
+  outline: none;
+  border-color: #193b25;
+  box-shadow: 0 0 0 3px rgba(25, 59, 37, 0.12);
+}
+
+.stc-partners-error {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #dc2626;
+  color: #991b1b;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.stc-partners-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: #17231d;
+  color: #fafbf7;
+  font-size: 13.8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.stc-partners-submit:hover:not(:disabled) {
+  background: #193b25;
+}
+
+.stc-partners-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.stc-partners-success {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.stc-partners-success-ico {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stc-partners-success h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #132016;
+}
+
+.stc-partners-success p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: #46554b;
+}
+
+/* Verified Testimonials Grid (auto-activates when real quotes are added) */
+.stc-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stc-testimonial-card {
+  margin: 0;
+  padding: 22px;
+  border-radius: 16px;
+  background: #fafbf7;
+  border: 1px solid #d5ddd0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stc-testimonial-metric {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #edf3e6;
+  border: 1px solid #cfd8c5;
+  color: #193b25;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.stc-testimonial-quote {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #17231d;
+  flex: 1;
+}
+
+.stc-testimonial-author {
+  padding-top: 10px;
+  border-top: 1px solid #e4e9dc;
+}
+
+.stc-testimonial-author strong {
+  display: block;
+  font-size: 13.5px;
+  color: #132016;
+}
+
+.stc-testimonial-author span {
+  display: block;
+  font-size: 12.2px;
+  color: #556256;
+}
+
+@media (max-width: 900px) {
+  .stc-partners-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px;
+    gap: 22px;
+  }
+
+  .stc-testimonials-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .stc-partners-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .stc-partners-form-shell {
+    padding: 18px 14px;
+  }
+
+  .stc-partners-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

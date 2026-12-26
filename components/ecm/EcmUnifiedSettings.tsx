@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ChevronRight,
   CreditCard,
+  Download,
   Eye,
   FileText,
   Globe,
@@ -77,6 +78,9 @@ export interface UnifiedSettingsProps {
   onCheckPaymentStatus?: () => void | Promise<void>;
   onNavigateDashboard?: () => void;
   billingRefreshKey?: number;
+  onExportAuditZip?: () => void | Promise<void>;
+  onWorkspaceDeleted?: () => void;
+  isDemoMode?: boolean;
 }
 
 const PLAN_CARDS: Array<{
@@ -152,6 +156,9 @@ export function EcmUnifiedSettings({
   onCheckPaymentStatus,
   onNavigateDashboard,
   billingRefreshKey = 0,
+  onExportAuditZip,
+  onWorkspaceDeleted,
+  isDemoMode = false,
 }: UnifiedSettingsProps) {
   const [activeTab, setActiveTab] = useState<SettingsTabKey>(initialTab);
   const [localBillingRefreshKey, setLocalBillingRefreshKey] = useState<number>(0);
@@ -241,6 +248,14 @@ export function EcmUnifiedSettings({
   const [cancelMode, setCancelMode] = useState<"end_of_period" | "immediate">("end_of_period");
   const [cancelReason, setCancelReason] = useState(CANCEL_REASONS[0]);
   const [cancelBusy, setCancelBusy] = useState(false);
+
+  // Delete Workspace Modal State
+  const [showDeleteWorkspaceModal, setShowDeleteWorkspaceModal] = useState(false);
+  const [deleteConfirmInput, setDeleteConfirmInput] = useState("");
+  const [deleteAuthUserChecked, setDeleteAuthUserChecked] = useState(true);
+  const [deleteWorkspaceBusy, setDeleteWorkspaceBusy] = useState(false);
+  const [deleteWorkspaceError, setDeleteWorkspaceError] = useState<string | null>(null);
+  const [exportZipBusy, setExportZipBusy] = useState(false);
 
   // Team
   const [inviteName, setInviteName] = useState("");
@@ -1178,6 +1193,68 @@ export function EcmUnifiedSettings({
   const { member: activeMemberInfo, isPreviewingRole } = getActiveTeamMember(ws);
   const activeRoleKey: EcmTeamRole = activeMemberInfo.role;
 
+  const expectedDeleteName = (ws.org.companyName || "").trim() || "Unnamed Company";
+  const confirmDeleteNameMatches =
+    deleteConfirmInput.trim().replace(/\s+/g, " ").toLowerCase() ===
+    expectedDeleteName.trim().replace(/\s+/g, " ").toLowerCase();
+  const uploadedCertCount = ws.customers.filter((c) => Boolean(c.certificate)).length;
+  const childEntityCount = entitiesList.filter((e) => !e.isPrimaryEntity && e.id !== ws.org.id).length;
+  const isChildEntityWorkspace = ws.org.isPrimaryEntity === false;
+  const isFounderComp = Boolean((ws.branding as Record<string, unknown> | undefined)?._founderComp);
+  const hasActiveAutoRenewingSub =
+    Boolean(ws.org.dodoSubscriptionId) &&
+    !isFounderComp &&
+    !isCancelAtPeriodEnd &&
+    !isCancelled &&
+    (ws.org.subscriptionStatus === "active" || ws.org.subscriptionStatus === "trialing");
+
+  const handleExportAuditZipFromSettings = async () => {
+    if (!onExportAuditZip || exportZipBusy) return;
+    setExportZipBusy(true);
+    try {
+      await onExportAuditZip();
+    } finally {
+      setExportZipBusy(false);
+    }
+  };
+
+  const handleConfirmDeleteWorkspace = async () => {
+    if (deleteWorkspaceBusy || !confirmDeleteNameMatches || hasActiveAutoRenewingSub || childEntityCount > 0) {
+      return;
+    }
+    setDeleteWorkspaceBusy(true);
+    setDeleteWorkspaceError(null);
+    try {
+      const res = await fetch("/api/ecm/delete-workspace/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          confirmText: deleteConfirmInput,
+          deleteAuthUser: deleteAuthUserChecked,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        code?: string;
+        error?: string;
+      };
+      if (!res.ok || !data?.ok) {
+        setDeleteWorkspaceError(
+          data?.error || "Could not delete workspace right now. Please try again."
+        );
+        return;
+      }
+      setShowDeleteWorkspaceModal(false);
+      onToast("Workspace permanently deleted.");
+      onWorkspaceDeleted?.();
+    } catch {
+      setDeleteWorkspaceError("Network error while deleting workspace. Please try again.");
+    } finally {
+      setDeleteWorkspaceBusy(false);
+    }
+  };
+
   const handlePreviewRole = (targetRole: EcmTeamRole) => {
     if (!realOwner) return;
     const nextWs = setOwnerPreviewRole(ws, targetRole === "owner" ? null : targetRole);
@@ -1972,6 +2049,57 @@ export function EcmUnifiedSettings({
                 )}
               </div>
             </section>
+
+            {realOwner && !isChildEntityWorkspace && (
+              <section className="ecm2-ws-cancel-card">
+                <div className="ecm2-ws-cancel-left">
+                  <span className="ecm2-ws-cancel-icon">
+                    <AlertTriangle size={18} />
+                  </span>
+                  <div>
+                    <h3>Export &amp; Delete Workspace</h3>
+                    <p>
+                      Download your complete state-sorted Audit ZIP anytime, or permanently delete{" "}
+                      <strong>{ws.org.companyName || "this workspace"}</strong> along with all{" "}
+                      customer records, buyer tax IDs, uploaded certificate files, and audit logs.
+                    </p>
+                  </div>
+                </div>
+                <div className="ecm2-ws-cancel-actions" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                  {onExportAuditZip && (
+                    <button
+                      type="button"
+                      className="ecm2-ws-outline-btn is-sm"
+                      disabled={exportZipBusy}
+                      onClick={() => void handleExportAuditZipFromSettings()}
+                    >
+                      <Download size={13} />{" "}
+                      {exportZipBusy ? "Preparing ZIP…" : "Download Audit ZIP"}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="ecm2-ws-danger-outline-btn"
+                    disabled={isDemoMode || isPreviewingRole}
+                    title={
+                      isDemoMode
+                        ? "Workspace deletion is disabled in the interactive sandbox."
+                        : isPreviewingRole
+                          ? "Return to Owner view to delete this workspace."
+                          : "Permanently delete this workspace and all files"
+                    }
+                    onClick={() => {
+                      setDeleteConfirmInput("");
+                      setDeleteWorkspaceError(null);
+                      setDeleteAuthUserChecked(true);
+                      setShowDeleteWorkspaceModal(true);
+                    }}
+                  >
+                    <Trash2 size={13} /> Delete Workspace
+                  </button>
+                </div>
+              </section>
+            )}
           </div>
         )}
 
@@ -3795,6 +3923,204 @@ export function EcmUnifiedSettings({
               >
                 {cancelBusy ? "Cancelling…" : "Confirm Cancellation"}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Workspace Confirmation Modal */}
+      {showDeleteWorkspaceModal && (
+        <div
+          className="ecm2-rem-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-workspace-modal-title"
+          onClick={() => !deleteWorkspaceBusy && setShowDeleteWorkspaceModal(false)}
+        >
+          <div className="ecm2-ws-cancel-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="ecm2-ws-cancel-modal-head">
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <AlertTriangle size={17} color="#b91c1c" />
+                <h3 id="delete-workspace-modal-title">Permanently Delete Workspace</h3>
+              </div>
+              <button
+                type="button"
+                className="ecm2-ws-modal-close"
+                aria-label="Close"
+                disabled={deleteWorkspaceBusy}
+                onClick={() => setShowDeleteWorkspaceModal(false)}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="ecm2-ws-cancel-modal-body">
+              <p className="ecm2-ws-cancel-intro">
+                This permanently erases <strong>{expectedDeleteName}</strong>, including{" "}
+                <strong>{ws.customers.length}</strong>{" "}
+                {ws.customers.length === 1 ? "customer" : "customers"},{" "}
+                <strong>{uploadedCertCount}</strong> uploaded{" "}
+                {uploadedCertCount === 1 ? "certificate file" : "certificate files"}, team access,
+                and the workspace audit log. This cannot be undone.
+              </p>
+
+              {hasActiveAutoRenewingSub ? (
+                <div
+                  style={{
+                    padding: "10px 12px",
+                    borderRadius: "6px",
+                    background: "#fffbeb",
+                    border: "1px solid #f59e0b",
+                    color: "#78350f",
+                    fontSize: "12.5px",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <strong>Active subscription detected.</strong> Cancel your auto-renewing{" "}
+                  {planLimits.label} subscription in Plan &amp; Billing first so you are not billed
+                  again after deleting your workspace.
+                </div>
+              ) : childEntityCount > 0 ? (
+                <div
+                  style={{
+                    padding: "10px 12px",
+                    borderRadius: "6px",
+                    background: "#fffbeb",
+                    border: "1px solid #f59e0b",
+                    color: "#78350f",
+                    fontSize: "12.5px",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <strong>Remove client entities first.</strong> You still have{" "}
+                  {childEntityCount} client {childEntityCount === 1 ? "entity" : "entities"} under
+                  this firm workspace. Export and remove each client entity above before deleting
+                  the primary workspace.
+                </div>
+              ) : (
+                <>
+                  {onExportAuditZip && (
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "10px",
+                        flexWrap: "wrap",
+                        padding: "9px 11px",
+                        borderRadius: "6px",
+                        background: "#f4f6f0",
+                        border: "1px solid #d8dbd0",
+                        fontSize: "12px",
+                        color: "#1f2d25",
+                      }}
+                    >
+                      <span>Need a copy for state tax audits? Export your ZIP before deleting.</span>
+                      <button
+                        type="button"
+                        className="ecm2-ws-outline-btn is-xs"
+                        disabled={exportZipBusy || deleteWorkspaceBusy}
+                        onClick={() => void handleExportAuditZipFromSettings()}
+                      >
+                        <Download size={12} />{" "}
+                        {exportZipBusy ? "Preparing ZIP…" : "Download Audit ZIP"}
+                      </button>
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="ecm2-field-label" htmlFor="delete-workspace-confirm-input">
+                      Type <strong>{expectedDeleteName}</strong> to confirm
+                    </label>
+                    <input
+                      id="delete-workspace-confirm-input"
+                      className="ecm2-input"
+                      placeholder={expectedDeleteName}
+                      value={deleteConfirmInput}
+                      onChange={(e) => setDeleteConfirmInput(e.target.value)}
+                      disabled={deleteWorkspaceBusy}
+                      autoComplete="off"
+                    />
+                  </div>
+
+                  <label
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "8px",
+                      fontSize: "12px",
+                      color: "#2d3a31",
+                      cursor: "pointer",
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={deleteAuthUserChecked}
+                      onChange={(e) => setDeleteAuthUserChecked(e.target.checked)}
+                      disabled={deleteWorkspaceBusy}
+                      style={{ marginTop: "2px" }}
+                    />
+                    <span>
+                      Also delete my sign-in account if it is not linked to any other workspace or
+                      team seat.
+                    </span>
+                  </label>
+                </>
+              )}
+
+              {deleteWorkspaceError && (
+                <div
+                  role="alert"
+                  style={{
+                    padding: "9px 11px",
+                    borderRadius: "6px",
+                    background: "#fef2f2",
+                    border: "1px solid #dc2626",
+                    color: "#991b1b",
+                    fontSize: "12.5px",
+                    fontWeight: 600,
+                  }}
+                >
+                  {deleteWorkspaceError}
+                </div>
+              )}
+            </div>
+
+            <div className="ecm2-ws-cancel-modal-foot">
+              <button
+                type="button"
+                className="ecm2-ws-outline-btn"
+                disabled={deleteWorkspaceBusy}
+                onClick={() => setShowDeleteWorkspaceModal(false)}
+              >
+                Cancel
+              </button>
+              {hasActiveAutoRenewingSub ? (
+                <button
+                  type="button"
+                  className="ecm2-ws-primary-btn"
+                  onClick={() => {
+                    setShowDeleteWorkspaceModal(false);
+                    handleSelectTab("billing");
+                  }}
+                >
+                  Go to Plan &amp; Billing →
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="ecm2-ws-danger-btn"
+                  disabled={
+                    deleteWorkspaceBusy ||
+                    !confirmDeleteNameMatches ||
+                    childEntityCount > 0
+                  }
+                  onClick={() => void handleConfirmDeleteWorkspace()}
+                >
+                  {deleteWorkspaceBusy ? "Deleting…" : "Permanently Delete Workspace"}
+                </button>
+              )}
             </div>
           </div>
         </div>

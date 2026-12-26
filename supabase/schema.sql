@@ -403,6 +403,27 @@ create index if not exists idx_ecm_erp_connections_org on public.ecm_erp_connect
 create index if not exists idx_ecm_erp_connections_api_key on public.ecm_erp_connections (api_key_hash) where api_key_hash is not null;
 create index if not exists idx_ecm_erp_sync_logs_org_created on public.ecm_erp_sync_logs (org_id, created_at desc);
 
+-- 15. Workspace Deletion Compliance Log (Non-PII Proof of Deletion)
+create table if not exists public.ecm_workspace_deletion_logs (
+  id uuid primary key default gen_random_uuid(),
+  deleted_org_id uuid not null,
+  deleted_by_role text not null default 'owner',
+  deletion_source text not null default 'self_serve'
+    check (deletion_source in ('self_serve', 'founder_admin')),
+  customers_removed integer not null default 0,
+  certificates_removed integer not null default 0,
+  storage_objects_removed integer not null default 0,
+  auth_user_deleted boolean not null default false,
+  deleted_at timestamptz not null default now()
+);
+
+alter table public.ecm_workspace_deletion_logs enable row level security;
+
+create index if not exists idx_ecm_workspace_deletion_logs_deleted_at
+  on public.ecm_workspace_deletion_logs (deleted_at desc);
+create index if not exists idx_ecm_workspace_deletion_logs_org_id
+  on public.ecm_workspace_deletion_logs (deleted_org_id);
+
 -- ============================================================================
 -- Lock the public API roles out of the tables (run last, after every table exists)
 -- ============================================================================
@@ -410,7 +431,7 @@ create index if not exists idx_ecm_erp_sync_logs_org_created on public.ecm_erp_s
 -- table privileges. The service role used by the server is unaffected.
 revoke all on all tables in schema public from anon, authenticated;
 revoke all on all sequences in schema public from anon, authenticated;
-grant select, insert, update, delete on public.ecm_verification_codes, public.ecm_support_threads, public.ecm_support_messages, public.ecm_billing_payments, public.ecm_webhook_events, public.ecm_site_settings, public.ecm_erp_connections, public.ecm_erp_sync_logs to service_role;
+grant select, insert, update, delete on public.ecm_verification_codes, public.ecm_support_threads, public.ecm_support_messages, public.ecm_billing_payments, public.ecm_webhook_events, public.ecm_site_settings, public.ecm_erp_connections, public.ecm_erp_sync_logs, public.ecm_workspace_deletion_logs to service_role;
 
 -- Refresh PostgREST schema cache immediately
 notify pgrst, 'reload schema';

@@ -6403,6 +6403,20 @@ export default function EcmDashboardPage() {
               }}
               onNavigateDashboard={() => setActiveView("dashboard")}
               billingRefreshKey={billingRefreshKey}
+              isDemoMode={isTryMode}
+              onExportAuditZip={() => handleDownloadAuditZip("ALL")}
+              onWorkspaceDeleted={() => {
+                clearWorkspaceCacheOnLogout();
+                broadcastLogoutSignal();
+                if (typeof window !== "undefined") {
+                  const host = window.location.hostname.toLowerCase();
+                  const isAppHost = /^app\.(saastaxcalc\.com|localhost(?::\d+)?)$/i.test(window.location.host);
+                  const isLocal = host === "localhost" || host === "127.0.0.1" || host.endsWith(".localhost");
+                  window.location.href = isLocal ? (isAppHost ? "/login/" : "/exemptions/login/") : "https://saastaxcalc.com/";
+                } else {
+                  router.push("/exemptions/login/");
+                }
+              }}
             />
           )}
             </>
