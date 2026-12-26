@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { VERIFIED_TESTIMONIALS, type VerifiedTestimonial } from "@/data/verifiedTestimonials";
+import { VERIFIED_TESTIMONIALS } from "@/data/verifiedTestimonials";
 import "@/components/ecm/EcmDesignPartnersSection.css";
 
 function getInitials(name: string): string {
@@ -18,7 +18,7 @@ function getInitials(name: string): string {
 function StarRating({ rating }: { rating: number }) {
   const safeRating = Math.max(1, Math.min(5, Math.round(rating)));
   return (
-    <span className="stc-rev-stars" aria-label={`${safeRating} out of 5 stars`}>
+    <div className="stc-rev-stars" aria-label={`${safeRating} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, idx) => (
         <span
           key={idx}
@@ -28,48 +28,54 @@ function StarRating({ rating }: { rating: number }) {
           ★
         </span>
       ))}
-    </span>
+    </div>
   );
 }
 
 export function EcmDesignPartnersSection() {
   const reviews = VERIFIED_TESTIMONIALS;
   const total = reviews.length;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(3);
+  const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const updateVisible = () => {
+      if (window.innerWidth <= 640) setVisibleCount(1);
+      else if (window.innerWidth <= 900) setVisibleCount(2);
+      else setVisibleCount(3);
+    };
+    updateVisible();
+    window.addEventListener("resize", updateVisible);
+    return () => window.removeEventListener("resize", updateVisible);
+  }, []);
 
   if (total === 0) return null;
 
-  const prevIndex = (activeIndex - 1 + total) % total;
-  const nextIndex = (activeIndex + 1) % total;
+  const maxIndex = Math.max(0, total - visibleCount);
+  const safeIndex = Math.min(index, maxIndex);
 
-  const goPrev = () => setActiveIndex((i) => (i - 1 + total) % total);
-  const goNext = () => setActiveIndex((i) => (i + 1) % total);
+  const goPrev = () => {
+    setIndex((cur) => (cur <= 0 ? maxIndex : cur - 1));
+  };
 
-  const visibleSlots: Array<{
-    item: VerifiedTestimonial;
-    index: number;
-    position: "left" | "center" | "right";
-  }> =
-    total === 1
-      ? [{ item: reviews[0], index: 0, position: "center" }]
-      : [
-          { item: reviews[prevIndex], index: prevIndex, position: "left" },
-          { item: reviews[activeIndex], index: activeIndex, position: "center" },
-          { item: reviews[nextIndex], index: nextIndex, position: "right" },
-        ];
+  const goNext = () => {
+    setIndex((cur) => (cur >= maxIndex ? 0 : cur + 1));
+  };
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || total <= 1) return;
+    if (touchStartX.current === null || maxIndex === 0) return;
     const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
     touchStartX.current = null;
     if (delta > 40) goPrev();
     else if (delta < -40) goNext();
   };
+
+  const formatNum = (n: number) => String(n).padStart(2, "0");
 
   return (
     <section
@@ -78,85 +84,100 @@ export function EcmDesignPartnersSection() {
       aria-labelledby="stc-reviews-heading"
     >
       <div className="stc-container">
-        <div className="stc-rev-canvas">
-          <div className="stc-rev-grain" aria-hidden="true" />
+        <div className="stc-rev-topbar">
+          <div className="stc-rev-heading-group">
+            <span className="stc-pill-tag">CUSTOMER REVIEWS</span>
+            <h2 id="stc-reviews-heading" className="stc-h2 stc-rev-h2">
+              Trusted by finance and compliance teams
+            </h2>
+          </div>
 
-          <div className="stc-rev-inner">
-            <div className="stc-rev-pill-wrap">
-              <h2 id="stc-reviews-heading" className="stc-rev-pill">
-                Customer Reviews
-              </h2>
-            </div>
-
-            <div className="stc-rev-carousel-row">
+          <div className="stc-rev-controls" aria-label="Review slider navigation">
+            <span className="stc-rev-counter" aria-live="polite">
+              {formatNum(safeIndex + 1)} / {formatNum(maxIndex + 1)}
+            </span>
+            <div className="stc-rev-btn-group">
               <button
                 type="button"
-                className="stc-rev-side-btn"
+                className="stc-rev-arrow"
                 onClick={goPrev}
                 aria-label="Previous review"
               >
-                <ChevronLeft size={18} strokeWidth={2.2} />
+                <ChevronLeft size={17} strokeWidth={2} />
               </button>
-
-              <div
-                className="stc-rev-stage"
-                role="region"
-                aria-roledescription="carousel"
-                aria-label="Customer reviews"
-                onTouchStart={handleTouchStart}
-                onTouchEnd={handleTouchEnd}
-              >
-                {visibleSlots.map(({ item, index, position }) => {
-                  const isCenter = position === "center";
-                  return (
-                    <article
-                      key={`${item.id}-${position}`}
-                      className={`stc-rev-card is-${position}`}
-                      aria-hidden={!isCenter}
-                      onClick={!isCenter ? () => setActiveIndex(index) : undefined}
-                    >
-                      <div className="stc-rev-card-top">
-                        <div className="stc-rev-avatar">
-                          {item.avatarUrl ? (
-                            <Image
-                              src={item.avatarUrl}
-                              alt={item.authorName}
-                              width={62}
-                              height={62}
-                              unoptimized
-                            />
-                          ) : (
-                            <span>{getInitials(item.authorName)}</span>
-                          )}
-                        </div>
-                        <div className="stc-rev-person">
-                          <h3>{item.authorName}</h3>
-                          <p className="stc-rev-role">
-                            {item.authorRole}, {item.companyName}
-                          </p>
-                          <StarRating rating={item.rating} />
-                        </div>
-                      </div>
-
-                      <div className="stc-rev-body">
-                        <span className="stc-rev-label">Review</span>
-                        <p className="stc-rev-quote">&ldquo;{item.quote}&rdquo;</p>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
               <button
                 type="button"
-                className="stc-rev-side-btn"
+                className="stc-rev-arrow"
                 onClick={goNext}
                 aria-label="Next review"
               >
-                <ChevronRight size={18} strokeWidth={2.2} />
+                <ChevronRight size={17} strokeWidth={2} />
               </button>
             </div>
           </div>
+        </div>
+
+        <div
+          className="stc-rev-viewport"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Customer reviews"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div
+            className="stc-rev-track"
+            style={
+              {
+                "--stc-rev-visible": visibleCount,
+                "--stc-rev-index": safeIndex,
+              } as React.CSSProperties
+            }
+          >
+            {reviews.map((item) => (
+              <div key={item.id} className="stc-rev-slide">
+                <figure className="stc-rev-card">
+                  <div className="stc-rev-card-body">
+                    <StarRating rating={item.rating} />
+                    <blockquote className="stc-rev-quote">
+                      &ldquo;{item.quote}&rdquo;
+                    </blockquote>
+                  </div>
+
+                  <figcaption className="stc-rev-author">
+                    <div className="stc-rev-avatar">
+                      {item.avatarUrl ? (
+                        <Image
+                          src={item.avatarUrl}
+                          alt={item.authorName}
+                          width={40}
+                          height={40}
+                          unoptimized
+                        />
+                      ) : (
+                        <span>{getInitials(item.authorName)}</span>
+                      )}
+                    </div>
+                    <div className="stc-rev-author-meta">
+                      <span className="stc-rev-name">{item.authorName}</span>
+                      <span className="stc-rev-role">
+                        {item.authorRole}, {item.companyName}
+                      </span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="stc-rev-progress" aria-hidden="true">
+          <div
+            className="stc-rev-progress-fill"
+            style={{
+              width: `${((safeIndex + 1) / (maxIndex + 1)) * 100}%`,
+            }}
+          />
         </div>
       </div>
     </section>
