@@ -17,7 +17,6 @@ import {
 import usStatesMapRaw from "@/data/us_states_map.json";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import { EcmDesignPartnersSection } from "@/components/ecm/EcmDesignPartnersSection";
-import { EcmSecurityShowcase } from "@/components/ecm/EcmSecurityShowcase";
 import "@/components/ecm/EcmHomePage.css";
 
 interface StateShape {
@@ -797,11 +796,8 @@ export default function EcmHomePage() {
         </div>
       </section>
 
-      {/* Founding Design Partners / Verified Testimonials */}
+      {/* Customer Reviews Carousel (right above FAQ) */}
       <EcmDesignPartnersSection />
-
-      {/* Security & Data Controls Showcase (right above FAQ) */}
-      <EcmSecurityShowcase />
 
       {/* Section G: Compact Collapsible FAQ Section */}
       <section className="stc-faq-section" id="faq">
