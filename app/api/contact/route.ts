@@ -78,7 +78,7 @@ export async function POST(req: Request) {
 
     const nowIso = new Date().toISOString();
     const prefix = managedService ? "MGD" : "PUB";
-    const ticketId = `${prefix}-${crypto.randomBytes(2).toString("hex").toUpperCase()}`;
+    const ticketId = `${prefix}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
     const msgId = `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
     const companyLabel = company || "Public Contact";
 
