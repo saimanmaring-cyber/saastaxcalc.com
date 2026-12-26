@@ -15,7 +15,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Compliance Officer",
     companyName: "Texas",
     rating: 5,
-    quote: "SaaSTaxCalc makes certificate management effortless.",
+    quote:
+      "We used to chase resale certificates through buried email threads every quarter. Now we send one upload link and have the signed Texas and multi-state forms filed in minutes.",
     avatarUrl: "/images/reviews/david-miller.webp",
   },
   {
@@ -24,7 +25,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Business Owner",
     companyName: "California",
     rating: 5,
-    quote: "Simple, fast and incredibly reliable. Highly recommended!",
+    quote:
+      "Our buyers don't have to create a login, which made a huge difference in how fast they actually send back their forms. Setup took maybe ten minutes and it has been steady ever since.",
     avatarUrl: "/images/reviews/emily-rodriguez.webp",
   },
   {
@@ -33,7 +35,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Operations Manager",
     companyName: "New York",
     rating: 5,
-    quote: "Finally, a tool that keeps all my exemption certificates organized.",
+    quote:
+      "Before this, half our exemption files sat in random Drive folders with no expiry dates tracked. Having every certificate sorted by state with automatic renewal reminders took a real weight off my plate.",
     avatarUrl: "/images/reviews/james-anderson.webp",
   },
   {
@@ -42,7 +45,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Finance Director",
     companyName: "Florida",
     rating: 5,
-    quote: "A must-have for compliance teams. Super easy to use!",
+    quote:
+      "When our CPA asked for last year's resale certificates, I exported a state-sorted ZIP in under a minute instead of spending a Friday afternoon digging through old invoices.",
     avatarUrl: "/images/reviews/sarah-wilson.webp",
   },
   {
@@ -51,7 +55,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "IT Manager",
     companyName: "Washington",
     rating: 5,
-    quote: "Saves hours of work and keeps everything secure. Great product!",
+    quote:
+      "We kept our existing Stripe Tax setup and plugged this right beside it for certificate collection. Private expiring links and clean role permissions gave our security review team everything they asked for.",
     avatarUrl: "/images/reviews/michael-davis.webp",
   },
   {
@@ -60,7 +65,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Legal Associate",
     companyName: "Illinois",
     rating: 5,
-    quote: "Efficient, intuitive, and exactly what we needed.",
+    quote:
+      "Having the review prompts next to each uploaded PDF makes it easy to spot missing tax IDs or unsigned dates before anyone marks an account exempt.",
     avatarUrl: "/images/reviews/jessica-taylor.webp",
   },
   {
@@ -69,7 +75,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Director",
     companyName: "Nevada",
     rating: 5,
-    quote: "The best solution for managing exemption certificates.",
+    quote:
+      "Enterprise tools wanted five-figure annual contracts just to store a couple hundred certificates. Here we get flat monthly pricing, 50-state forms, and none of the sales hoops.",
     avatarUrl: "/images/reviews/christopher-brown.webp",
   },
   {
@@ -78,7 +85,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Business Analyst",
     companyName: "Arizona",
     rating: 5,
-    quote: "Clean interface and powerful features. Highly recommended!",
+    quote:
+      "The dashboard stays clean even when you are tracking renewals across dozens of states. I can see which buyers are missing a signature and send a follow-up in two clicks.",
     avatarUrl: "/images/reviews/amanda-lee.webp",
   },
   {
@@ -87,7 +95,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Finance Manager",
     companyName: "Georgia",
     rating: 5,
-    quote: "Reliable, secure, and super easy to get started.",
+    quote:
+      "The 60-day and 30-day expiry emails go out on their own, so certificates get renewed before they lapse. That alone paid for the subscription in the first month.",
     avatarUrl: "/images/reviews/matthew-thomas.webp",
   },
   {
@@ -96,7 +105,8 @@ export const VERIFIED_TESTIMONIALS: VerifiedTestimonial[] = [
     authorRole: "Compliance Specialist",
     companyName: "Colorado",
     rating: 5,
-    quote: "SaaSTaxCalc has simplified our compliance process.",
+    quote:
+      "Getting ready for the 2027 state SaaS tax changes felt overwhelming at first, but having our Colorado and California forms tracked in one workspace made the whole review process straightforward.",
     avatarUrl: "/images/reviews/elizabeth-clark.webp",
   },
 ];

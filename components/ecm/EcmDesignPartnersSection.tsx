@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { VERIFIED_TESTIMONIALS } from "@/data/verifiedTestimonials";
+import { VERIFIED_TESTIMONIALS, type VerifiedTestimonial } from "@/data/verifiedTestimonials";
 import "@/components/ecm/EcmDesignPartnersSection.css";
 
 function getInitials(name: string): string {
@@ -35,40 +35,36 @@ function StarRating({ rating }: { rating: number }) {
 export function EcmDesignPartnersSection() {
   const reviews = VERIFIED_TESTIMONIALS;
   const total = reviews.length;
-  const [visibleCount, setVisibleCount] = useState(3);
-  const [index, setIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
-
-  useEffect(() => {
-    const updateVisible = () => {
-      if (window.innerWidth <= 640) setVisibleCount(1);
-      else if (window.innerWidth <= 900) setVisibleCount(2);
-      else setVisibleCount(3);
-    };
-    updateVisible();
-    window.addEventListener("resize", updateVisible);
-    return () => window.removeEventListener("resize", updateVisible);
-  }, []);
 
   if (total === 0) return null;
 
-  const maxIndex = Math.max(0, total - visibleCount);
-  const safeIndex = Math.min(index, maxIndex);
+  const prevIndex = (activeIndex - 1 + total) % total;
+  const nextIndex = (activeIndex + 1) % total;
 
-  const goPrev = () => {
-    setIndex((cur) => (cur <= 0 ? maxIndex : cur - 1));
-  };
+  const goPrev = () => setActiveIndex((i) => (i - 1 + total) % total);
+  const goNext = () => setActiveIndex((i) => (i + 1) % total);
 
-  const goNext = () => {
-    setIndex((cur) => (cur >= maxIndex ? 0 : cur + 1));
-  };
+  const visibleSlots: Array<{
+    item: VerifiedTestimonial;
+    index: number;
+    position: "left" | "center" | "right";
+  }> =
+    total === 1
+      ? [{ item: reviews[0], index: 0, position: "center" }]
+      : [
+          { item: reviews[prevIndex], index: prevIndex, position: "left" },
+          { item: reviews[activeIndex], index: activeIndex, position: "center" },
+          { item: reviews[nextIndex], index: nextIndex, position: "right" },
+        ];
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || maxIndex === 0) return;
+    if (touchStartX.current === null || total <= 1) return;
     const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
     touchStartX.current = null;
     if (delta > 40) goPrev();
@@ -96,62 +92,56 @@ export function EcmDesignPartnersSection() {
             onClick={goPrev}
             aria-label="Previous review"
           >
-            <ChevronLeft size={17} strokeWidth={2} />
+            <ChevronLeft size={18} strokeWidth={2} />
           </button>
 
           <div
-            className="stc-rev-viewport"
+            className="stc-rev-stage"
             role="region"
             aria-roledescription="carousel"
             aria-label="Customer reviews"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div
-              className="stc-rev-track"
-              style={
-                {
-                  "--stc-rev-visible": visibleCount,
-                  "--stc-rev-index": safeIndex,
-                } as React.CSSProperties
-              }
-            >
-              {reviews.map((item) => (
-                <div key={item.id} className="stc-rev-slide">
-                  <figure className="stc-rev-card">
-                    <div className="stc-rev-card-body">
-                      <StarRating rating={item.rating} />
-                      <blockquote className="stc-rev-quote">
-                        &ldquo;{item.quote}&rdquo;
-                      </blockquote>
+            {visibleSlots.map(({ item, index, position }) => {
+              const isCenter = position === "center";
+              return (
+                <article
+                  key={`${item.id}-${position}`}
+                  className={`stc-rev-card is-${position}`}
+                  aria-hidden={!isCenter}
+                  onClick={!isCenter ? () => setActiveIndex(index) : undefined}
+                >
+                  <div className="stc-rev-card-top">
+                    <div className="stc-rev-avatar">
+                      {item.avatarUrl ? (
+                        <Image
+                          src={item.avatarUrl}
+                          alt={item.authorName}
+                          width={58}
+                          height={58}
+                          unoptimized
+                          loading="eager"
+                        />
+                      ) : (
+                        <span>{getInitials(item.authorName)}</span>
+                      )}
                     </div>
+                    <div className="stc-rev-person">
+                      <h3>{item.authorName}</h3>
+                      <p className="stc-rev-role">
+                        {item.authorRole}, {item.companyName}
+                      </p>
+                      <StarRating rating={item.rating} />
+                    </div>
+                  </div>
 
-                    <figcaption className="stc-rev-author">
-                      <div className="stc-rev-avatar">
-                        {item.avatarUrl ? (
-                          <Image
-                            src={item.avatarUrl}
-                            alt={item.authorName}
-                            width={40}
-                            height={40}
-                            unoptimized
-                            loading="eager"
-                          />
-                        ) : (
-                          <span>{getInitials(item.authorName)}</span>
-                        )}
-                      </div>
-                      <div className="stc-rev-author-meta">
-                        <span className="stc-rev-name">{item.authorName}</span>
-                        <span className="stc-rev-role">
-                          {item.authorRole}, {item.companyName}
-                        </span>
-                      </div>
-                    </figcaption>
-                  </figure>
-                </div>
-              ))}
-            </div>
+                  <blockquote className="stc-rev-quote">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                </article>
+              );
+            })}
           </div>
 
           <button
@@ -160,17 +150,8 @@ export function EcmDesignPartnersSection() {
             onClick={goNext}
             aria-label="Next review"
           >
-            <ChevronRight size={17} strokeWidth={2} />
+            <ChevronRight size={18} strokeWidth={2} />
           </button>
-        </div>
-
-        <div className="stc-rev-progress" aria-hidden="true">
-          <div
-            className="stc-rev-progress-fill"
-            style={{
-              width: `${((safeIndex + 1) / (maxIndex + 1)) * 100}%`,
-            }}
-          />
         </div>
       </div>
     </section>
